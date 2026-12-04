@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Preložené správy o pripojení"
+    quit-message: "Preložené správy o odpojení"
+    localized-messages: "Každý hráč číta správy o pripojení a odpojení vo svojom jazyku"
+    first-join-broadcast: "Oznámiť hráčov, ktorí sa pripojili prvýkrát"
+    first-join-number: "Zobraziť číslo nového hráča"
+    starter-kit: "Dať novým hráčom nastaviteľnú štartovaciu sadu"
+    starter-kit-once: "Štartovacia sada sa dáva každému hráčovi iba raz"
+    starter-money: "Dať novým hráčom peniaze na začiatok"
+    motd: "Správa dňa pri prihlásení a cez /motd"
+    welcome-back: "Privítať hráčov, ktorí sa vrátia po dlhej neprítomnosti"
+    silent: "Pripojiť sa a odpojiť bez správy"

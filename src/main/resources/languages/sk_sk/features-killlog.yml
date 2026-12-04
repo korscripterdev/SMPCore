@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Vlastné správy o smrti"
+    localized: "Každý hráč číta správy o smrti vo svojom jazyku"
+    player-kill: "Správy o hráčoch zabitých hráčmi"
+    projectile-kill: "Správy o hráčoch zastrelených hráčmi"
+    mob-kill: "Správy o hráčoch zabitých mobmi"
+    cause-messages: "Správy o pádoch, láve, utopení a ďalších príčinách"
+    weapon: "Zobraziť zbraň vraha s popisom"
+    killer-health: "Zobraziť zostávajúce srdcia vraha"
+    radius: "Zobrazovať správy o smrti iba nablízku"
+    stats: "Zabitia, smrti a pomer K/D každého hráča"
+    log: "Zobraziť posledné zabitia a smrti hráča"
+    top: "Zobraziť hráčov s najviac zabitiami"
+    streaks: "Oznamovať série zabití"
+    best-streak: "Pamätať si najlepšiu sériu každého hráča"
+    anti-farm: "Opakované zabitia toho istého hráča v krátkom čase sa nepočítajú"

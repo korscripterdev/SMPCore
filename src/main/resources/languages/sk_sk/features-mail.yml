@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu tvojej pošty"
+    send: "Poslať písaný list"
+    offline: "Pošta dorazí aj hráčom offline"
+    items: "Priložiť predmety cez obrazovku truhlice"
+    items-returned: "Predmety sa vrátia, keď list nemožno odoslať"
+    claim: "Vziať priložené predmety z listu"
+    claim-partial: "Predmety, ktoré sa nezmestia, zostanú v liste"
+    delete: "Mazať listy bez predmetov"
+    clear: "Zmazať všetky prečítané listy bez predmetov"
+    sendall: "Poslať list všetkým hráčom"
+    join-notice: "Upozorniť na novú poštu pri prihlásení"
+    inbox-limit: "Obmedziť, koľko listov môže hráč mať"
+    length-limit: "Obmedziť dĺžku listov"
+    menu-entry: "Tlačidlo pošty v menu"
