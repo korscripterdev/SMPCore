@@ -3,6 +3,7 @@ package team.korscripterdev.smpcore;
 import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.feature.administration.AdministrationModule;
 import team.korscripterdev.smpcore.feature.chat.ChatModule;
+import team.korscripterdev.smpcore.feature.combat.CombatModule;
 import team.korscripterdev.smpcore.feature.economy.EconomyModule;
 import team.korscripterdev.smpcore.feature.friends.FriendModule;
 import team.korscripterdev.smpcore.feature.teleport.TeleportModule;
@@ -27,6 +28,7 @@ final class Modules {
                 new TeleportModule(core),
                 new HomeModule(core),
                 new ChatModule(core),
-                new FriendModule(core));
+                new FriendModule(core),
+                new CombatModule(core));
     }
 }

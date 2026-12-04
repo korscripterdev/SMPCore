@@ -1,0 +1,96 @@
+# Combat settings.
+
+tag:
+  # How long a player stays in combat after the last hit (1s to 10m).
+  duration: 15s
+  attacker: true
+  victim: true
+  # Also tag players hit by hostile mobs.
+  on-mob-damage: false
+  # Players in creative or spectator mode are never tagged.
+  ignore-creative: true
+
+display:
+  actionbar: true
+  bossbar: true
+  # "You are in combat" / "You are no longer in combat" chat messages.
+  messages: true
+
+# Commands while in combat.
+#   BLACKLIST   every command except those in "list"
+#   WHITELIST   only the commands in "list"
+#   BLOCK_ALL   no commands
+#   ALLOW_ALL   every command
+#   PERMISSION  only commands the player has smpcore.combat.command.<name> for
+#   CUSTOM      the rules below, "allow" or "deny" per command, and a default
+# Names are matched without a leading / or namespace. For SMPCore commands every label counts, so "home"
+# also covers "h" and any alias set in commands/home.yml.
+commands:
+  mode: BLACKLIST
+  list:
+    - spawn
+    - home
+    - homes
+    - visithome
+    - warp
+    - back
+    - deathback
+    - randomteleport
+    - teleportrequest
+    - teleportrequesthere
+    - teleportaccept
+    - tp
+    - teleport
+    - ec
+    - enderchest
+  custom:
+    default: allow
+    rules: {}
+
+logout:
+  # KILL: a player who leaves during combat dies and drops their items. NONE: nothing happens.
+  action: KILL
+  broadcast: true
+  # Players kicked by the server or staff are not punished.
+  ignore-kicks: true
+
+restrictions:
+  flight: true
+  elytra: false
+  ender-pearls: false
+  chorus-fruit: false
+  # Teleports by commands and plugins.
+  teleports: true
+
+# Worlds where nobody is tagged.
+disabled-worlds: []
+
+# Safe zones are created in game with /combatzone.
+safe-zones:
+  enabled: true
+  # No player damage inside safe zones.
+  block-pvp: true
+  # Players in combat cannot walk or teleport into a safe zone. Players already inside can always leave.
+  block-entry-in-combat: true
+  # A wall only the tagged player sees, drawn on empty blocks at the zone edge: the first material closest to the
+  # player, then the next ones, and nothing beyond the radius. It is only a picture; the rule above blocks entry.
+  wall:
+    enabled: true
+    radius: 6
+    # Rows above and below the player's feet.
+    height: 3
+    # Show the wall when the player is this close to a zone.
+    show-distance: 8
+    materials:
+      - RED_STAINED_GLASS
+      - ORANGE_STAINED_GLASS
+      - YELLOW_STAINED_GLASS
+    # Redraw interval in ticks; a change needs a restart or /sc reload module combat.
+    update-ticks: 5
+
+# /pvp lets players turn fighting other players off for themselves.
+pvp-toggle:
+  enabled: true
+  # PvP state for players who never used /pvp.
+  default: true
+  cooldown: 60s
