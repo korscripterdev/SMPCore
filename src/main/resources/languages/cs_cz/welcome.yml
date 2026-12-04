@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Vítej na serveru, <player>! <muted>(hráč č. <number>)"
+  kit: "<success>Dostal jsi startovní sadu."
+  money: "<success>Dostal jsi <amount> na začátek."
+  back: "<info>Vítej zpět! Byl jsi pryč <time>."
+  motd: "<accent>Vítej, <player>!\n<info>Hráčů online: <online>/<max>.\n<muted>Stiskni ESC pro menu, nebo napiš /sc menu."

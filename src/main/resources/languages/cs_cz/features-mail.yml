@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu tvé pošty"
+    send: "Poslat psaný dopis"
+    offline: "Pošta dorazí i hráčům offline"
+    items: "Přiložit předměty přes obrazovku truhly"
+    items-returned: "Předměty se vrátí, když dopis nelze odeslat"
+    claim: "Vzít přiložené předměty z dopisu"
+    claim-partial: "Předměty, které se nevejdou, zůstanou v dopise"
+    delete: "Mazat dopisy bez předmětů"
+    clear: "Smazat všechny přečtené dopisy bez předmětů"
+    sendall: "Poslat dopis všem hráčům"
+    join-notice: "Upozornit na novou poštu při přihlášení"
+    inbox-limit: "Omezit, kolik dopisů může hráč mít"
+    length-limit: "Omezit délku dopisů"
+    menu-entry: "Tlačítko pošty v menu"
