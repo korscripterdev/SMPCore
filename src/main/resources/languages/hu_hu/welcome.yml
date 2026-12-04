@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Üdv a szerveren, <player>! <muted>(<number>. játékos)"
+  kit: "<success>Kaptál egy kezdőcsomagot."
+  money: "<success>Kaptál <amount> összeget kezdésnek."
+  back: "<info>Üdv újra! Ennyi ideig voltál távol: <time>."
+  motd: "<accent>Üdv, <player>!\n<info>Online játékosok: <online>/<max>.\n<muted>Nyomd meg az ESC-et a menühöz, vagy írd be: /sc menu."

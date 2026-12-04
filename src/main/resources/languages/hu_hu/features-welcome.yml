@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Lefordított belépési üzenetek"
+    quit-message: "Lefordított kilépési üzenetek"
+    localized-messages: "Minden játékos a saját nyelvén olvassa a be- és kilépési üzeneteket"
+    first-join-broadcast: "Először belépő játékosok bejelentése"
+    first-join-number: "Az új játékos sorszámának megjelenítése"
+    starter-kit: "Beállítható kezdőcsomag új játékosoknak"
+    starter-kit-once: "A kezdőcsomagot minden játékos csak egyszer kapja meg"
+    starter-money: "Kezdőpénz új játékosoknak"
+    motd: "A nap üzenete belépéskor és a /motd paranccsal"
+    welcome-back: "Hosszú távollét után visszatérő játékosok üdvözlése"
+    silent: "Be- és kilépés üzenet nélkül"

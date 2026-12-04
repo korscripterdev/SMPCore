@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Postafiókod menüje"
+    send: "Írott levél küldése"
+    offline: "A levelek offline játékosokhoz is megérkeznek"
+    items: "Tárgyak csatolása láda képernyőn keresztül"
+    items-returned: "A tárgyak visszajönnek, ha a levelet nem lehet elküldeni"
+    claim: "Csatolt tárgyak átvétele egy levélből"
+    claim-partial: "Az el nem férő tárgyak a levélben maradnak"
+    delete: "Tárgy nélküli levelek törlése"
+    clear: "Minden olvasott, tárgy nélküli levél törlése"
+    sendall: "Levél küldése minden játékosnak"
+    join-notice: "Értesítés új levélről belépéskor"
+    inbox-limit: "Egy játékos leveleinek korlátozása"
+    length-limit: "Levelek hosszának korlátozása"
+    menu-entry: "Posta gomb a menüben"

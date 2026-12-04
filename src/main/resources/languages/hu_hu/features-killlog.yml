@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Saját halálüzenetek"
+    localized: "Minden játékos a saját nyelvén olvassa a halálüzeneteket"
+    player-kill: "Üzenetek játékosok által megölt játékosokról"
+    projectile-kill: "Üzenetek játékosok által lelőtt játékosokról"
+    mob-kill: "Üzenetek lények által megölt játékosokról"
+    cause-messages: "Üzenetek zuhanásról, lávától, fulladásról és más okokról"
+    weapon: "A gyilkos fegyverének megjelenítése súgóval"
+    killer-health: "A gyilkos megmaradt szíveinek megjelenítése"
+    radius: "Halálüzenetek megjelenítése csak a közelben"
+    stats: "Ölések, halálok és K/D arány játékosonként"
+    log: "Egy játékos legutóbbi öléseinek és halálainak megjelenítése"
+    top: "A legtöbb ölést szerző játékosok megjelenítése"
+    streaks: "Ölési sorozatok bejelentése"
+    best-streak: "Minden játékos legjobb sorozatának megjegyzése"
+    anti-farm: "Ugyanazon játékos rövid időn belüli ismételt megölése nem számít"
