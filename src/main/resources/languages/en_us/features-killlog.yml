@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Custom death messages"
+    localized: "Each player reads death messages in their own language"
+    player-kill: "Messages for players killed by players"
+    projectile-kill: "Messages for players shot by players"
+    mob-kill: "Messages for players killed by mobs"
+    cause-messages: "Messages for falls, lava, drowning and other causes"
+    weapon: "Show the killer's weapon with its tooltip"
+    killer-health: "Show the killer's remaining hearts"
+    radius: "Show death messages only nearby"
+    stats: "Kills, deaths and kill/death ratio per player"
+    log: "List recent kills and deaths of a player"
+    top: "List the players with the most kills"
+    streaks: "Announce kill streaks"
+    best-streak: "Remember each player's best kill streak"
+    anti-farm: "Repeat kills on the same player within a time do not count"

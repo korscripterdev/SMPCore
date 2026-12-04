@@ -1,0 +1,22 @@
+# Kill log settings. The texts are in languages/<language>/killlog.yml.
+
+messages:
+  # Replace vanilla death messages with translated ones, shown in each reader's language.
+  enabled: true
+  # Only players this close see the message (blocks); 0 = everyone. The victim and killer always see it.
+  radius: 0
+  # Show the killer's weapon with its tooltip.
+  weapon: true
+  # Show the killer's remaining hearts.
+  killer-health: true
+
+# Killing the same player again within this time is logged but not counted in stats or streaks.
+anti-farm:
+  window: 5m
+
+streaks:
+  # Kill streaks announced to everyone.
+  milestones: [5, 10, 15, 20, 25, 50]
+
+# Lines shown by /killlog.
+log-size: 10
