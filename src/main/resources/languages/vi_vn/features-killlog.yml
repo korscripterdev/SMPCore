@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Tin nhắn tử vong tùy chỉnh"
+    localized: "Mỗi người chơi đọc tin nhắn tử vong bằng ngôn ngữ của mình"
+    player-kill: "Tin nhắn cho người chơi bị người chơi hạ"
+    projectile-kill: "Tin nhắn cho người chơi bị người chơi bắn"
+    mob-kill: "Tin nhắn cho người chơi bị quái giết"
+    cause-messages: "Tin nhắn cho rơi, dung nham, chết đuối và nguyên nhân khác"
+    weapon: "Hiện vũ khí của kẻ hạ kèm mô tả"
+    killer-health: "Hiện số tim còn lại của kẻ hạ"
+    radius: "Chỉ hiện tin nhắn tử vong ở gần"
+    stats: "Số mạng, số lần chết và tỉ lệ K/D của từng người chơi"
+    log: "Liệt kê các lần hạ và chết gần đây của người chơi"
+    top: "Liệt kê người chơi hạ nhiều nhất"
+    streaks: "Thông báo chuỗi hạ liên tiếp"
+    best-streak: "Ghi nhớ chuỗi hạ tốt nhất của từng người chơi"
+    anti-farm: "Hạ lại cùng một người chơi trong thời gian ngắn không được tính"

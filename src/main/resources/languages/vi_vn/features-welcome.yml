@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Tin nhắn vào game đã dịch"
+    quit-message: "Tin nhắn thoát game đã dịch"
+    localized-messages: "Mỗi người chơi đọc tin nhắn vào và thoát bằng ngôn ngữ của mình"
+    first-join-broadcast: "Thông báo người chơi vào lần đầu"
+    first-join-number: "Hiện số thứ tự của người chơi mới"
+    starter-kit: "Tặng người chơi mới bộ khởi đầu có thể cấu hình"
+    starter-kit-once: "Bộ khởi đầu chỉ được tặng một lần cho mỗi người chơi"
+    starter-money: "Tặng người chơi mới tiền khởi đầu"
+    motd: "Thông điệp trong ngày khi vào và bằng /motd"
+    welcome-back: "Chào người chơi quay lại sau thời gian dài vắng mặt"
+    silent: "Vào và thoát không có tin nhắn"

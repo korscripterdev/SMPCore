@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu thư của bạn"
+    send: "Gửi thư viết"
+    offline: "Thư đến được cả người chơi ngoại tuyến"
+    items: "Đính kèm vật phẩm qua màn hình rương"
+    items-returned: "Vật phẩm được trả lại nếu không gửi được thư"
+    claim: "Nhận vật phẩm đính kèm từ thư"
+    claim-partial: "Vật phẩm không vừa túi sẽ ở lại trong thư"
+    delete: "Xóa thư không có vật phẩm"
+    clear: "Xóa mọi thư đã đọc không có vật phẩm"
+    sendall: "Gửi thư cho mọi người chơi"
+    join-notice: "Báo thư mới cho người chơi khi vào"
+    inbox-limit: "Giới hạn số thư một người chơi giữ được"
+    length-limit: "Giới hạn độ dài thư"
+    menu-entry: "Nút thư trong menu"

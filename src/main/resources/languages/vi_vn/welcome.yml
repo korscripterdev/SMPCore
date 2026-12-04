@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Chào mừng <player> đến với máy chủ! <muted>(người chơi #<number>)"
+  kit: "<success>Bạn đã nhận bộ khởi đầu."
+  money: "<success>Bạn đã nhận <amount> để bắt đầu."
+  back: "<info>Chào mừng trở lại! Bạn đã vắng mặt <time>."
+  motd: "<accent>Chào mừng, <player>!\n<info><online>/<max> người chơi trực tuyến.\n<muted>Nhấn ESC để mở menu hoặc gõ /sc menu."
