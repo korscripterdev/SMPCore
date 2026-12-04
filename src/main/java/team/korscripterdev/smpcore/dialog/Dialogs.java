@@ -94,8 +94,14 @@ public final class Dialogs {
 
     public void confirm(Player player, Component title, List<Component> body, Consumer<Player> onConfirm) {
         List<DialogBody> bodies = body.stream().map(line -> (DialogBody) DialogBody.plainMessage(line)).toList();
+        // A double click or a resent packet must not run a payment or deletion twice.
+        java.util.concurrent.atomic.AtomicBoolean done = new java.util.concurrent.atomic.AtomicBoolean();
         ActionButton yes = ActionButton.builder(messages.render(player, "menu.confirm")).width(120)
-                .action(callback(player, (view, p) -> onConfirm.accept(p))).build();
+                .action(callback(player, (view, p) -> {
+                    if (done.compareAndSet(false, true)) {
+                        onConfirm.accept(p);
+                    }
+                })).build();
         ActionButton no = ActionButton.builder(messages.render(player, "menu.cancel")).width(120).build();
         Dialog dialog = Dialog.create(factory -> factory.empty()
                 .base(DialogBase.builder(title).canCloseWithEscape(true).body(bodies).build())
