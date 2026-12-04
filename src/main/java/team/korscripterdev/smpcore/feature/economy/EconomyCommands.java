@@ -10,6 +10,7 @@ import team.korscripterdev.smpcore.api.economy.EconomyResult;
 import team.korscripterdev.smpcore.command.CommandCall;
 import team.korscripterdev.smpcore.command.CommandFailure;
 import team.korscripterdev.smpcore.core.SMPCore;
+import team.korscripterdev.smpcore.interactive.PageView;
 import team.korscripterdev.smpcore.player.KnownPlayer;
 import team.korscripterdev.smpcore.util.Times;
 
@@ -22,6 +23,7 @@ final class EconomyCommands {
 
     static final String P = "smpcore.economy.";
     private static final int HISTORY_PAGE = 8;
+    private static final String M = EconomyModule.ID;
 
     private final SMPCore core;
     private final EconomyModule module;
@@ -153,7 +155,9 @@ final class EconomyCommands {
         int offset = (page - 1) * size;
         Currency shown = currency;
         int shownPage = page;
-        economy().total(currency).thenCombine(economy().top(currency, offset, size), (total, rows) -> {
+        economy().total(currency).thenCombine(economy().top(currency, offset, size + 1), (total, fetched) -> {
+            boolean more = fetched.size() > size;
+            List<EconomyStore.Ranked> rows = fetched.subList(0, Math.min(size, fetched.size()));
             List<TagResolver[]> lines = new ArrayList<>();
             for (int i = 0; i < rows.size(); i++) {
                 EconomyStore.Ranked row = rows.get(i);
@@ -168,6 +172,11 @@ final class EconomyCommands {
                     core.messages().send(call.sender(), "economy.top-empty");
                 }
                 lines.forEach(values -> core.messages().send(call.sender(), "economy.top-entry", values));
+                PageView view = PageView.open(shownPage, size, more);
+                if (view.hasPrevious() || view.hasNext()) {
+                    core.interactions().sendPageBar(call.sender(), M, view, "balancetop",
+                            p -> new String[]{shown.id(), String.valueOf(p)}, null);
+                }
             });
             return null;
         });
@@ -184,7 +193,10 @@ final class EconomyCommands {
             target = call.player().getUniqueId();
         }
         int page = call.size() > index ? call.integer(index, 1, 9999) : 1;
-        economy().history(target, (page - 1) * HISTORY_PAGE, HISTORY_PAGE).thenAccept(rows -> core.sync(() -> {
+        String other = index == 1 ? call.arg(0) : null;
+        economy().history(target, (page - 1) * HISTORY_PAGE, HISTORY_PAGE + 1).thenAccept(fetched -> core.sync(() -> {
+            PageView view = PageView.open(page, HISTORY_PAGE, fetched.size() > HISTORY_PAGE);
+            List<EconomyStore.Transaction> rows = fetched.subList(0, Math.min(HISTORY_PAGE, fetched.size()));
             core.messages().send(call.sender(), "economy.history-header", Placeholder.unparsed("player", core.players().nameOf(target)),
                     Placeholder.unparsed("page", String.valueOf(page)));
             if (rows.isEmpty()) {
@@ -193,12 +205,16 @@ final class EconomyCommands {
             for (EconomyStore.Transaction tx : rows) {
                 Currency currency = economy().currency(tx.currency()).orElse(economy().defaultCurrency());
                 boolean outgoing = target.toString().equals(tx.source());
-                String other = outgoing ? tx.target() : tx.source();
+                String counterpart = outgoing ? tx.target() : tx.source();
                 core.messages().send(call.sender(), outgoing ? "economy.history-out" : "economy.history-in",
                         Placeholder.unparsed("time", Times.date(tx.time())),
                         Placeholder.unparsed("type", tx.type()),
                         Placeholder.unparsed("amount", currency.format(Math.abs(tx.amount()))),
-                        Placeholder.unparsed("player", other == null ? "-" : core.players().nameOf(UUID.fromString(other))));
+                        Placeholder.unparsed("player", counterpart == null ? "-" : core.players().nameOf(UUID.fromString(counterpart))));
+            }
+            if (view.hasPrevious() || view.hasNext()) {
+                core.interactions().sendPageBar(call.sender(), M, view, "transactions",
+                        p -> other == null ? new String[]{String.valueOf(p)} : new String[]{other, String.valueOf(p)}, null);
             }
         }));
     }

@@ -6,6 +6,8 @@ admin:
     header: "<accent>Comandos</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Nenhum comando corresponde à sua busca."
+    hover-search: "Digite uma palavra depois do comando para buscar na lista"
+    hover-clear: "Mostrar todos os comandos de novo"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Primeira entrada: <first_join>\n<info>Visto por último: <last_seen>\n<info>Tempo de jogo: <playtime>\n<info>Idioma: <language>\n<info>Superadministrador: <superadmin>"
     online: "<success>online"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Clique para ativar"
     click-disable: "Clique para desativar"
     click-none: "Não pode ser alterado aqui"
+    confirm-disable: "<warn>Desativar o módulo <module>? Os módulos que dependem dele também serão desativados."
   feature:
     unknown: "<error>Não existe nenhum recurso chamado <feature>."
     stats: "<accent>Recursos: <total></accent> <muted>|</muted> <info>ativos <active>, testados em servidor <server_tested>, com testes unitários <unit_tested>, não testados <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Recurso <feature> ativado."
     disabled: "<success>Recurso <feature> desativado."
     exported: "<success>A referência de recursos foi gravada em <file>."
+    hover-module: "Ver as funções de <module>"
+    confirm-disable: "<warn>Desativar a função <feature> para todos?"
   language:
     unknown: "<error>Não existe nenhum idioma chamado <language>."
     changed: "<success>Seu idioma agora é <language>."

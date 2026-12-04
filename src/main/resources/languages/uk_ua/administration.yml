@@ -6,6 +6,8 @@ admin:
     header: "<accent>Команди</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Немає команд, що відповідають вашому запиту."
+    hover-search: "Введіть слово після команди, щоб шукати в списку"
+    hover-clear: "Знову показати всі команди"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Перший вхід: <first_join>\n<info>Востаннє в мережі: <last_seen>\n<info>Час у грі: <playtime>\n<info>Мова: <language>\n<info>Суперадміністратор: <superadmin>"
     online: "<success>у мережі"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Натисніть, щоб увімкнути"
     click-disable: "Натисніть, щоб вимкнути"
     click-none: "Тут змінити не можна"
+    confirm-disable: "<warn>Вимкнути модуль <module>? Модулі, що залежать від нього, теж вимкнуться."
   feature:
     unknown: "<error>Функції <feature> не існує."
     stats: "<accent>Функцій: <total></accent> <muted>|</muted> <info>активних <active>, перевірено на сервері <server_tested>, покрито юніт-тестами <unit_tested>, не перевірено <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Функцію <feature> увімкнено."
     disabled: "<success>Функцію <feature> вимкнено."
     exported: "<success>Довідник функцій записано до <file>."
+    hover-module: "Показати функції модуля <module>"
+    confirm-disable: "<warn>Вимкнути функцію <feature> для всіх?"
   language:
     unknown: "<error>Мови <language> не існує."
     changed: "<success>Ваша мова тепер <language>."

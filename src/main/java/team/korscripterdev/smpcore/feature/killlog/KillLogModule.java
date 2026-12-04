@@ -22,6 +22,9 @@ import team.korscripterdev.smpcore.command.CommandFailure;
 import team.korscripterdev.smpcore.command.Suggester;
 import team.korscripterdev.smpcore.configuration.SettingsReader;
 import team.korscripterdev.smpcore.core.SMPCore;
+import team.korscripterdev.smpcore.interactive.Button;
+import team.korscripterdev.smpcore.interactive.ButtonGroup;
+import team.korscripterdev.smpcore.interactive.ButtonRole;
 import team.korscripterdev.smpcore.module.Declarations;
 import team.korscripterdev.smpcore.module.ModuleContext;
 import team.korscripterdev.smpcore.module.SmpModule;
@@ -237,13 +240,18 @@ public final class KillLogModule implements SmpModule, Listener {
 
     private void stats(CommandCall call) throws CommandFailure {
         KnownPlayer target = target(call);
-        store.stats(target.uuid()).thenAccept(stats -> core.sync(() -> call.reply("killlog.stats",
+        store.stats(target.uuid()).thenAccept(stats -> core.sync(() -> {
+            call.reply("killlog.stats",
                 Placeholder.unparsed("player", target.name()),
                 Placeholder.unparsed("kills", String.valueOf(stats.kills())),
                 Placeholder.unparsed("deaths", String.valueOf(stats.deaths())),
                 Placeholder.unparsed("ratio", String.format(Locale.ROOT, "%.2f", stats.ratio())),
                 Placeholder.unparsed("best", String.valueOf(stats.bestStreak())),
-                Placeholder.unparsed("streak", String.valueOf(streaks.getOrDefault(target.uuid(), 0))))));
+                Placeholder.unparsed("streak", String.valueOf(streaks.getOrDefault(target.uuid(), 0))));
+            core.interactions().sendRow(call.sender(), ID,
+                    Button.run(ButtonRole.INFO, "interactive.button.history", "killlog", target.name()).group(ButtonGroup.DETAILS),
+                    Button.run(ButtonRole.INFO, "interactive.button.ranking", "killtop").group(ButtonGroup.DETAILS).optional());
+        }));
     }
 
     private void log(CommandCall call) throws CommandFailure {
@@ -277,9 +285,11 @@ public final class KillLogModule implements SmpModule, Listener {
             call.reply("killlog.top-header");
             int rank = 1;
             for (KillStore.Top row : top) {
-                call.reply("killlog.top-line", Placeholder.unparsed("rank", String.valueOf(rank++)),
-                        Placeholder.unparsed("player", name(row.uuid())), Placeholder.unparsed("kills", String.valueOf(row.kills())),
-                        Placeholder.unparsed("deaths", String.valueOf(row.deaths())));
+                String player = name(row.uuid());
+                call.sender().sendMessage(core.interactions().link(call.sender(), ID, core.messages().render(call.sender(), "killlog.top-line",
+                                Placeholder.unparsed("rank", String.valueOf(rank++)), Placeholder.unparsed("player", player),
+                                Placeholder.unparsed("kills", String.valueOf(row.kills())), Placeholder.unparsed("deaths", String.valueOf(row.deaths()))),
+                        Button.run(ButtonRole.INFO, "interactive.button.details", "killstats", player).group(ButtonGroup.DETAILS)));
             }
         }));
     }

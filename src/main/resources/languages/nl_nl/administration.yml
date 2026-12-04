@@ -6,6 +6,8 @@ admin:
     header: "<accent>Commando's</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Geen commando's gevonden voor je zoekopdracht."
+    hover-search: "Typ een woord achter het commando om de lijst te doorzoeken"
+    hover-clear: "Weer alle commando's tonen"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Eerste keer: <first_join>\n<info>Laatst gezien: <last_seen>\n<info>Speeltijd: <playtime>\n<info>Taal: <language>\n<info>Superbeheerder: <superadmin>"
     online: "<success>online"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Klik om in te schakelen"
     click-disable: "Klik om uit te schakelen"
     click-none: "Kan hier niet worden gewijzigd"
+    confirm-disable: "<warn>De module <module> uitschakelen? Modules die hem nodig hebben, worden ook uitgeschakeld."
   feature:
     unknown: "<error>Er is geen functie met de naam <feature>."
     stats: "<accent>Functies: <total></accent> <muted>|</muted> <info>actief <active>, getest op een server <server_tested>, met unittests <unit_tested>, ongetest <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Functie <feature> ingeschakeld."
     disabled: "<success>Functie <feature> uitgeschakeld."
     exported: "<success>Het functieoverzicht is naar <file> geschreven."
+    hover-module: "De functies van <module> tonen"
+    confirm-disable: "<warn>De functie <feature> voor iedereen uitschakelen?"
   language:
     unknown: "<error>Er is geen taal met de naam <language>."
     changed: "<success>Je taal is nu <language>."

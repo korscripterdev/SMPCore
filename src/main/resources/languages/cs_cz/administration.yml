@@ -6,6 +6,8 @@ admin:
     header: "<accent>Příkazy</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Hledání neodpovídá žádný příkaz."
+    hover-search: "Napiš slovo za příkaz a prohledáš seznam"
+    hover-clear: "Znovu zobrazit všechny příkazy"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Poprvé připojen: <first_join>\n<info>Naposledy viděn: <last_seen>\n<info>Odehraný čas: <playtime>\n<info>Jazyk: <language>\n<info>Superadministrátor: <superadmin>"
     online: "<success>online"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Klikni pro zapnutí"
     click-disable: "Klikni pro vypnutí"
     click-none: "Zde to nelze změnit"
+    confirm-disable: "<warn>Vypnout modul <module>? Moduly, které ho potřebují, se vypnou také."
   feature:
     unknown: "<error>Funkce <feature> neexistuje."
     stats: "<accent>Funkce: <total></accent> <muted>|</muted> <info>aktivní <active>, ověřené na serveru <server_tested>, s jednotkovými testy <unit_tested>, neověřené <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Funkce <feature> zapnuta."
     disabled: "<success>Funkce <feature> vypnuta."
     exported: "<success>Přehled funkcí zapsán do <file>."
+    hover-module: "Zobrazit funkce modulu <module>"
+    confirm-disable: "<warn>Vypnout funkci <feature> pro všechny?"
   language:
     unknown: "<error>Jazyk <language> neexistuje."
     changed: "<success>Tvůj jazyk je nyní <language>."

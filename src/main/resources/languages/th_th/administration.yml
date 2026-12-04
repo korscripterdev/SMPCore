@@ -6,6 +6,8 @@ admin:
     header: "<accent>คำสั่ง</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>ไม่มีคำสั่งที่ตรงกับคำค้นของคุณ"
+    hover-search: "พิมพ์คำหลังคำสั่งเพื่อค้นหาในรายการ"
+    hover-clear: "แสดงคำสั่งทั้งหมดอีกครั้ง"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>เข้าครั้งแรก: <first_join>\n<info>เห็นล่าสุด: <last_seen>\n<info>เวลาเล่น: <playtime>\n<info>ภาษา: <language>\n<info>ซูเปอร์แอดมิน: <superadmin>"
     online: "<success>ออนไลน์"
@@ -39,6 +41,7 @@ admin:
     click-enable: "คลิกเพื่อเปิด"
     click-disable: "คลิกเพื่อปิด"
     click-none: "เปลี่ยนที่นี่ไม่ได้"
+    confirm-disable: "<warn>ปิดโมดูล <module> หรือไม่ โมดูลที่ต้องใช้โมดูลนี้จะถูกปิดด้วย"
   feature:
     unknown: "<error>ไม่มีฟีเจอร์ชื่อ <feature>"
     stats: "<accent>ฟีเจอร์: <total></accent> <muted>|</muted> <info>เปิดอยู่ <active>, ทดสอบบนเซิร์ฟเวอร์ <server_tested>, มี unit test <unit_tested>, ยังไม่ทดสอบ <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>เปิดฟีเจอร์ <feature> แล้ว"
     disabled: "<success>ปิดฟีเจอร์ <feature> แล้ว"
     exported: "<success>เขียนรายการฟีเจอร์ลงใน <file> แล้ว"
+    hover-module: "ดูฟีเจอร์ของ <module>"
+    confirm-disable: "<warn>ปิดฟีเจอร์ <feature> สำหรับทุกคนหรือไม่"
   language:
     unknown: "<error>ไม่มีภาษาชื่อ <language>"
     changed: "<success>ตอนนี้ภาษาของคุณคือ <language>"

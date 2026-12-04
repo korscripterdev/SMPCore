@@ -6,6 +6,8 @@ admin:
     header: "<accent>الأوامر</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>لا توجد أوامر تطابق بحثك."
+    hover-search: "اكتب كلمة بعد الأمر للبحث في القائمة"
+    hover-clear: "عرض كل الأوامر مجددًا"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>أول دخول: <first_join>\n<info>آخر ظهور: <last_seen>\n<info>وقت اللعب: <playtime>\n<info>اللغة: <language>\n<info>مشرف أعلى: <superadmin>"
     online: "<success>متصل"
@@ -39,6 +41,7 @@ admin:
     click-enable: "انقر للتفعيل"
     click-disable: "انقر للتعطيل"
     click-none: "لا يمكن تغييرها من هنا"
+    confirm-disable: "<warn>هل تريد تعطيل الوحدة <module>؟ ستتعطل الوحدات التي تحتاجها أيضًا."
   feature:
     unknown: "<error>لا توجد ميزة بهذا الاسم: <feature>"
     stats: "<accent>الميزات: <total></accent> <muted>|</muted> <info>مفعّلة <active>، مختبرة على الخادم <server_tested>، باختبارات وحدة <unit_tested>، غير مختبرة <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>تم تفعيل الميزة: <feature>"
     disabled: "<success>تم تعطيل الميزة: <feature>"
     exported: "<success>تمت كتابة قائمة الميزات في: <file>"
+    hover-module: "عرض ميزات <module>"
+    confirm-disable: "<warn>هل تريد تعطيل الميزة <feature> للجميع؟"
   language:
     unknown: "<error>لا توجد لغة بهذا الاسم: <language>"
     changed: "<success>لغتك الآن: <language>"

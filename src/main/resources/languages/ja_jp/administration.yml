@@ -6,6 +6,8 @@ admin:
     header: "<accent>コマンド</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>検索に一致するコマンドはありません。"
+    hover-search: "コマンドの後に単語を入力して一覧を検索します"
+    hover-clear: "すべてのコマンドを再表示します"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>初参加: <first_join>\n<info>最終ログイン: <last_seen>\n<info>プレイ時間: <playtime>\n<info>言語: <language>\n<info>スーパー管理者: <superadmin>"
     online: "<success>オンライン"
@@ -39,6 +41,7 @@ admin:
     click-enable: "クリックで有効化"
     click-disable: "クリックで無効化"
     click-none: "ここでは変更できません"
+    confirm-disable: "<warn>モジュール <module> を無効にしますか？ これに依存するモジュールも無効になります。"
   feature:
     unknown: "<error><feature> という機能はありません。"
     stats: "<accent>機能: <total></accent> <muted>|</muted> <info>稼働中 <active>、サーバーで確認済み <server_tested>、単体テスト済み <unit_tested>、未検証 <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>機能 <feature> をオンにしました。"
     disabled: "<success>機能 <feature> をオフにしました。"
     exported: "<success>機能一覧を <file> に書き出しました。"
+    hover-module: "<module> の機能を表示します"
+    confirm-disable: "<warn>機能 <feature> を全員に対して無効にしますか？"
   language:
     unknown: "<error><language> という言語はありません。"
     changed: "<success>言語を <language> に変更しました。"

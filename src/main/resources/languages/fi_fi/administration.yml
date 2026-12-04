@@ -6,6 +6,8 @@ admin:
     header: "<accent>Komennot</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Mikään komento ei vastaa hakuasi."
+    hover-search: "Kirjoita sana komennon perään hakeaksesi listasta"
+    hover-clear: "Näytä taas kaikki komennot"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Ensimmäinen liittyminen: <first_join>\n<info>Viimeksi nähty: <last_seen>\n<info>Peliaika: <playtime>\n<info>Kieli: <language>\n<info>Superylläpitäjä: <superadmin>"
     online: "<success>paikalla"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Ota käyttöön napsauttamalla"
     click-disable: "Poista käytöstä napsauttamalla"
     click-none: "Ei muutettavissa tässä"
+    confirm-disable: "<warn>Poistetaanko moduuli <module> käytöstä? Sitä tarvitsevat moduulit poistuvat myös käytöstä."
   feature:
     unknown: "<error>Ominaisuutta nimeltä <feature> ei ole."
     stats: "<accent>Ominaisuudet: <total></accent> <muted>|</muted> <info>aktiivisia <active>, testattu palvelimella <server_tested>, yksikkötestattu <unit_tested>, testaamatta <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Ominaisuus <feature> otettiin käyttöön."
     disabled: "<success>Ominaisuus <feature> poistettiin käytöstä."
     exported: "<success>Ominaisuusluettelo kirjoitettiin tiedostoon <file>."
+    hover-module: "Näytä moduulin <module> ominaisuudet"
+    confirm-disable: "<warn>Poistetaanko ominaisuus <feature> käytöstä kaikilta?"
   language:
     unknown: "<error>Kieltä nimeltä <language> ei ole."
     changed: "<success>Kielesi on nyt <language>."

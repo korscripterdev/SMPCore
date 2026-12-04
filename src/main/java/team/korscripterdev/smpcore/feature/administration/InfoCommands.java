@@ -1,8 +1,8 @@
 package team.korscripterdev.smpcore.feature.administration;
 
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import team.korscripterdev.smpcore.command.CommandCall;
@@ -11,6 +11,10 @@ import team.korscripterdev.smpcore.command.CommandSettings;
 import team.korscripterdev.smpcore.command.CommandSpec;
 import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.dialog.MainMenu;
+import team.korscripterdev.smpcore.interactive.Button;
+import team.korscripterdev.smpcore.interactive.ButtonGroup;
+import team.korscripterdev.smpcore.interactive.ButtonRole;
+import team.korscripterdev.smpcore.interactive.PageView;
 import team.korscripterdev.smpcore.player.KnownPlayer;
 import team.korscripterdev.smpcore.util.Times;
 
@@ -21,6 +25,7 @@ import java.util.Locale;
 final class InfoCommands {
 
     private static final int HELP_PAGE_SIZE = 10;
+    private static final String M = AdministrationModule.ID;
 
     private final SMPCore core;
 
@@ -72,23 +77,30 @@ final class InfoCommands {
                 visible.add(spec);
             }
         }
-        int pages = Math.max(1, (visible.size() + HELP_PAGE_SIZE - 1) / HELP_PAGE_SIZE);
-        page = Math.max(1, Math.min(page, pages));
-        call.reply("admin.help.header", Placeholder.unparsed("page", String.valueOf(page)),
-                Placeholder.unparsed("pages", String.valueOf(pages)));
+        PageView view = PageView.of(visible.size(), HELP_PAGE_SIZE, page);
+        call.reply("admin.help.header", Placeholder.unparsed("page", String.valueOf(view.page())),
+                Placeholder.unparsed("pages", String.valueOf(view.pages())));
+        Button searchButton = Button.suggest(ButtonRole.INFO, "interactive.button.search", "smpcore", "help")
+                .hover("admin.help.hover-search").optional();
+        Button clearButton = Button.run(ButtonRole.WARNING, "interactive.button.clear-search", "smpcore", "help")
+                .hover("admin.help.hover-clear").showIf(!search.isEmpty());
         if (visible.isEmpty()) {
-            call.reply("admin.help.none");
+            core.interactions().send(call.sender(), M, "admin.help.none", new TagResolver[0], searchButton, clearButton);
             return;
         }
-        for (CommandSpec spec : visible.subList((page - 1) * HELP_PAGE_SIZE, Math.min(visible.size(), page * HELP_PAGE_SIZE))) {
+        for (CommandSpec spec : view.slice(visible)) {
             CommandSettings settings = core.commands().settings(spec.id());
             String labels = "/" + settings.name() + (settings.shortName().equals(settings.name()) ? "" : ", /" + settings.shortName());
             Component description = spec.feature().isEmpty() ? Component.empty()
                     : core.messages().render(call.sender(), "feature." + spec.feature());
-            call.sender().sendMessage(core.messages().render(call.sender(), "admin.help.entry",
-                    Placeholder.unparsed("command", labels), Placeholder.component("description", description))
-                    .clickEvent(ClickEvent.suggestCommand("/" + settings.name() + " ")));
+            call.sender().sendMessage(core.interactions().link(call.sender(), M, core.messages().render(call.sender(), "admin.help.entry",
+                            Placeholder.unparsed("command", labels), Placeholder.component("description", description)),
+                    Button.suggest(ButtonRole.INFO, "interactive.button.use", spec.id()).group(ButtonGroup.DETAILS)
+                            .hover("interactive.hover-suggest")));
         }
+        core.interactions().sendPageBar(call.sender(), M, view, "smpcore",
+                p -> search.isEmpty() ? new String[]{"help", String.valueOf(p)} : new String[]{"help", search, String.valueOf(p)},
+                search, searchButton, clearButton);
     }
 
     void player(CommandCall call) throws CommandFailure {
@@ -105,6 +117,16 @@ final class InfoCommands {
                 Placeholder.component("status", core.messages().render(call.sender(), online != null ? "admin.player.online" : "admin.player.offline")),
                 Placeholder.component("superadmin", core.messages().render(call.sender(),
                         core.superAdmins().isSuperAdmin(target.uuid()) ? "admin.answer-yes" : "admin.answer-no")));
+        // Profile shortcuts into other modules; each only shows when that command exists and the viewer may use it.
+        String name = target.name();
+        core.interactions().sendRow(call.sender(), M,
+                Button.copy(ButtonRole.INFO, "interactive.button.copy-uuid", target.uuid().toString()).group(ButtonGroup.DETAILS)
+                        .hover("interactive.hover-copy"),
+                Button.run(ButtonRole.INFO, "interactive.button.balance", "balance", name).group(ButtonGroup.DETAILS),
+                Button.run(ButtonRole.INFO, "interactive.button.transactions", "transactions", name).group(ButtonGroup.DETAILS),
+                Button.run(ButtonRole.INFO, "interactive.button.teleports", "teleportaudit", name).group(ButtonGroup.DETAILS),
+                Button.run(ButtonRole.INFO, "interactive.button.kills", "killstats", name).group(ButtonGroup.DETAILS),
+                Button.run(ButtonRole.WARNING, "interactive.button.teleport-to", "teleportto", name).showIf(online != null));
     }
 
     List<String> suggestPlayers(CommandCall call) {

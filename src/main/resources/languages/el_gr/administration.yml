@@ -6,6 +6,8 @@ admin:
     header: "<accent>Εντολές</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Καμία εντολή δεν ταιριάζει με την αναζήτησή σου."
+    hover-search: "Γράψε μια λέξη μετά την εντολή για αναζήτηση στη λίστα"
+    hover-clear: "Εμφάνιση ξανά όλων των εντολών"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Πρώτη σύνδεση: <first_join>\n<info>Τελευταία εμφάνιση: <last_seen>\n<info>Χρόνος παιχνιδιού: <playtime>\n<info>Γλώσσα: <language>\n<info>Υπερδιαχειριστής: <superadmin>"
     online: "<success>συνδεδεμένος"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Κάνε κλικ για ενεργοποίηση"
     click-disable: "Κάνε κλικ για απενεργοποίηση"
     click-none: "Δεν μπορεί να αλλάξει εδώ"
+    confirm-disable: "<warn>Απενεργοποίηση του module <module>; Όσα modules το χρειάζονται θα απενεργοποιηθούν επίσης."
   feature:
     unknown: "<error>Δεν υπάρχει δυνατότητα με όνομα <feature>."
     stats: "<accent>Δυνατότητες: <total></accent> <muted>|</muted> <info>ενεργές <active>, ελεγμένες σε διακομιστή <server_tested>, με unit tests <unit_tested>, μη ελεγμένες <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Ενεργοποιήθηκε η δυνατότητα <feature>."
     disabled: "<success>Απενεργοποιήθηκε η δυνατότητα <feature>."
     exported: "<success>Ο κατάλογος δυνατοτήτων γράφτηκε στο <file>."
+    hover-module: "Εμφάνιση των λειτουργιών του <module>"
+    confirm-disable: "<warn>Απενεργοποίηση της λειτουργίας <feature> για όλους;"
   language:
     unknown: "<error>Δεν υπάρχει γλώσσα με όνομα <language>."
     changed: "<success>Η γλώσσα σου είναι τώρα <language>."

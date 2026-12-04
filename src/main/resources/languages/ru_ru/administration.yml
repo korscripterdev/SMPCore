@@ -6,6 +6,8 @@ admin:
     header: "<accent>Команды</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Нет команд, подходящих под ваш запрос."
+    hover-search: "Введите слово после команды, чтобы искать по списку"
+    hover-clear: "Снова показать все команды"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Первый вход: <first_join>\n<info>Последний раз в сети: <last_seen>\n<info>Время в игре: <playtime>\n<info>Язык: <language>\n<info>Суперадминистратор: <superadmin>"
     online: "<success>в сети"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Нажмите, чтобы включить"
     click-disable: "Нажмите, чтобы выключить"
     click-none: "Здесь изменить нельзя"
+    confirm-disable: "<warn>Выключить модуль <module>? Зависящие от него модули тоже выключатся."
   feature:
     unknown: "<error>Функции <feature> не существует."
     stats: "<accent>Функций: <total></accent> <muted>|</muted> <info>активно <active>, проверено на сервере <server_tested>, покрыто юнит-тестами <unit_tested>, не проверено <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Функция <feature> включена."
     disabled: "<success>Функция <feature> выключена."
     exported: "<success>Справочник функций записан в <file>."
+    hover-module: "Показать функции модуля <module>"
+    confirm-disable: "<warn>Выключить функцию <feature> для всех?"
   language:
     unknown: "<error>Языка <language> не существует."
     changed: "<success>Ваш язык теперь <language>."

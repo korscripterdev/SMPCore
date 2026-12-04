@@ -6,6 +6,8 @@ admin:
     header: "<accent>Kommandon</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Inga kommandon matchar din sökning."
+    hover-search: "Skriv ett ord efter kommandot för att söka i listan"
+    hover-clear: "Visa alla kommandon igen"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Först ansluten: <first_join>\n<info>Senast sedd: <last_seen>\n<info>Speltid: <playtime>\n<info>Språk: <language>\n<info>Superadministratör: <superadmin>"
     online: "<success>online"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Klicka för att aktivera"
     click-disable: "Klicka för att stänga av"
     click-none: "Kan inte ändras här"
+    confirm-disable: "<warn>Stänga av modulen <module>? Moduler som behöver den stängs också av."
   feature:
     unknown: "<error>Det finns ingen funktion som heter <feature>."
     stats: "<accent>Funktioner: <total></accent> <muted>|</muted> <info>aktiva <active>, testade på server <server_tested>, enhetstestade <unit_tested>, otestade <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Aktiverade funktionen <feature>."
     disabled: "<success>Stängde av funktionen <feature>."
     exported: "<success>Skrev funktionsreferensen till <file>."
+    hover-module: "Visa funktionerna i <module>"
+    confirm-disable: "<warn>Stänga av funktionen <feature> för alla?"
   language:
     unknown: "<error>Det finns inget språk som heter <language>."
     changed: "<success>Ditt språk är nu <language>."

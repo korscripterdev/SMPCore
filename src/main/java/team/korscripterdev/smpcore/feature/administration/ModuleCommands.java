@@ -10,6 +10,9 @@ import team.korscripterdev.smpcore.command.CommandCall;
 import team.korscripterdev.smpcore.command.CommandFailure;
 import team.korscripterdev.smpcore.command.Suggester;
 import team.korscripterdev.smpcore.core.SMPCore;
+import team.korscripterdev.smpcore.interactive.Button;
+import team.korscripterdev.smpcore.interactive.ButtonGroup;
+import team.korscripterdev.smpcore.interactive.ButtonRole;
 import team.korscripterdev.smpcore.module.ModuleManager;
 import team.korscripterdev.smpcore.module.SmpModule;
 
@@ -18,6 +21,8 @@ import java.util.List;
 import java.util.Locale;
 
 final class ModuleCommands implements Suggester {
+
+    private static final String M = AdministrationModule.ID;
 
     private static final String TOGGLE = AdministrationModule.P + "modules.toggle";
 
@@ -38,7 +43,10 @@ final class ModuleCommands implements Suggester {
             }
             case "disable", "off" -> {
                 call.require(TOGGLE);
-                toggle(call.sender(), module(call), false);
+                SmpModule module = module(call);
+                if (core.interactions().confirmed(call, M, "admin.module.confirm-disable", Placeholder.unparsed("module", module.id()))) {
+                    toggle(call.sender(), module, false);
+                }
             }
             default -> throw call.usage();
         }
@@ -56,11 +64,29 @@ final class ModuleCommands implements Suggester {
     private void list(CommandSender sender) {
         core.messages().send(sender, "admin.module.header");
         for (SmpModule module : core.modules().modules()) {
-            core.messages().send(sender, "admin.module.entry",
-                    Placeholder.unparsed("module", module.id()),
-                    Placeholder.component("state", state(sender, module.id())),
-                    Placeholder.unparsed("features", String.valueOf(core.features().byModule(module.id()).size())));
+            core.interactions().sendLine(sender, M, core.messages().render(sender, "admin.module.entry",
+                            Placeholder.unparsed("module", module.id()),
+                            Placeholder.component("state", state(sender, module.id())),
+                            Placeholder.unparsed("features", String.valueOf(core.features().byModule(module.id()).size()))),
+                    Button.run(ButtonRole.INFO, "interactive.button.details", "smpcore", "modules", "info", module.id())
+                            .group(ButtonGroup.DETAILS).hover("interactive.hover-details").optional(),
+                    toggleButton(module));
         }
+        if (sender instanceof Player) {
+            core.interactions().sendRow(sender, M, Button.open(ButtonRole.INFO, "interactive.button.open-menu", this::openDialog)
+                    .group(ButtonGroup.GUI_LINKS).permission(AdministrationModule.P + "modules").hover("interactive.hover-open-menu")
+                    .typed("smpcore", "modules").optional());
+        }
+    }
+
+    /** Enable or disable, for viewers who may toggle modules; it only acts if the module is still in that state. */
+    private Button toggleButton(SmpModule module) {
+        boolean enabled = core.modules().isEnabled(module.id());
+        return Button.run(enabled ? ButtonRole.NEGATIVE : ButtonRole.POSITIVE,
+                        enabled ? "interactive.button.disable" : "interactive.button.enable",
+                        "smpcore", "modules", enabled ? "disable" : "enable", module.id())
+                .permission(TOGGLE).showIf(!module.required()).hover(enabled ? "interactive.hover-disable" : "interactive.hover-enable")
+                .guard(p -> core.modules().isEnabled(module.id()) == enabled);
     }
 
     private Component state(CommandSender viewer, String id) {
@@ -76,6 +102,9 @@ final class ModuleCommands implements Suggester {
                 Placeholder.unparsed("dependencies", module.dependencies().isEmpty() ? "-" : String.join(", ", module.dependencies())),
                 Placeholder.unparsed("features", String.valueOf(core.features().byModule(module.id()).size())),
                 Placeholder.unparsed("reason", failure == null ? "-" : failure));
+        core.interactions().sendRow(call.sender(), M, toggleButton(module),
+                Button.run(ButtonRole.INFO, "interactive.button.view-list", "smpcore", "features", "list", module.id())
+                        .group(ButtonGroup.DETAILS).hover("admin.feature.hover-module", Placeholder.unparsed("module", module.id())));
     }
 
     boolean toggle(CommandSender sender, SmpModule module, boolean enable) {

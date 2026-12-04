@@ -6,6 +6,8 @@ admin:
     header: "<accent>Parancsok</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Egy parancs sem felel meg a keresésnek."
+    hover-search: "Írj egy szót a parancs után a lista kereséséhez"
+    hover-clear: "Újra az összes parancs mutatása"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Első belépés: <first_join>\n<info>Utoljára látva: <last_seen>\n<info>Játékidő: <playtime>\n<info>Nyelv: <language>\n<info>Szuperadminisztrátor: <superadmin>"
     online: "<success>online"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Kattints a bekapcsoláshoz"
     click-disable: "Kattints a kikapcsoláshoz"
     click-none: "Itt nem módosítható"
+    confirm-disable: "<warn>Kikapcsolod a(z) <module> modult? Az erre épülő modulok is kikapcsolnak."
   feature:
     unknown: "<error>Nincs <feature> nevű funkció."
     stats: "<accent>Funkciók: <total></accent> <muted>|</muted> <info>aktív <active>, szerveren tesztelt <server_tested>, egységtesztelt <unit_tested>, teszteletlen <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Funkció bekapcsolva: <feature>."
     disabled: "<success>Funkció kikapcsolva: <feature>."
     exported: "<success>A funkciók leírása ide került: <file>."
+    hover-module: "A(z) <module> funkcióinak mutatása"
+    confirm-disable: "<warn>Kikapcsolod a(z) <feature> funkciót mindenkinek?"
   language:
     unknown: "<error>Nincs <language> nevű nyelv."
     changed: "<success>A nyelved mostantól: <language>."

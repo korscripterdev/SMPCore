@@ -6,6 +6,8 @@ admin:
     header: "<accent>פקודות</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>אין פקודות שתואמות לחיפוש שלך."
+    hover-search: "כתוב מילה אחרי הפקודה כדי לחפש ברשימה"
+    hover-clear: "להציג שוב את כל הפקודות"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>כניסה ראשונה: <first_join>\n<info>נראה לאחרונה: <last_seen>\n<info>זמן משחק: <playtime>\n<info>שפה: <language>\n<info>מנהל-על: <superadmin>"
     online: "<success>מחובר"
@@ -39,6 +41,7 @@ admin:
     click-enable: "לחיצה להפעלה"
     click-disable: "לחיצה להשבתה"
     click-none: "לא ניתן לשנות מכאן"
+    confirm-disable: "<warn>להשבית את המודול <module>? מודולים שתלויים בו יושבתו גם הם."
   feature:
     unknown: "<error>אין תכונה בשם: <feature>"
     stats: "<accent>תכונות: <total></accent> <muted>|</muted> <info>פעילות <active>, נבדקו בשרת <server_tested>, עם בדיקות יחידה <unit_tested>, לא נבדקו <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>התכונה הופעלה: <feature>"
     disabled: "<success>התכונה הושבתה: <feature>"
     exported: "<success>רשימת התכונות נכתבה אל: <file>"
+    hover-module: "להציג את התכונות של <module>"
+    confirm-disable: "<warn>להשבית את התכונה <feature> לכולם?"
   language:
     unknown: "<error>אין שפה בשם: <language>"
     changed: "<success>השפה שלך היא עכשיו: <language>"

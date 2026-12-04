@@ -6,6 +6,8 @@ admin:
     header: "<accent>命令</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>没有符合搜索的命令。"
+    hover-search: "在命令后输入关键词以搜索列表"
+    hover-clear: "重新显示所有命令"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID：<muted><uuid>\n<info>首次加入：<first_join>\n<info>最后在线：<last_seen>\n<info>游戏时长：<playtime>\n<info>语言：<language>\n<info>超级管理员：<superadmin>"
     online: "<success>在线"
@@ -39,6 +41,7 @@ admin:
     click-enable: "点击启用"
     click-disable: "点击禁用"
     click-none: "无法在此更改"
+    confirm-disable: "<warn>要停用模块 <module> 吗？依赖它的模块也会被停用。"
   feature:
     unknown: "<error>没有名为 <feature> 的功能。"
     stats: "<accent>功能：<total></accent> <muted>|</muted> <info>启用 <active>，服务器已测试 <server_tested>，单元已测试 <unit_tested>，未测试 <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>已启用功能 <feature>。"
     disabled: "<success>已禁用功能 <feature>。"
     exported: "<success>功能参考已写入 <file>。"
+    hover-module: "查看 <module> 的功能"
+    confirm-disable: "<warn>要为所有人停用功能 <feature> 吗？"
   language:
     unknown: "<error>没有名为 <language> 的语言。"
     changed: "<success>你的语言已设为 <language>。"

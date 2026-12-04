@@ -6,6 +6,8 @@ admin:
     header: "<accent>कमांड</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>तुम्हारी खोज से कोई कमांड मेल नहीं खाती।"
+    hover-search: "सूची में खोजने के लिए कमांड के बाद कोई शब्द लिखें"
+    hover-clear: "सभी कमांड फिर से दिखाएँ"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>पहली बार आए: <first_join>\n<info>आखिरी बार देखे गए: <last_seen>\n<info>खेलने का समय: <playtime>\n<info>भाषा: <language>\n<info>सुपर एडमिन: <superadmin>"
     online: "<success>ऑनलाइन"
@@ -39,6 +41,7 @@ admin:
     click-enable: "चालू करने के लिए क्लिक करो"
     click-disable: "बंद करने के लिए क्लिक करो"
     click-none: "यहाँ से बदला नहीं जा सकता"
+    confirm-disable: "<warn>क्या मॉड्यूल <module> बंद करें? इस पर निर्भर मॉड्यूल भी बंद हो जाएँगे।"
   feature:
     unknown: "<error><feature> नाम का कोई फ़ीचर नहीं है।"
     stats: "<accent>फ़ीचर: <total></accent> <muted>|</muted> <info>चालू <active>, सर्वर पर जाँचे गए <server_tested>, यूनिट टेस्ट वाले <unit_tested>, बिना जाँचे <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>फ़ीचर <feature> चालू किया गया।"
     disabled: "<success>फ़ीचर <feature> बंद किया गया।"
     exported: "<success>फ़ीचर सूची <file> में लिखी गई।"
+    hover-module: "<module> की सुविधाएँ दिखाएँ"
+    confirm-disable: "<warn>क्या सुविधा <feature> सभी के लिए बंद करें?"
   language:
     unknown: "<error><language> नाम की कोई भाषा नहीं है।"
     changed: "<success>तुम्हारी भाषा अब <language> है।"

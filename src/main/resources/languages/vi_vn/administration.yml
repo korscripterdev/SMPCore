@@ -6,6 +6,8 @@ admin:
     header: "<accent>Lệnh</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Không có lệnh nào khớp với tìm kiếm của bạn."
+    hover-search: "Gõ một từ sau lệnh để tìm trong danh sách"
+    hover-clear: "Hiện lại tất cả lệnh"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Lần đầu vào: <first_join>\n<info>Lần cuối thấy: <last_seen>\n<info>Thời gian chơi: <playtime>\n<info>Ngôn ngữ: <language>\n<info>Siêu quản trị: <superadmin>"
     online: "<success>trực tuyến"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Nhấp để bật"
     click-disable: "Nhấp để tắt"
     click-none: "Không thể thay đổi tại đây"
+    confirm-disable: "<warn>Tắt mô-đun <module>? Các mô-đun cần nó cũng sẽ bị tắt."
   feature:
     unknown: "<error>Không có tính năng nào tên <feature>."
     stats: "<accent>Tính năng: <total></accent> <muted>|</muted> <info>đang bật <active>, đã thử trên máy chủ <server_tested>, có unit test <unit_tested>, chưa thử <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Đã bật tính năng <feature>."
     disabled: "<success>Đã tắt tính năng <feature>."
     exported: "<success>Đã ghi danh sách tính năng vào <file>."
+    hover-module: "Xem các tính năng của <module>"
+    confirm-disable: "<warn>Tắt tính năng <feature> cho mọi người?"
   language:
     unknown: "<error>Không có ngôn ngữ nào tên <language>."
     changed: "<success>Ngôn ngữ của bạn giờ là <language>."

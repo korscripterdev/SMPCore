@@ -6,6 +6,8 @@ admin:
     header: "<accent>Команди</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Няма команди, отговарящи на търсенето."
+    hover-search: "Напиши дума след командата, за да търсиш в списъка"
+    hover-clear: "Покажи отново всички команди"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Първо влизане: <first_join>\n<info>Последно видян: <last_seen>\n<info>Време в игра: <playtime>\n<info>Език: <language>\n<info>Суперадминистратор: <superadmin>"
     online: "<success>на линия"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Щракни, за да включиш"
     click-disable: "Щракни, за да изключиш"
     click-none: "Не може да се промени тук"
+    confirm-disable: "<warn>Да се изключи ли модулът <module>? Модулите, които зависят от него, също ще се изключат."
   feature:
     unknown: "<error>Няма функция с име <feature>."
     stats: "<accent>Функции: <total></accent> <muted>|</muted> <info>активни <active>, тествани на сървър <server_tested>, с модулни тестове <unit_tested>, нетествани <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Функцията <feature> е включена."
     disabled: "<success>Функцията <feature> е изключена."
     exported: "<success>Описанието на функциите е записано в <file>."
+    hover-module: "Покажи функциите на <module>"
+    confirm-disable: "<warn>Да се изключи ли функцията <feature> за всички?"
   language:
     unknown: "<error>Няма език с име <language>."
     changed: "<success>Езикът ти вече е <language>."

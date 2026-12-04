@@ -7,6 +7,10 @@ import team.korscripterdev.smpcore.command.CommandFailure;
 import team.korscripterdev.smpcore.command.Suggester;
 import team.korscripterdev.smpcore.configuration.YamlFile;
 import team.korscripterdev.smpcore.core.SMPCore;
+import team.korscripterdev.smpcore.interactive.Button;
+import team.korscripterdev.smpcore.interactive.ButtonGroup;
+import team.korscripterdev.smpcore.interactive.ButtonRole;
+import team.korscripterdev.smpcore.interactive.PageView;
 import team.korscripterdev.smpcore.registry.FeatureDefinition;
 import team.korscripterdev.smpcore.registry.FeatureDocumentation;
 import team.korscripterdev.smpcore.registry.Verification;
@@ -23,6 +27,7 @@ final class FeatureCommands implements Suggester {
 
     private static final String TOGGLE = AdministrationModule.P + "features.toggle";
     private static final int PAGE_SIZE = 12;
+    private static final String M = AdministrationModule.ID;
 
     private final SMPCore core;
 
@@ -42,7 +47,10 @@ final class FeatureCommands implements Suggester {
             }
             case "disable", "off" -> {
                 call.require(TOGGLE);
-                toggle(call, feature(call), false);
+                FeatureDefinition feature = feature(call);
+                if (core.interactions().confirmed(call, M, "admin.feature.confirm-disable", Placeholder.unparsed("feature", feature.id()))) {
+                    toggle(call, feature, false);
+                }
             }
             case "export" -> export(call);
             default -> throw call.usage();
@@ -66,8 +74,11 @@ final class FeatureCommands implements Suggester {
                 Placeholder.unparsed("server_tested", String.valueOf(verification.get(Verification.SERVER_TESTED))),
                 Placeholder.unparsed("unit_tested", String.valueOf(verification.get(Verification.UNIT_TESTED))),
                 Placeholder.unparsed("untested", String.valueOf(verification.get(Verification.UNTESTED))));
-        core.features().countByModule().forEach((module, count) -> call.reply("admin.feature.module-count",
-                Placeholder.unparsed("module", module), Placeholder.unparsed("count", String.valueOf(count))));
+        core.features().countByModule().forEach((module, count) -> call.sender().sendMessage(core.interactions().link(call.sender(), M,
+                core.messages().render(call.sender(), "admin.feature.module-count",
+                        Placeholder.unparsed("module", module), Placeholder.unparsed("count", String.valueOf(count))),
+                Button.run(ButtonRole.INFO, "interactive.button.view-list", "smpcore", "features", "list", module)
+                        .group(ButtonGroup.DETAILS).hover("admin.feature.hover-module", Placeholder.unparsed("module", module)))));
     }
 
     private void list(CommandCall call) {
@@ -78,14 +89,20 @@ final class FeatureCommands implements Suggester {
             page = Integer.parseInt(last);
         }
         List<FeatureDefinition> features = module == null ? core.features().all() : core.features().byModule(module);
-        int pages = Math.max(1, (features.size() + PAGE_SIZE - 1) / PAGE_SIZE);
-        page = Math.max(1, Math.min(page, pages));
-        call.reply("admin.feature.header", Placeholder.unparsed("page", String.valueOf(page)), Placeholder.unparsed("pages", String.valueOf(pages)));
-        for (FeatureDefinition feature : features.subList((page - 1) * PAGE_SIZE, Math.min(features.size(), page * PAGE_SIZE))) {
-            call.reply(core.features().isActive(feature.id()) ? "admin.feature.entry-on" : "admin.feature.entry-off",
-                    Placeholder.unparsed("feature", feature.id()),
-                    Placeholder.component("description", core.messages().render(call.sender(), feature.translationKey())));
+        PageView view = PageView.of(features.size(), PAGE_SIZE, page);
+        call.reply("admin.feature.header", Placeholder.unparsed("page", String.valueOf(view.page())),
+                Placeholder.unparsed("pages", String.valueOf(view.pages())));
+        for (FeatureDefinition feature : view.slice(features)) {
+            call.sender().sendMessage(core.interactions().link(call.sender(), M, core.messages().render(call.sender(),
+                            core.features().isActive(feature.id()) ? "admin.feature.entry-on" : "admin.feature.entry-off",
+                            Placeholder.unparsed("feature", feature.id()),
+                            Placeholder.component("description", core.messages().render(call.sender(), feature.translationKey()))),
+                    Button.run(ButtonRole.INFO, "interactive.button.details", "smpcore", "features", "info", feature.id())
+                            .group(ButtonGroup.DETAILS).hover("interactive.hover-details")));
         }
+        core.interactions().sendPageBar(call.sender(), M, view, "smpcore",
+                p -> module == null ? new String[]{"features", "list", String.valueOf(p)}
+                        : new String[]{"features", "list", module, String.valueOf(p)}, module);
     }
 
     private void info(CommandCall call, FeatureDefinition feature) {
@@ -99,6 +116,15 @@ final class FeatureCommands implements Suggester {
                 Placeholder.unparsed("verification", feature.verification().name()),
                 Placeholder.component("state", core.messages().render(call.sender(),
                         core.features().isActive(feature.id()) ? "admin.feature.active" : "admin.feature.inactive")));
+        boolean disabled = core.features().disabledIds().contains(feature.id());
+        core.interactions().sendRow(call.sender(), M,
+                Button.run(disabled ? ButtonRole.POSITIVE : ButtonRole.NEGATIVE,
+                                disabled ? "interactive.button.enable" : "interactive.button.disable",
+                                "smpcore", "features", disabled ? "enable" : "disable", feature.id())
+                        .permission(TOGGLE).hover(disabled ? "interactive.hover-enable" : "interactive.hover-disable")
+                        .guard(p -> core.features().disabledIds().contains(feature.id()) == disabled),
+                Button.run(ButtonRole.INFO, "interactive.button.view-list", "smpcore", "features", "list", feature.module())
+                        .group(ButtonGroup.DETAILS).hover("admin.feature.hover-module", Placeholder.unparsed("module", feature.module())));
     }
 
     private void toggle(CommandCall call, FeatureDefinition feature, boolean enable) throws CommandFailure {

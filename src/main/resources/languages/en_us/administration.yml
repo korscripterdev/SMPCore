@@ -6,6 +6,8 @@ admin:
     header: "<accent>Commands</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>No commands match your search."
+    hover-search: "Type a word after the command to search the list"
+    hover-clear: "Show every command again"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>First joined: <first_join>\n<info>Last seen: <last_seen>\n<info>Playtime: <playtime>\n<info>Language: <language>\n<info>Super administrator: <superadmin>"
     online: "<success>online"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Click to enable"
     click-disable: "Click to disable"
     click-none: "Cannot be changed here"
+    confirm-disable: "<warn>Turn off the module <module>? Modules that need it are turned off too."
   feature:
     unknown: "<error>There is no feature called <feature>."
     stats: "<accent>Features: <total></accent> <muted>|</muted> <info>active <active>, tested on a server <server_tested>, unit tested <unit_tested>, untested <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Enabled feature <feature>."
     disabled: "<success>Disabled feature <feature>."
     exported: "<success>Wrote the feature reference to <file>."
+    hover-module: "Show the features of <module>"
+    confirm-disable: "<warn>Turn off the feature <feature> for everyone?"
   language:
     unknown: "<error>There is no language called <language>."
     changed: "<success>Your language is now <language>."

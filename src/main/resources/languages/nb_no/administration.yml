@@ -6,6 +6,8 @@ admin:
     header: "<accent>Kommandoer</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Ingen kommandoer passer søket ditt."
+    hover-search: "Skriv et ord etter kommandoen for å søke i listen"
+    hover-clear: "Vis alle kommandoer igjen"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Første pålogging: <first_join>\n<info>Sist sett: <last_seen>\n<info>Spilletid: <playtime>\n<info>Språk: <language>\n<info>Superadministrator: <superadmin>"
     online: "<success>pålogget"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Klikk for å slå på"
     click-disable: "Klikk for å slå av"
     click-none: "Kan ikke endres her"
+    confirm-disable: "<warn>Slå av modulen <module>? Moduler som trenger den, slås også av."
   feature:
     unknown: "<error>Det finnes ingen funksjon som heter <feature>."
     stats: "<accent>Funksjoner: <total></accent> <muted>|</muted> <info>aktive <active>, testet på server <server_tested>, enhetstestet <unit_tested>, utestet <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Slo på funksjonen <feature>."
     disabled: "<success>Slo av funksjonen <feature>."
     exported: "<success>Skrev funksjonsoversikten til <file>."
+    hover-module: "Vis funksjonene i <module>"
+    confirm-disable: "<warn>Slå av funksjonen <feature> for alle?"
   language:
     unknown: "<error>Det finnes ikke noe språk som heter <language>."
     changed: "<success>Språket ditt er nå <language>."

@@ -6,6 +6,8 @@ admin:
     header: "<accent>명령어</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>검색과 일치하는 명령어가 없습니다."
+    hover-search: "명령어 뒤에 단어를 입력해 목록을 검색합니다"
+    hover-clear: "모든 명령어를 다시 봅니다"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>첫 접속: <first_join>\n<info>마지막 접속: <last_seen>\n<info>플레이 시간: <playtime>\n<info>언어: <language>\n<info>최고 관리자: <superadmin>"
     online: "<success>접속 중"
@@ -39,6 +41,7 @@ admin:
     click-enable: "클릭하여 활성화"
     click-disable: "클릭하여 비활성화"
     click-none: "여기에서 변경할 수 없습니다"
+    confirm-disable: "<warn><module> 모듈을 끌까요? 이 모듈이 필요한 모듈도 함께 꺼집니다."
   feature:
     unknown: "<error><feature>(이)라는 기능이 없습니다."
     stats: "<accent>기능: <total></accent> <muted>|</muted> <info>작동 중 <active>, 서버 테스트 완료 <server_tested>, 단위 테스트 완료 <unit_tested>, 미검증 <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success><feature> 기능을 켰습니다."
     disabled: "<success><feature> 기능을 껐습니다."
     exported: "<success>기능 목록을 <file>에 저장했습니다."
+    hover-module: "<module> 모듈의 기능을 봅니다"
+    confirm-disable: "<warn><feature> 기능을 모든 플레이어에게서 끌까요?"
   language:
     unknown: "<error><language>(이)라는 언어가 없습니다."
     changed: "<success>이제 언어가 <language>입니다."

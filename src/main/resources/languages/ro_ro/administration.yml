@@ -6,6 +6,8 @@ admin:
     header: "<accent>Comenzi</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Nicio comandă nu se potrivește căutării."
+    hover-search: "Scrie un cuvânt după comandă ca să cauți în listă"
+    hover-clear: "Arată din nou toate comenzile"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Prima intrare: <first_join>\n<info>Văzut ultima dată: <last_seen>\n<info>Timp de joc: <playtime>\n<info>Limbă: <language>\n<info>Superadministrator: <superadmin>"
     online: "<success>online"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Clic pentru a activa"
     click-disable: "Clic pentru a dezactiva"
     click-none: "Nu poate fi schimbat aici"
+    confirm-disable: "<warn>Dezactivezi modulul <module>? Modulele care depind de el vor fi dezactivate și ele."
   feature:
     unknown: "<error>Nu există o funcție numită <feature>."
     stats: "<accent>Funcții: <total></accent> <muted>|</muted> <info>active <active>, testate pe server <server_tested>, cu teste unitare <unit_tested>, netestate <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Funcția <feature> a fost activată."
     disabled: "<success>Funcția <feature> a fost dezactivată."
     exported: "<success>Descrierea funcțiilor a fost scrisă în <file>."
+    hover-module: "Arată funcțiile modulului <module>"
+    confirm-disable: "<warn>Dezactivezi funcția <feature> pentru toți?"
   language:
     unknown: "<error>Nu există o limbă numită <language>."
     changed: "<success>Limba ta este acum <language>."

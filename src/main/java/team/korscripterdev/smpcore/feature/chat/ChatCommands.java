@@ -14,6 +14,8 @@ import team.korscripterdev.smpcore.configuration.Durations;
 import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.gui.Items;
 import team.korscripterdev.smpcore.gui.PagedMenu;
+import team.korscripterdev.smpcore.interactive.Button;
+import team.korscripterdev.smpcore.interactive.ButtonRole;
 import team.korscripterdev.smpcore.player.KnownPlayer;
 
 import java.time.Duration;
@@ -398,8 +400,20 @@ final class ChatCommands {
             names.add(core.players().byId(uuid).map(KnownPlayer::name).orElse(uuid.toString()));
         }
         names.sort(String.CASE_INSENSITIVE_ORDER);
-        call.reply(names.isEmpty() ? "chat.ignore-list-empty" : "chat.ignore-list", Placeholder.unparsed("players", String.join(", ", names)),
-                Placeholder.unparsed("count", String.valueOf(names.size())));
+        if (names.isEmpty()) {
+            call.reply("chat.ignore-list-empty");
+            return;
+        }
+        call.reply("chat.ignore-list-header", Placeholder.unparsed("count", String.valueOf(names.size())));
+        for (String name : names) {
+            // Ignore toggles, so the button only acts while the player is still ignored.
+            UUID ignored = core.players().byName(name).map(KnownPlayer::uuid).orElse(null);
+            core.interactions().sendLine(player, ChatModule.ID,
+                    core.messages().render(player, "chat.list-entry", Placeholder.unparsed("player", name)),
+                    Button.run(ButtonRole.POSITIVE, "interactive.button.unignore", "ignore", name)
+                            .hover("chat.hover-unignore", Placeholder.unparsed("player", name))
+                            .guard(p -> ignored != null && service.profile(p.getUniqueId()).ignored.contains(ignored)).once());
+        }
     }
 
     // moderation
@@ -446,10 +460,13 @@ final class ChatCommands {
         call.reply("chat.mutes-header", Placeholder.unparsed("count", String.valueOf(list.size())));
         for (ChatStore.Mute mute : list) {
             String name = core.players().byId(mute.uuid()).map(KnownPlayer::name).orElse(mute.uuid().toString());
-            call.reply(mute.until() == 0 ? "chat.mutes-line" : "chat.mutes-line-timed", Placeholder.unparsed("player", name),
-                    Placeholder.unparsed("time", Durations.format(Duration.ofMillis(Math.max(0, mute.until() - System.currentTimeMillis())))),
-                    Placeholder.unparsed("reason", mute.reason() == null ? "-" : mute.reason()),
-                    Placeholder.unparsed("actor", mute.actor() == null ? "-" : mute.actor()));
+            core.interactions().sendLine(call.sender(), ChatModule.ID, core.messages().render(call.sender(),
+                            mute.until() == 0 ? "chat.mutes-line" : "chat.mutes-line-timed", Placeholder.unparsed("player", name),
+                            Placeholder.unparsed("time", Durations.format(Duration.ofMillis(Math.max(0, mute.until() - System.currentTimeMillis())))),
+                            Placeholder.unparsed("reason", mute.reason() == null ? "-" : mute.reason()),
+                            Placeholder.unparsed("actor", mute.actor() == null ? "-" : mute.actor())),
+                    Button.run(ButtonRole.POSITIVE, "interactive.button.unmute", "chatunmute", name)
+                            .hover("chat.hover-unmute", Placeholder.unparsed("player", name)).once());
         }
     }
 

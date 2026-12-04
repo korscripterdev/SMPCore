@@ -6,6 +6,8 @@ admin:
     header: "<accent>Komendy</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Żadna komenda nie pasuje do wyszukiwania."
+    hover-search: "Wpisz słowo po komendzie, aby przeszukać listę"
+    hover-clear: "Pokaż znowu wszystkie komendy"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Pierwsze wejście: <first_join>\n<info>Ostatnio widziany: <last_seen>\n<info>Czas gry: <playtime>\n<info>Język: <language>\n<info>Superadministrator: <superadmin>"
     online: "<success>online"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Kliknij, aby włączyć"
     click-disable: "Kliknij, aby wyłączyć"
     click-none: "Nie można tego zmienić tutaj"
+    confirm-disable: "<warn>Wyłączyć moduł <module>? Moduły, które go potrzebują, też zostaną wyłączone."
   feature:
     unknown: "<error>Nie ma funkcji o nazwie <feature>."
     stats: "<accent>Funkcje: <total></accent> <muted>|</muted> <info>aktywne <active>, sprawdzone na serwerze <server_tested>, z testami jednostkowymi <unit_tested>, niesprawdzone <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Włączono funkcję <feature>."
     disabled: "<success>Wyłączono funkcję <feature>."
     exported: "<success>Zapisano opis funkcji w <file>."
+    hover-module: "Pokaż funkcje modułu <module>"
+    confirm-disable: "<warn>Wyłączyć funkcję <feature> dla wszystkich?"
   language:
     unknown: "<error>Nie ma języka o nazwie <language>."
     changed: "<success>Twój język to teraz <language>."

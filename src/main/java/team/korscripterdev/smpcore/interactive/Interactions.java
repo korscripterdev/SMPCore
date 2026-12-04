@@ -157,7 +157,16 @@ public final class Interactions {
     }
 
     private Component hoverText(CommandSender viewer, Button button, String typed) {
-        Component hover = button.hoverKey == null ? null : messages.render(viewer, button.hoverKey, button.hoverResolvers);
+        Component hover = null;
+        if (button.hoverKey != null) {
+            hover = messages.render(viewer, button.hoverKey, button.hoverResolvers);
+        } else if (button.commandId != null) {
+            // Without its own hover text a command button explains itself with the command's feature description.
+            CommandSpec spec = commands.spec(button.commandId);
+            if (spec != null && !spec.feature().isEmpty() && messages.has("feature." + spec.feature())) {
+                hover = messages.render(viewer, "feature." + spec.feature());
+            }
+        }
         if (typed != null && button.kind != Button.Kind.SUGGEST) {
             Component line = messages.render(viewer, "interactive.hover-command", Placeholder.unparsed("command", typed));
             hover = hover == null ? line : hover.append(Component.newline()).append(line);

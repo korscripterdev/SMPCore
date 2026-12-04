@@ -6,6 +6,8 @@ admin:
     header: "<accent>Perintah</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Tidak ada perintah yang cocok dengan pencarianmu."
+    hover-search: "Ketik kata setelah perintah untuk mencari di daftar"
+    hover-clear: "Tampilkan lagi semua perintah"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Pertama masuk: <first_join>\n<info>Terakhir terlihat: <last_seen>\n<info>Waktu bermain: <playtime>\n<info>Bahasa: <language>\n<info>Superadmin: <superadmin>"
     online: "<success>online"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Klik untuk mengaktifkan"
     click-disable: "Klik untuk menonaktifkan"
     click-none: "Tidak bisa diubah di sini"
+    confirm-disable: "<warn>Matikan modul <module>? Modul yang membutuhkannya juga akan dimatikan."
   feature:
     unknown: "<error>Tidak ada fitur bernama <feature>."
     stats: "<accent>Fitur: <total></accent> <muted>|</muted> <info>aktif <active>, diuji di server <server_tested>, dengan unit test <unit_tested>, belum diuji <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Fitur <feature> diaktifkan."
     disabled: "<success>Fitur <feature> dinonaktifkan."
     exported: "<success>Daftar fitur ditulis ke <file>."
+    hover-module: "Lihat fitur <module>"
+    confirm-disable: "<warn>Matikan fitur <feature> untuk semua orang?"
   language:
     unknown: "<error>Tidak ada bahasa bernama <language>."
     changed: "<success>Bahasamu sekarang <language>."

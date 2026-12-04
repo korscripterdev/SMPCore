@@ -6,6 +6,8 @@ admin:
     header: "<accent>Comandi</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Nessun comando corrisponde alla tua ricerca."
+    hover-search: "Scrivi una parola dopo il comando per cercare nell’elenco"
+    hover-clear: "Mostra di nuovo tutti i comandi"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>Primo accesso: <first_join>\n<info>Visto l'ultima volta: <last_seen>\n<info>Tempo di gioco: <playtime>\n<info>Lingua: <language>\n<info>Super amministratore: <superadmin>"
     online: "<success>online"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Clicca per attivare"
     click-disable: "Clicca per disattivare"
     click-none: "Non modificabile qui"
+    confirm-disable: "<warn>Disattivare il modulo <module>? Anche i moduli che ne dipendono verranno disattivati."
   feature:
     unknown: "<error>Non esiste nessuna funzione chiamata <feature>."
     stats: "<accent>Funzioni: <total></accent> <muted>|</muted> <info>attive <active>, testate su un server <server_tested>, con test unitari <unit_tested>, non testate <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Funzione <feature> attivata."
     disabled: "<success>Funzione <feature> disattivata."
     exported: "<success>Il riferimento delle funzioni è stato scritto in <file>."
+    hover-module: "Mostra le funzioni di <module>"
+    confirm-disable: "<warn>Disattivare la funzione <feature> per tutti?"
   language:
     unknown: "<error>Non esiste nessuna lingua chiamata <language>."
     changed: "<success>La tua lingua ora è <language>."

@@ -6,6 +6,8 @@ admin:
     header: "<accent>Komutlar</accent> <muted>(<page>/<pages>)"
     entry: "<accent><command></accent> <muted>-</muted> <info><description>"
     none: "<info>Aramanla eşleşen komut yok."
+    hover-search: "Listede aramak için komuttan sonra bir kelime yaz"
+    hover-clear: "Tüm komutları yeniden göster"
   player:
     info: "<accent><player></accent> <status>\n<info>UUID: <muted><uuid>\n<info>İlk giriş: <first_join>\n<info>Son görülme: <last_seen>\n<info>Oynama süresi: <playtime>\n<info>Dil: <language>\n<info>Süper yönetici: <superadmin>"
     online: "<success>çevrimiçi"
@@ -39,6 +41,7 @@ admin:
     click-enable: "Etkinleştirmek için tıkla"
     click-disable: "Devre dışı bırakmak için tıkla"
     click-none: "Burada değiştirilemez"
+    confirm-disable: "<warn><module> modülü kapatılsın mı? Ona ihtiyaç duyan modüller de kapanır."
   feature:
     unknown: "<error>Böyle bir özellik yok: <feature>"
     stats: "<accent>Özellikler: <total></accent> <muted>|</muted> <info>etkin <active>, sunucuda test edilen <server_tested>, birim testli <unit_tested>, test edilmemiş <untested>"
@@ -52,6 +55,8 @@ admin:
     enabled: "<success>Özellik etkinleştirildi: <feature>"
     disabled: "<success>Özellik devre dışı bırakıldı: <feature>"
     exported: "<success>Özellik listesi yazıldı: <file>"
+    hover-module: "<module> özelliklerini göster"
+    confirm-disable: "<warn><feature> özelliği herkes için kapatılsın mı?"
   language:
     unknown: "<error>Böyle bir dil yok: <language>"
     changed: "<success>Dilin artık: <language>"

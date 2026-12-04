@@ -439,7 +439,7 @@ final class TpaCommands {
         ui().sendRow(player, M,
                 Button.run(s.accepting() ? ButtonRole.WARNING : ButtonRole.POSITIVE,
                         s.accepting() ? "interactive.button.turn-off" : "interactive.button.turn-on", "teleporttoggle")
-                        .hover("tpa.hover-toggle"),
+                        .hover("tpa.hover-toggle").guard(p -> settingsOf(p).accepting() == s.accepting()),
                 Button.run(ButtonRole.INFO, "interactive.button.settings", "teleportsettings").group(ButtonGroup.GUI_LINKS)
                         .hover("tpa.hover-settings"),
                 Button.run(ButtonRole.INFO, "interactive.button.requests", "teleportrequests").group(ButtonGroup.GUI_LINKS)
