@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Velkommen til serveren, <player>! <muted>(spiller #<number>)"
+  kit: "<success>Du fikk en startpakke."
+  money: "<success>Du fikk <amount> å starte med."
+  back: "<info>Velkommen tilbake! Du var borte i <time>."
+  motd: "<accent>Velkommen, <player>!\n<info><online>/<max> spillere pålogget.\n<muted>Trykk ESC for menyen, eller skriv /sc menu."

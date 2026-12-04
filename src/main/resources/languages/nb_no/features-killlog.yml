@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Egne dødsmeldinger"
+    localized: "Hver spiller leser dødsmeldinger på sitt eget språk"
+    player-kill: "Meldinger for spillere drept av spillere"
+    projectile-kill: "Meldinger for spillere skutt av spillere"
+    mob-kill: "Meldinger for spillere drept av vesener"
+    cause-messages: "Meldinger for fall, lava, drukning og andre årsaker"
+    weapon: "Vis drapsmannens våpen med verktøytips"
+    killer-health: "Vis drapsmannens gjenværende hjerter"
+    radius: "Vis dødsmeldinger bare i nærheten"
+    stats: "Drap, dødsfall og K/D-forhold per spiller"
+    log: "Vis en spillers siste drap og dødsfall"
+    top: "Vis spillerne med flest drap"
+    streaks: "Kunngjør drapsrekker"
+    best-streak: "Husk den beste rekken til hver spiller"
+    anti-farm: "Gjentatte drap på samme spiller innen kort tid teller ikke"

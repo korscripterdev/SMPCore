@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Meny med posten din"
+    send: "Send et skrevet brev"
+    offline: "Post når fram til spillere som er avlogget"
+    items: "Legg ved gjenstander via en kisteskjerm"
+    items-returned: "Gjenstander kommer tilbake når et brev ikke kan sendes"
+    claim: "Ta vedlagte gjenstander fra et brev"
+    claim-partial: "Gjenstander som ikke får plass, blir i brevet"
+    delete: "Slett brev uten gjenstander"
+    clear: "Slett alle leste brev uten gjenstander"
+    sendall: "Send et brev til alle spillere"
+    join-notice: "Si fra om ny post ved pålogging"
+    inbox-limit: "Begrens hvor mange brev en spiller kan ha"
+    length-limit: "Begrens lengden på brev"
+    menu-entry: "Postknapp i menyen"
