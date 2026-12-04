@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Καλώς ήρθες στον διακομιστή, <player>! <muted>(παίκτης #<number>)"
+  kit: "<success>Έλαβες ένα πακέτο εκκίνησης."
+  money: "<success>Έλαβες <amount> για να ξεκινήσεις."
+  back: "<info>Καλώς ήρθες πίσω! Έλειπες για <time>."
+  motd: "<accent>Καλώς ήρθες, <player>!\n<info><online>/<max> παίκτες συνδεδεμένοι.\n<muted>Πάτα ESC για το μενού ή γράψε /sc menu."
