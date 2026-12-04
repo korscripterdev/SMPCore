@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Mensagens de morte personalizadas"
+    localized: "Cada jogador lê as mensagens de morte no próprio idioma"
+    player-kill: "Mensagens para jogadores mortos por jogadores"
+    projectile-kill: "Mensagens para jogadores alvejados por jogadores"
+    mob-kill: "Mensagens para jogadores mortos por criaturas"
+    cause-messages: "Mensagens para quedas, lava, afogamento e outras causas"
+    weapon: "Mostrar a arma do assassino com a descrição"
+    killer-health: "Mostrar os corações restantes do assassino"
+    radius: "Mostrar mensagens de morte só por perto"
+    stats: "Abates, mortes e taxa K/D por jogador"
+    log: "Listar os abates e mortes recentes de um jogador"
+    top: "Listar os jogadores com mais abates"
+    streaks: "Anunciar sequências de abates"
+    best-streak: "Lembrar a melhor sequência de cada jogador"
+    anti-farm: "Abates repetidos no mesmo jogador em pouco tempo não contam"
