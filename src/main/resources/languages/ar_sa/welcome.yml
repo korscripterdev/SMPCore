@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>مرحبًا بك في الخادم يا <player>! <muted>(اللاعب رقم <number>)"
+  kit: "<success>استلمت حزمة البداية."
+  money: "<success>استلمت <amount> لتبدأ."
+  back: "<info>مرحبًا بعودتك! كنت غائبًا لمدة <time>."
+  motd: "<accent>مرحبًا يا <player>!\n<info><online>/<max> لاعبين متصلون.\n<muted>اضغط ESC لفتح القائمة أو اكتب /sc menu."
