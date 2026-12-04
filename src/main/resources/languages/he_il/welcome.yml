@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>ברוך הבא לשרת, <player>! <muted>(שחקן מס׳ <number>)"
+  kit: "<success>קיבלת ערכת פתיחה."
+  money: "<success>קיבלת <amount> כדי להתחיל."
+  back: "<info>ברוך שובך! לא היית כאן <time>."
+  motd: "<accent>ברוך הבא, <player>!\n<info><online>/<max> שחקנים מחוברים.\n<muted>יש ללחוץ ESC לתפריט או להקליד /sc menu."
