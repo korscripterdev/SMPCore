@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu do teu correio"
+    send: "Enviar uma carta escrita"
+    offline: "Cartas chegam a jogadores offline"
+    items: "Anexar itens por um ecrã de baú"
+    items-returned: "Os itens voltam se a carta não puder ser enviada"
+    claim: "Recolher os itens anexados de uma carta"
+    claim-partial: "Itens que não cabem ficam na carta"
+    delete: "Apagar cartas sem itens"
+    clear: "Apagar todas as cartas lidas sem itens"
+    sendall: "Enviar uma carta para todos os jogadores"
+    join-notice: "Avisar sobre cartas novas ao entrar"
+    inbox-limit: "Limitar quantas cartas um jogador pode ter"
+    length-limit: "Limitar o tamanho das cartas"
+    menu-entry: "Botão de correio no menu"

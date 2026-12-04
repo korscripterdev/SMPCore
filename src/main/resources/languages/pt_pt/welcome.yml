@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Bem-vindo ao servidor, <player>! <muted>(jogador nº <number>)"
+  kit: "<success>Recebeste um kit inicial."
+  money: "<success>Recebeste <amount> para começar."
+  back: "<info>Bem-vindo de volta! Estiveste fora por <time>."
+  motd: "<accent>Bem-vindo, <player>!\n<info><online>/<max> jogadores online.\n<muted>Carrega em ESC para o menu ou escreve /sc menu."

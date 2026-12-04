@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Mensagens de entrada traduzidas"
+    quit-message: "Mensagens de saída traduzidas"
+    localized-messages: "Cada jogador lê as mensagens de entrada e saída no próprio idioma"
+    first-join-broadcast: "Anunciar jogadores que entram pela primeira vez"
+    first-join-number: "Mostrar o número do novo jogador"
+    starter-kit: "Dar aos novos jogadores um kit inicial configurável"
+    starter-kit-once: "O kit inicial é dado só uma vez por jogador"
+    starter-money: "Dar dinheiro inicial aos novos jogadores"
+    motd: "Mensagem do dia ao entrar e com /motd"
+    welcome-back: "Receber jogadores que voltam após muito tempo fora"
+    silent: "Entrar e sair sem mensagem"
