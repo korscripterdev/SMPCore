@@ -1,0 +1,8 @@
+# Mail settings.
+
+# Mails one player can hold. Mail to a full inbox is refused and attached items stay with the sender.
+max-inbox: 200
+# Longest message in characters.
+max-length: 256
+# Tell players about unread mail and mail with items when they join.
+join-notice: true

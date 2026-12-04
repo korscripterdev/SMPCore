@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu of your mail"
+    send: "Send a written mail"
+    offline: "Mail reaches players who are offline"
+    items: "Attach items through a chest screen"
+    items-returned: "Items come back if a mail cannot be sent"
+    claim: "Take attached items from a mail"
+    claim-partial: "Items that do not fit stay in the mail"
+    delete: "Delete mail without items"
+    clear: "Delete all read mail without items"
+    sendall: "Send a mail to every player"
+    join-notice: "Tell players about new mail when they join"
+    inbox-limit: "Limit how many mails one player can hold"
+    length-limit: "Limit the length of mail"
+    menu-entry: "Mail button in the menu"
