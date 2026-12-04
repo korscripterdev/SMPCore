@@ -17,8 +17,8 @@ what the project brief asks for, and says how each part was checked.
   (events, dialogs, chest menus, teleports, chat rendering, boss bars, fake blocks) is unverified until then.
   `/sc features stats` reports this honestly: 0 features are marked server tested.
 
-`TranslationFilesTest` is kept out of git until all 32 languages exist, because it fails while languages are
-missing. It passes for `en_us` and `ko_kr`.
+`TranslationFilesTest` checks all 32 bundled languages against `en_us`: same keys, same placeholders, valid
+MiniMessage. It does not check wording. No translation has been reviewed by a native speaker yet.
 
 ## Numbers
 
@@ -28,7 +28,7 @@ missing. It passes for `en_us` and `ko_kr`.
 | Marked unit tested | 28 |
 | Marked server tested | 0 |
 | Commands | 90 (each with full name and short form) |
-| Languages complete | 2 of 32 (`en_us`, `ko_kr`) |
+| Languages complete | 32 of 32 (keys and placeholders checked by test; wording not reviewed) |
 
 ## Implemented modules
 
@@ -58,11 +58,12 @@ Party/team/guild, TAB list, shops, auction house, orders, bounties, Vault bridge
 crates, lobby, Space dimension, protection/claims, quests, jobs, integrations with LuckPerms, PlaceholderAPI and
 WorldGuard (soft dependencies are declared, no code yet), MySQL/MariaDB/PostgreSQL storage, YAML/JSON storage,
 public developer API beyond the four service interfaces (`Economy`, `Teleports`, `CombatStatus`, `Friends`),
-generated docs for permissions, the remaining 30 translations.
+generated docs for permissions.
 
 ## Next steps
 
-1. Add the remaining 30 translations, then commit `TranslationFilesTest`.
-2. Run a Paper 26.2 test server and go through the assumptions above; mark features server tested only after
+1. Run a Paper 26.2 test server and go through the assumptions above; mark features server tested only after
    checking them in game.
-3. Continue with the modules above, starting with Vault (other plugins expect it) and LuckPerms/PlaceholderAPI.
+2. Continue with the modules above, starting with Vault (other plugins expect it) and LuckPerms/PlaceholderAPI.
+3. Have native speakers review the translations. Every new message key must be added to all 32 languages, or
+   `TranslationFilesTest` fails.

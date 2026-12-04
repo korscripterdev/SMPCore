@@ -22,4 +22,4 @@ Not yet tested on a running server.
 - Mail with attached items
 - Translated join and leave messages, one-time starter kit, MOTD and welcome back
 - Translated death messages, kill statistics, streaks and anti-farming
-- English and Korean translations
+- Translations for 32 languages, checked against English by a test (not yet reviewed by native speakers)

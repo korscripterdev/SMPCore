@@ -46,10 +46,12 @@ player has permission for. Staff see an extra administration section.
 Player-facing text lives in `plugins/SMPCore/languages/<language>/`. Players get the language of their game
 client automatically and can choose another with `/sc language`.
 
-- Complete: English (`en_us`), Korean (`ko_kr`)
-- Planned and checked by a test once added: `ja_jp`, `zh_cn`, `zh_tw`, `de_de`, `fr_fr`, `es_es`, `pt_pt`,
-  `pt_br`, `ru_ru`, `uk_ua`, `it_it`, `nl_nl`, `pl_pl`, `cs_cz`, `sk_sk`, `hu_hu`, `ro_ro`, `bg_bg`, `sv_se`,
-  `nb_no`, `da_dk`, `fi_fi`, `el_gr`, `tr_tr`, `ar_sa`, `he_il`, `hi_in`, `th_th`, `vi_vn`, `id_id`
+Included (32): `en_us`, `ko_kr`, `ja_jp`, `zh_cn`, `zh_tw`, `de_de`, `fr_fr`, `es_es`, `pt_pt`, `pt_br`,
+`ru_ru`, `uk_ua`, `it_it`, `nl_nl`, `pl_pl`, `cs_cz`, `sk_sk`, `hu_hu`, `ro_ro`, `bg_bg`, `sv_se`, `nb_no`,
+`da_dk`, `fi_fi`, `el_gr`, `tr_tr`, `ar_sa`, `he_il`, `hi_in`, `th_th`, `vi_vn`, `id_id`
+
+A test checks that every language has the same keys and placeholders as English. The wording has not been
+reviewed by native speakers yet; corrections are welcome.
 
 Missing text falls back to the server language, then to English.
 
