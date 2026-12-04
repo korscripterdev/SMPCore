@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "翻訳された参加メッセージ"
+    quit-message: "翻訳された退出メッセージ"
+    localized-messages: "参加・退出メッセージを各プレイヤーの言語で表示"
+    first-join-broadcast: "初めて参加したプレイヤーを告知"
+    first-join-number: "新しいプレイヤーの番号を表示"
+    starter-kit: "新しいプレイヤーに設定可能なスターターキットを配る"
+    starter-kit-once: "スターターキットは 1 人 1 回だけ"
+    starter-money: "新しいプレイヤーにスタート資金を配る"
+    motd: "参加時と /motd で表示する本日のメッセージ"
+    welcome-back: "長い間不在だったプレイヤーを迎える"
+    silent: "メッセージなしで参加・退出"

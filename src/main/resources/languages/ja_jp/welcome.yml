@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent><player> さん、サーバーへようこそ！ <muted>(<number> 人目のプレイヤー)"
+  kit: "<success>スターターキットを受け取りました。"
+  money: "<success>スタート資金として <amount> を受け取りました。"
+  back: "<info>おかえりなさい！ <time> ぶりのログインです。"
+  motd: "<accent>ようこそ、<player> さん！\n<info>オンライン: <online>/<max> 人\n<muted>ESC キーでメニューを開くか、/sc menu と入力してください。"

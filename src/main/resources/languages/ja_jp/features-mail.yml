@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "自分のメールのメニュー"
+    send: "文章のメールを送る"
+    offline: "オフラインのプレイヤーにもメールが届く"
+    items: "チェスト画面でアイテムを添付"
+    items-returned: "メールを送れなかった場合はアイテムが戻る"
+    claim: "メールから添付アイテムを受け取る"
+    claim-partial: "入りきらないアイテムはメールに残る"
+    delete: "アイテムのないメールを削除"
+    clear: "アイテムのない既読メールをすべて削除"
+    sendall: "全プレイヤーにメールを送る"
+    join-notice: "参加時に新着メールを知らせる"
+    inbox-limit: "1 人が持てるメール数を制限"
+    length-limit: "メールの長さを制限"
+    menu-entry: "メニューのメールボタン"
