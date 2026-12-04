@@ -1,0 +1,29 @@
+# Economy settings. Amounts are written in normal units, for example 12.50.
+
+# Currency used when a command does not name one.
+default-currency: coins
+
+currencies:
+  coins:
+    # Shown before amounts.
+    symbol: "$"
+    # Decimal places, 0 to 4. Cannot be changed after balances exist.
+    decimals: 2
+    # Balance of a new account.
+    starting-balance: "100"
+    # Highest balance an account can hold.
+    max-balance: "1000000000000"
+
+transfer:
+  # Smallest amount that can be sent with /pay (default currency).
+  minimum: "0.01"
+  # Percentage charged to the sender on top of the amount, 0 to 50. The fee is removed from the economy.
+  fee-percent: 0
+  # Ask for confirmation in a dialog when sending this much or more. 0 disables the confirmation.
+  confirm-above: "10000"
+  # Allow sending money to players who are offline.
+  allow-offline-targets: true
+
+balance-top:
+  # Players per page, 3 to 20.
+  page-size: 10

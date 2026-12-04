@@ -1,0 +1,152 @@
+package team.korscripterdev.smpcore.feature.economy;
+
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import org.bukkit.permissions.PermissionDefault;
+import team.korscripterdev.smpcore.api.economy.Currency;
+import team.korscripterdev.smpcore.api.economy.Economy;
+import team.korscripterdev.smpcore.command.SubcommandRouter;
+import team.korscripterdev.smpcore.core.SMPCore;
+import team.korscripterdev.smpcore.dialog.MainMenu;
+import team.korscripterdev.smpcore.module.Declarations;
+import team.korscripterdev.smpcore.module.ModuleContext;
+import team.korscripterdev.smpcore.module.SmpModule;
+import team.korscripterdev.smpcore.storage.Migration;
+
+import java.util.List;
+
+/**
+ * SMPCore's built-in economy: multiple currencies, balances, transfers with optional fees, rankings and a
+ * transaction log. Amounts are whole minor units, never floating point.
+ */
+public final class EconomyModule implements SmpModule {
+
+    public static final String ID = "economy";
+    private static final String P = EconomyCommands.P;
+
+    private final SMPCore core;
+    private volatile EconomyService service;
+    private volatile EconomySettings settings;
+
+    public EconomyModule(SMPCore core) {
+        this.core = core;
+    }
+
+    @Override
+    public String id() {
+        return ID;
+    }
+
+    @Override
+    public List<Migration> migrations() {
+        return EconomyStore.MIGRATIONS;
+    }
+
+    EconomyService service() {
+        return service;
+    }
+
+    EconomySettings settings() {
+        return settings;
+    }
+
+    @Override
+    public void declare(Declarations d) {
+        EconomyCommands commands = new EconomyCommands(core, this);
+        d.command("balance", "bal").feature("balance").permission(P + "balance").usage("[{player}] [{currency}]")
+                .handler(commands::balance).suggest(call -> call.size() <= 1 && call.has(P + "balance.others")
+                        ? List.copyOf(core.players().names()) : commands.suggestCurrencies());
+        d.command("transfer", "pay").feature("transfer").permission(P + "transfer").playerOnly()
+                .usage("{player} {amount} [{currency}]").handler(commands::transfer)
+                .suggest(call -> call.size() <= 1 ? List.copyOf(core.players().names())
+                        : call.size() == 3 ? commands.suggestCurrencies() : List.of());
+        d.command("balancetop", "baltop").feature("top").permission(P + "top").usage("[{currency}] [{page}]")
+                .handler(commands::top).suggest(call -> commands.suggestCurrencies());
+        d.command("transactions", "txs").feature("history").permission(P + "history").usage("[{player}] [{page}]")
+                .handler(commands::history).suggest(call -> call.size() <= 1 && call.has(P + "history.others")
+                        ? List.copyOf(core.players().names()) : List.of());
+        d.command("currencies", "curs").feature("currencies").permission(P + "currencies").handler(commands::currencies);
+        SubcommandRouter admin = new SubcommandRouter()
+                .route("give", List.of("add"), P + "admin.give", "{player} {amount} [{currency}]", commands::admin, call -> List.of())
+                .route("take", List.of("remove"), P + "admin.take", "{player} {amount} [{currency}]", commands::admin, call -> List.of())
+                .route("set", List.of(), P + "admin.set", "{player} {amount} [{currency}]", commands::admin, call -> List.of())
+                .route("reset", List.of(), P + "admin.set", "{player} [{currency}]", commands::admin, call -> List.of());
+        d.command("economy", "eco").feature("admin-give").permission(P + "admin").usage("give|take|set|reset {player} {amount}")
+                .handler(call -> {
+                    call.requireSize(1);
+                    admin.execute(call);
+                })
+                .suggest(call -> call.size() <= 1 ? admin.suggest(call)
+                        : call.size() == 2 ? List.copyOf(core.players().names())
+                        : call.size() == 4 ? commands.suggestCurrencies() : List.of());
+
+        d.feature("balance").permission(P + "balance").command("balance");
+        d.feature("balance-others").permission(P + "balance.others").command("balance");
+        d.feature("transfer").permission(P + "transfer").command("transfer").setting("transfer.minimum");
+        d.feature("transfer-offline").command("transfer").setting("transfer.allow-offline-targets");
+        d.feature("transfer-fee").command("transfer").setting("transfer.fee-percent").unitTested();
+        d.feature("transfer-confirm").command("transfer").gui("dialog:confirm").setting("transfer.confirm-above");
+        d.feature("transfer-notify").command("transfer");
+        d.feature("top").permission(P + "top").command("balancetop").setting("balance-top.page-size");
+        d.feature("top-total").permission(P + "top").command("balancetop");
+        d.feature("history").permission(P + "history").command("transactions");
+        d.feature("history-others").permission(P + "history.others").command("transactions");
+        d.feature("currencies").permission(P + "currencies").command("currencies").setting("currencies");
+        d.feature("multi-currency").setting("currencies").unitTested();
+        d.feature("starting-balance").setting("currencies.<id>.starting-balance");
+        d.feature("max-balance").setting("currencies.<id>.max-balance").unitTested();
+        d.feature("exact-amounts").setting("currencies.<id>.decimals").unitTested();
+        d.feature("amount-shorthand").unitTested();
+        d.feature("atomic-transfers").unitTested();
+        d.feature("transaction-log").setting("logging.categories");
+        d.feature("admin-give").permission(P + "admin.give").command("economy");
+        d.feature("admin-take").permission(P + "admin.take").command("economy");
+        d.feature("admin-set").permission(P + "admin.set").command("economy");
+        d.feature("admin-reset").permission(P + "admin.set").command("economy");
+        d.feature("menu-entry").permission(P + "balance").gui("dialog:menu");
+        d.feature("api").integration("team.korscripterdev.smpcore.api.economy.Economy");
+
+        d.permission(P + "balance", PermissionDefault.TRUE, "balance");
+        d.permission(P + "balance.others", PermissionDefault.OP, "balance-others");
+        d.permission(P + "transfer", PermissionDefault.TRUE, "transfer");
+        d.permission(P + "top", PermissionDefault.TRUE, "top");
+        d.permission(P + "history", PermissionDefault.TRUE, "history");
+        d.permission(P + "history.others", PermissionDefault.OP, "history-others");
+        d.permission(P + "currencies", PermissionDefault.TRUE, "currencies");
+        d.permission(P + "admin", PermissionDefault.OP, "admin-give");
+        d.permission(P + "admin.give", PermissionDefault.OP, "admin-give");
+        d.permission(P + "admin.take", PermissionDefault.OP, "admin-take");
+        d.permission(P + "admin.set", PermissionDefault.OP, "admin-set");
+    }
+
+    @Override
+    public void enable(ModuleContext context) {
+        settings = EconomySettings.read(context.settings());
+        service = new EconomyService(core.database(), core.audit(), settings.currencies(), settings.defaultCurrency());
+        context.provide(Economy.class, service);
+        core.mainMenu().add(new MainMenu.Entry("balance", MainMenu.Section.PLAYER, 100, ID + ".menu-entry", P + "balance",
+                p -> core.messages().render(p, "economy.menu"), p -> Component.empty(), p -> {
+                    Currency currency = service.defaultCurrency();
+                    service.balance(p.getUniqueId(), currency).thenAccept(balance -> core.sync(() -> core.dialogs().notice(p,
+                            core.messages().render(p, "economy.menu"),
+                            List.of(core.messages().render(p, "economy.balance", Placeholder.unparsed("player", p.getName()),
+                                    Placeholder.unparsed("amount", currency.format(balance)),
+                                    Placeholder.unparsed("currency", currency.id()))))));
+                }));
+        context.onClose(() -> core.mainMenu().remove("balance"));
+    }
+
+    @Override
+    public void reload(ModuleContext context) {
+        EconomySettings updated = EconomySettings.read(context.settings());
+        for (Currency existing : settings.currencies().values()) {
+            Currency now = updated.currencies().get(existing.id());
+            if (now != null && now.decimals() != existing.decimals()) {
+                throw new IllegalStateException("Changing the decimals of currency " + existing.id()
+                        + " would change every stored balance; create a new currency instead");
+            }
+        }
+        settings = updated;
+        service.configure(updated.currencies(), updated.defaultCurrency());
+    }
+}

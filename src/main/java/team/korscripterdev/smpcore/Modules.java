@@ -2,6 +2,7 @@ package team.korscripterdev.smpcore;
 
 import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.feature.administration.AdministrationModule;
+import team.korscripterdev.smpcore.feature.economy.EconomyModule;
 import team.korscripterdev.smpcore.lifecycle.ReloadService;
 import team.korscripterdev.smpcore.module.SmpModule;
 
@@ -17,6 +18,7 @@ final class Modules {
 
     static List<SmpModule> create(SMPCore core, ReloadService reloads) {
         return List.of(
-                new AdministrationModule(core, reloads));
+                new AdministrationModule(core, reloads),
+                new EconomyModule(core));
     }
 }
