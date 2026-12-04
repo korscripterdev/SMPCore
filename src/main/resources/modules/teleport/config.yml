@@ -1,0 +1,74 @@
+# Teleport settings shared by requests, spawn, warps, /back, random teleport and homes.
+
+warmup:
+  # Time a player must wait before being moved. 0s teleports immediately. Range 0s to 1m.
+  time: 3s
+  # Cancel when the player moves to another block during the warmup.
+  cancel-on-move: true
+  # Cancel when the player takes damage during the warmup.
+  cancel-on-damage: true
+
+safety:
+  # Move the destination to the nearest safe spot when it is inside blocks, over lava or in the air.
+  enabled: true
+  # How far to search for a safe spot, 0 to 16 blocks.
+  search-radius: 4
+
+combat:
+  # Refuse teleports while the combat module reports the player in combat.
+  block-teleports: true
+
+# Cooldown after a successful teleport, per type. 0s disables it.
+cooldowns:
+  tpa: 0s
+  home: 0s
+  warp: 0s
+  spawn: 0s
+  back: 0s
+  rtp: 5m
+  friend: 0s
+
+# Price per teleport in the default currency of the economy module. "0" makes it free.
+# The price is refunded when the teleport fails.
+costs:
+  tpa: "0"
+  home: "0"
+  warp: "0"
+  spawn: "0"
+  back: "0"
+  rtp: "0"
+  friend: "0"
+
+back:
+  # Let /deathback return players to where they died.
+  save-death-location: true
+  # Worlds whose death locations are not saved.
+  ignored-worlds: []
+
+requests:
+  # How long a teleport request stays open. Range 10s to 30m.
+  timeout: 60s
+  # Open requests a player may send at once.
+  max-outgoing: 3
+  # Open requests a player may receive at once.
+  max-incoming: 10
+  # Play a sound when a request arrives (players can still turn it off for themselves).
+  sound: true
+  # Auto-accept mode for players who never changed it: off, friends, allowed or all.
+  default-auto-accept: "off"
+
+rtp:
+  # Random teleport lands between these distances from the world border centre.
+  min-radius: 500
+  max-radius: 5000
+  # Columns tried before giving up.
+  attempts: 12
+  # Worlds where /rtp works. Empty allows every overworld-type world.
+  worlds: []
+
+# Worlds where no SMPCore teleport may start or end.
+disabled-worlds: []
+
+history:
+  # Teleports remembered per player for /tphistory. 0 keeps everything.
+  limit: 100
