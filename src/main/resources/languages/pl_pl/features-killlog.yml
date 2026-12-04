@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Własne wiadomości o śmierci"
+    localized: "Każdy gracz czyta wiadomości o śmierci we własnym języku"
+    player-kill: "Wiadomości o graczach zabitych przez graczy"
+    projectile-kill: "Wiadomości o graczach zastrzelonych przez graczy"
+    mob-kill: "Wiadomości o graczach zabitych przez moby"
+    cause-messages: "Wiadomości o upadkach, lawie, utonięciu i innych przyczynach"
+    weapon: "Pokaż broń zabójcy z podpowiedzią"
+    killer-health: "Pokaż pozostałe serca zabójcy"
+    radius: "Pokazuj wiadomości o śmierci tylko w pobliżu"
+    stats: "Zabójstwa, śmierci i współczynnik K/D każdego gracza"
+    log: "Pokaż ostatnie zabójstwa i śmierci gracza"
+    top: "Pokaż graczy z największą liczbą zabójstw"
+    streaks: "Ogłaszaj serie zabójstw"
+    best-streak: "Zapamiętuj najlepszą serię każdego gracza"
+    anti-farm: "Powtarzane zabójstwa tego samego gracza w krótkim czasie się nie liczą"

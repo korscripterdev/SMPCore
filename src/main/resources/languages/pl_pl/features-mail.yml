@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu twojej poczty"
+    send: "Wyślij list"
+    offline: "Poczta dociera do graczy offline"
+    items: "Dołączaj przedmioty przez ekran skrzyni"
+    items-returned: "Przedmioty wracają, gdy listu nie da się wysłać"
+    claim: "Odbierz przedmioty dołączone do listu"
+    claim-partial: "Przedmioty, które się nie mieszczą, zostają w liście"
+    delete: "Usuwaj listy bez przedmiotów"
+    clear: "Usuń wszystkie przeczytane listy bez przedmiotów"
+    sendall: "Wyślij list do wszystkich graczy"
+    join-notice: "Powiadamiaj o nowej poczcie przy logowaniu"
+    inbox-limit: "Ogranicz, ile listów może mieć gracz"
+    length-limit: "Ogranicz długość listów"
+    menu-entry: "Przycisk poczty w menu"
