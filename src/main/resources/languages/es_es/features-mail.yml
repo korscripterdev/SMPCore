@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menú de tu correo"
+    send: "Enviar un correo escrito"
+    offline: "El correo llega a jugadores desconectados"
+    items: "Adjuntar objetos mediante una pantalla de cofre"
+    items-returned: "Los objetos vuelven si un correo no se puede enviar"
+    claim: "Recoger los objetos adjuntos de un correo"
+    claim-partial: "Los objetos que no caben se quedan en el correo"
+    delete: "Eliminar correos sin objetos"
+    clear: "Eliminar todos los correos leídos sin objetos"
+    sendall: "Enviar un correo a todos los jugadores"
+    join-notice: "Avisar de correo nuevo al entrar"
+    inbox-limit: "Limitar cuántos correos puede tener un jugador"
+    length-limit: "Limitar la longitud del correo"
+    menu-entry: "Botón de correo en el menú"
