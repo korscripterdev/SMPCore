@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Egne dødsbeskeder"
+    localized: "Hver spiller læser dødsbeskeder på sit eget sprog"
+    player-kill: "Beskeder om spillere dræbt af spillere"
+    projectile-kill: "Beskeder om spillere skudt af spillere"
+    mob-kill: "Beskeder om spillere dræbt af væsner"
+    cause-messages: "Beskeder om fald, lava, drukning og andre årsager"
+    weapon: "Vis drabsmandens våben med værktøjstip"
+    killer-health: "Vis drabsmandens resterende hjerter"
+    radius: "Vis kun dødsbeskeder i nærheden"
+    stats: "Drab, dødsfald og K/D-forhold pr. spiller"
+    log: "Vis en spillers seneste drab og dødsfald"
+    top: "Vis spillerne med flest drab"
+    streaks: "Meddel drabsstimer"
+    best-streak: "Husk hver spillers bedste stime"
+    anti-farm: "Gentagne drab på samme spiller inden for kort tid tæller ikke"

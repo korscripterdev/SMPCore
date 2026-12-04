@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Oversatte beskeder ved login"
+    quit-message: "Oversatte beskeder ved logud"
+    localized-messages: "Hver spiller læser beskeder om login og logud på sit eget sprog"
+    first-join-broadcast: "Meddel spillere, der logger ind for første gang"
+    first-join-number: "Vis den nye spillers nummer"
+    starter-kit: "Giv nye spillere en indstillelig startpakke"
+    starter-kit-once: "Startpakken gives kun én gang pr. spiller"
+    starter-money: "Giv nye spillere startpenge"
+    motd: "Dagens besked ved login og med /motd"
+    welcome-back: "Byd spillere velkommen tilbage efter lang tids fravær"
+    silent: "Log ind og ud uden besked"

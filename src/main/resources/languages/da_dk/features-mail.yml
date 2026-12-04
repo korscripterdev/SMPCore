@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu med din post"
+    send: "Send et skrevet brev"
+    offline: "Post når frem til spillere, der er offline"
+    items: "Vedhæft genstande via en kisteskærm"
+    items-returned: "Genstande kommer tilbage, når et brev ikke kan sendes"
+    claim: "Tag vedhæftede genstande fra et brev"
+    claim-partial: "Genstande, der ikke er plads til, bliver i brevet"
+    delete: "Slet breve uden genstande"
+    clear: "Slet alle læste breve uden genstande"
+    sendall: "Send et brev til alle spillere"
+    join-notice: "Giv besked om ny post ved login"
+    inbox-limit: "Begræns hvor mange breve en spiller kan have"
+    length-limit: "Begræns brevenes længde"
+    menu-entry: "Postknap i menuen"
