@@ -2,6 +2,7 @@ package team.korscripterdev.smpcore;
 
 import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.feature.administration.AdministrationModule;
+import team.korscripterdev.smpcore.feature.chat.ChatModule;
 import team.korscripterdev.smpcore.feature.economy.EconomyModule;
 import team.korscripterdev.smpcore.feature.teleport.TeleportModule;
 import team.korscripterdev.smpcore.feature.home.HomeModule;
@@ -23,6 +24,7 @@ final class Modules {
                 new AdministrationModule(core, reloads),
                 new EconomyModule(core),
                 new TeleportModule(core),
-                new HomeModule(core));
+                new HomeModule(core),
+                new ChatModule(core));
     }
 }

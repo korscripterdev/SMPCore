@@ -1,0 +1,104 @@
+# Chat settings.
+#
+# Line format (MiniMessage). Placeholders: <player_head> the sender's face, <channel> the coloured channel letter,
+# <name> the sender's display name, <message> the message. A channel may set its own "format".
+format: "<player_head> <channel> <white>|</white> <gray><name></gray> <white>></white> <white><message></white>"
+# Show the sender's face (native player head text component, no resource pack needed).
+show-heads: true
+
+# Channel that plain chat goes to until a player chooses another with /channel.
+default-channel: global
+
+# Channels. Ids use 2 to 16 lowercase letters, digits or _.
+#   letter      shown in front of each line
+#   color       colour name (blue, yellow, ...) or #rrggbb
+#   range       blocks; 0 = the whole server
+#   same-world  only players in the sender's world hear it
+#   permission  needed to read and write; empty = everyone
+#   auto-join   players hear it until they leave it
+#   leavable    players may leave it with /channel leave
+channels:
+  global:
+    letter: G
+    color: blue
+    range: 0
+    same-world: false
+    permission: ""
+    auto-join: true
+    leavable: false
+  local:
+    letter: L
+    color: yellow
+    range: 100
+    same-world: true
+    permission: ""
+    auto-join: true
+    leavable: false
+  trade:
+    letter: T
+    color: green
+    range: 0
+    permission: ""
+    auto-join: true
+    leavable: true
+  help:
+    letter: H
+    color: aqua
+    range: 0
+    permission: ""
+    auto-join: true
+    leavable: true
+  staff:
+    letter: S
+    color: red
+    range: 0
+    permission: smpcore.chat.channel.staff
+    auto-join: true
+    leavable: true
+
+# Channels players create with /channel create.
+custom-channels:
+  enabled: true
+  # Channels one player may own without a smpcore.chat.channel.limit.<n> permission.
+  limit: 1
+  color: light_purple
+  # 0 = the whole server.
+  range: 0
+
+spam:
+  # Shortest time between two messages.
+  min-interval: 750ms
+  # The same message again within this time is blocked.
+  duplicate-window: 20s
+  # Messages with more capital letters than this percentage are lowered. 100 turns this off.
+  caps-percent: 70
+  # Only messages with at least this many letters are checked for capitals.
+  caps-min-length: 8
+
+filter:
+  enabled: true
+  # Whole words replaced by asterisks, case ignored.
+  words: []
+
+mentions:
+  enabled: true
+  color: yellow
+  sound: true
+
+# [item] shows the held item with its tooltip, [pos] the sender's position.
+sharing:
+  item: true
+  position: true
+
+private-messages:
+  enabled: true
+  allowed-while-muted: false
+
+# Tell the sender when nobody was in range of a ranged channel.
+nobody-heard-notice: true
+
+clear-chat:
+  lines: 100
+
+# Longest message in characters (16 to 256).
+max-length: 256

@@ -48,3 +48,4 @@ arg:
   zone: "zone"
   warp: "warp"
   home: "home"
+  duration: "duration"
