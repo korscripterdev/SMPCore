@@ -4,6 +4,7 @@ import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.feature.administration.AdministrationModule;
 import team.korscripterdev.smpcore.feature.economy.EconomyModule;
 import team.korscripterdev.smpcore.feature.teleport.TeleportModule;
+import team.korscripterdev.smpcore.feature.home.HomeModule;
 import team.korscripterdev.smpcore.lifecycle.ReloadService;
 import team.korscripterdev.smpcore.module.SmpModule;
 
@@ -21,6 +22,7 @@ final class Modules {
         return List.of(
                 new AdministrationModule(core, reloads),
                 new EconomyModule(core),
-                new TeleportModule(core));
+                new TeleportModule(core),
+                new HomeModule(core));
     }
 }

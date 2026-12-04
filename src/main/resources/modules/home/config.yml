@@ -1,0 +1,10 @@
+# Home settings. Teleport warmup, cooldown ("home") and price are set in modules/teleport/config.yml.
+
+# Homes a player may have without a smpcore.home.limit.<n> permission. Range 0 to 1000.
+default-limit: 3
+# Name used by /sethome and /home when no name is given.
+default-name: home
+# Menu icon for homes without a chosen icon.
+default-icon: RED_BED
+# Worlds where homes cannot be set.
+disabled-worlds: []
