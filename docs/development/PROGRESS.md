@@ -1,0 +1,68 @@
+# Progress record
+
+Last updated 2026-12-04. This file is the hand-off point between work sessions. It separates what exists from
+what the project brief asks for, and says how each part was checked.
+
+## How things were checked
+
+- **Compiles** against `paper-api 26.2.build.135-stable` with Java 25.
+- **Unit tests** (`./gradlew test`, 57 tests) cover: locales, translation validation, style parsing, durations,
+  YAML merging, the database layer, command settings, module declarations (unique ids, short forms, feature
+  descriptions), economy (parsing, formatting, transfers, overdraft, max balance, 400 concurrent transfers,
+  fees), chat (filter, caps, duplicates, mentions, highlight, line format colours, config parsing, range,
+  passwords), friends storage (requests, mutual adds, 50 simultaneous add pairs, removal, settings), combat
+  (all six command policies, alias matching, zones, wall faces, wall gradient, config parsing), mail storage
+  (item mail never deleted, partial claims), welcome config and kit parsing, kill log storage and death causes.
+- **Not tested on a server.** No Paper server has been run with this plugin yet. Every in-game behaviour
+  (events, dialogs, chest menus, teleports, chat rendering, boss bars, fake blocks) is unverified until then.
+  `/sc features stats` reports this honestly: 0 features are marked server tested.
+
+`TranslationFilesTest` is kept out of git until all 32 languages exist, because it fails while languages are
+missing. It passes for `en_us` and `ko_kr`.
+
+## Numbers
+
+| | Count |
+|---|---|
+| Registered features | 310 (target in the brief: 10,000+) |
+| Marked unit tested | 28 |
+| Marked server tested | 0 |
+| Commands | 90 (each with full name and short form) |
+| Languages complete | 2 of 32 (`en_us`, `ko_kr`) |
+
+## Implemented modules
+
+administration, economy, teleport (incl. 38 TPA commands), home, chat, friends, combat, mail, welcome, killlog.
+See the README for what each does and `docs/commands.md` for commands.
+
+## Assumptions to verify on a server first
+
+1. `api-version: '26.2'` in `paper-plugin.yml` is accepted by Paper 26.2.
+2. The registry dialog `smpcore:menu` appears on the pause screen and in quick actions, and the custom click
+   opens the per-player menu.
+3. Player head text components (`Component.object(ObjectContents.playerHead()...)`) render in chat for vanilla
+   clients, with the textures passed from the server.
+4. Registering `/message` with aliases `tell`, `w`, `whisper` takes over the vanilla commands.
+5. The chat listener reads `player.getLocation()` and the held item from the async chat thread (read only).
+   Positions for range checks are copied on the main thread every 10 ticks.
+6. `player.setHealth(0)` during `PlayerQuitEvent` kills the player and drops items (combat logout).
+7. Fake wall blocks are restored correctly when combat ends, the player moves away or changes world.
+8. Mail claims: items are added to the inventory before the remaining items are saved. A crash in between could
+   duplicate (not lose) items.
+9. `/channel <channel> <message>` uses a one-message override that the chat listener consumes, whichever thread
+   the chat event runs on.
+
+## Not started (from the brief)
+
+Party/team/guild, TAB list, shops, auction house, orders, bounties, Vault bridge, Advanced InvSee, ShulkerZone,
+crates, lobby, Space dimension, protection/claims, quests, jobs, integrations with LuckPerms, PlaceholderAPI and
+WorldGuard (soft dependencies are declared, no code yet), MySQL/MariaDB/PostgreSQL storage, YAML/JSON storage,
+public developer API beyond the four service interfaces (`Economy`, `Teleports`, `CombatStatus`, `Friends`),
+generated docs for permissions, the remaining 30 translations.
+
+## Next steps
+
+1. Add the remaining 30 translations, then commit `TranslationFilesTest`.
+2. Run a Paper 26.2 test server and go through the assumptions above; mark features server tested only after
+   checking them in game.
+3. Continue with the modules above, starting with Vault (other plugins expect it) and LuckPerms/PlaceholderAPI.

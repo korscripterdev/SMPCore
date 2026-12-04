@@ -1,0 +1,41 @@
+# Configuration
+
+All files are created in `plugins/SMPCore/` on first start. New keys from plugin updates are added to existing
+files without touching values you changed.
+
+| File | Contents |
+|---|---|
+| `config.yml` | Default and forced language, message colours (`<success>`, `<error>`, `<warn>`, `<info>`, `<accent>`, `<muted>`, `<highlight>`), pause screen menu, log categories and retention, storage, performance mode |
+| `modules.yml` | Turn whole modules on or off |
+| `features.yml` | `disabled:` list of single features to turn off, by id (`chat.mentions`, `combat.escape-wall`, ...) |
+| `superadmins.yml` | UUIDs of super administrators. Independent of OP; change it only from the console with `/sc superadmin` |
+| `commands/<module>.yml` | Per command: `enabled`, `name`, `short`, `aliases`, `permission`, `console`, `cooldown`, `disabled-worlds`, `log` |
+| `modules/<module>/config.yml` | Module settings, commented in the file |
+| `languages/<language>/*.yml` | All player-facing text in MiniMessage format |
+
+## Reloading
+
+`/sc reload` reloads everything. Each file is validated first; if a file has errors the reload is cancelled and
+the running configuration stays as it was. `/sc reload validate` only checks, `/sc reload rollback` restores the
+files from before the last reload, `/sc reload status` shows what still needs a restart (command renames and new
+aliases, because commands are registered once when the server starts).
+
+## Storage
+
+Only SQLite (`plugins/SMPCore/database/smpcore.db`) is implemented in this build. MySQL, MariaDB, PostgreSQL,
+YAML and JSON storage from the project brief are not written yet.
+
+## Module settings at a glance
+
+- `modules/economy/config.yml`: currencies, starting and maximum balance, transfer fee, confirmation threshold
+- `modules/teleport/config.yml`: warmups, cooldowns and prices per teleport type, request timeout and limits,
+  safe landing radius, random teleport worlds and range
+- `modules/home/config.yml`: default limit and name, default icon, blocked worlds
+- `modules/chat/config.yml`: line format, channels (letter, colour, range, world, permission, auto-join,
+  leavable), player-made channels, spam rules, word filter, mentions, sharing, private messages
+- `modules/friends/config.yml`: friend limit, open request limit, join notices
+- `modules/combat/config.yml`: tag time, display, command policy, logout action, restrictions, safe zones and
+  escape wall, PvP switch
+- `modules/mail/config.yml`: inbox size, message length, join notice
+- `modules/welcome/config.yml`: join and leave messages, starter kit and money, MOTD, welcome back
+- `modules/killlog/config.yml`: death message radius, weapon and health, anti-farm window, streak milestones

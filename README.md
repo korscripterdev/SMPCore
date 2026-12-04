@@ -1,0 +1,66 @@
+# SMPCore
+
+An all-in-one survival multiplayer plugin for Paper, by KorscripterDev. One jar, no client mods: menus use
+vanilla dialogs and chest screens, chat heads use the native player head text component.
+
+> **Status: early development.** The modules listed below are written and compile, and their storage and rule
+> logic is covered by unit tests. **Nothing has been tested on a running server yet.** The long-term goal in the
+> project brief is 10,000+ registered features; 310 are registered today. See
+> [docs/development/PROGRESS.md](docs/development/PROGRESS.md) for exactly what is done, what is only unit
+> tested and what is not started.
+
+## Requirements
+
+- Paper 26.2 or newer (built against `26.2.build.135-stable`)
+- Java 25
+
+SQLite is used for storage and is downloaded by Paper's library loader on first start.
+
+## Modules
+
+| Module | What it does |
+|---|---|
+| administration | `/smpcore` (`/sc`): menu, help, version, player info, reload with validation and rollback, module and feature switches, languages, console-only super administrators |
+| economy | Balances with exact amounts, payments with fees and confirmation, rankings, transaction history, several currencies |
+| teleport | 38 teleport-request commands, spawn, warps, back, death back, random teleport, warmups, cooldowns, prices, safe landing |
+| home | Named homes with icons, public homes, visit counts, per-permission limits |
+| chat | Channels (global, local with range, trade, help, staff, player-made with passwords), player heads in chat, private messages, mentions, `[item]` and `[pos]`, filter, anti-spam, mutes, chat lock |
+| friends | Friend requests, favourites, join notices, friend chat, friends menu |
+| combat | Combat tag, command rules (blacklist, whitelist, block all, allow all, permission, custom), logout punishment, safe zones with an escape wall that fades red → orange → yellow → clear, personal PvP switch |
+| mail | Mail to online and offline players with items attached; items are never deleted by the mail system |
+| welcome | Join and leave messages in each reader's language, one-time starter kit, MOTD, welcome back |
+| killlog | Death messages in each reader's language, weapon and health, kill stats, streaks, anti-farming |
+
+Every module can be switched off in `modules.yml` or with `/sc modules disable <module>`, and every feature in
+`features.yml` or with `/sc features disable <feature>`.
+
+Command reference: [docs/commands.md](docs/commands.md). Configuration: [docs/configuration.md](docs/configuration.md).
+
+## The ESC menu
+
+Players open the menu from the pause screen (or the quick actions key, or `/sc menu`). It only shows what the
+player has permission for. Staff see an extra administration section.
+
+## Languages
+
+Player-facing text lives in `plugins/SMPCore/languages/<language>/`. Players get the language of their game
+client automatically and can choose another with `/sc language`.
+
+- Complete: English (`en_us`), Korean (`ko_kr`)
+- Planned and checked by a test once added: `ja_jp`, `zh_cn`, `zh_tw`, `de_de`, `fr_fr`, `es_es`, `pt_pt`,
+  `pt_br`, `ru_ru`, `uk_ua`, `it_it`, `nl_nl`, `pl_pl`, `cs_cz`, `sk_sk`, `hu_hu`, `ro_ro`, `bg_bg`, `sv_se`,
+  `nb_no`, `da_dk`, `fi_fi`, `el_gr`, `tr_tr`, `ar_sa`, `he_il`, `hi_in`, `th_th`, `vi_vn`, `id_id`
+
+Missing text falls back to the server language, then to English.
+
+## Building
+
+```
+./gradlew build
+```
+
+The jar is written to `build/libs/SMPCore-<version>.jar`. `./gradlew test` runs the unit tests.
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE).

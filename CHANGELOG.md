@@ -1,0 +1,25 @@
+# Changelog
+
+## Unreleased
+
+Not yet tested on a running server.
+
+### Added
+
+- Core: module system with dependencies and failure isolation, feature registry with verification state,
+  command engine (renames, short forms, aliases, permissions, cooldowns, world limits, logging, conflict check),
+  translations with validation, per-category logs, SQLite storage with migrations
+- Administration: `/smpcore` with menu, help, version, player info, reload (validate, rollback, status),
+  module and feature switches, languages, console-only super administrators; pause screen menu
+- Economy with exact amounts, fees, confirmation, rankings, history and several currencies
+- Teleport requests (38 commands), spawn, warps, back, death back, random teleport
+- Homes with icons, public homes and per-permission limits
+- Chat channels with player heads, local range, player-made channels, private messages, mentions, item and
+  position sharing, filter, anti-spam, mutes, clear and lock, broadcasts
+- Friends with requests, favourites, join notices and friend chat
+- Combat tagging with six command policies, logout punishment, movement restrictions, safe zones, escape wall
+  and a personal PvP switch
+- Mail with attached items
+- Translated join and leave messages, one-time starter kit, MOTD and welcome back
+- Translated death messages, kill statistics, streaks and anti-farming
+- English and Korean translations
