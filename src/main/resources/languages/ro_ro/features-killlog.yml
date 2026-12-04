@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Mesaje de moarte proprii"
+    localized: "Fiecare jucător citește mesajele de moarte în limba sa"
+    player-kill: "Mesaje pentru jucători uciși de jucători"
+    projectile-kill: "Mesaje pentru jucători împușcați de jucători"
+    mob-kill: "Mesaje pentru jucători uciși de mobi"
+    cause-messages: "Mesaje pentru căderi, lavă, înec și alte cauze"
+    weapon: "Arată arma ucigașului cu descriere"
+    killer-health: "Arată inimile rămase ale ucigașului"
+    radius: "Arată mesajele de moarte doar în apropiere"
+    stats: "Ucideri, morți și raport K/D pentru fiecare jucător"
+    log: "Arată uciderile și morțile recente ale unui jucător"
+    top: "Arată jucătorii cu cele mai multe ucideri"
+    streaks: "Anunță seriile de ucideri"
+    best-streak: "Ține minte cea mai bună serie a fiecărui jucător"
+    anti-farm: "Uciderile repetate ale aceluiași jucător într-un timp scurt nu contează"

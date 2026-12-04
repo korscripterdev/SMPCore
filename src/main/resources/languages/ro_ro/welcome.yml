@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Bun venit pe server, <player>! <muted>(jucătorul #<number>)"
+  kit: "<success>Ai primit un pachet de început."
+  money: "<success>Ai primit <amount> pentru început."
+  back: "<info>Bine ai revenit! Ai lipsit <time>."
+  motd: "<accent>Bun venit, <player>!\n<info>Jucători online: <online>/<max>.\n<muted>Apasă ESC pentru meniu sau scrie /sc menu."

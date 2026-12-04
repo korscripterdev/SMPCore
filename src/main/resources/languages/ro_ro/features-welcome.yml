@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Mesaje de intrare traduse"
+    quit-message: "Mesaje de ieșire traduse"
+    localized-messages: "Fiecare jucător citește mesajele de intrare și ieșire în limba sa"
+    first-join-broadcast: "Anunță jucătorii care intră prima dată"
+    first-join-number: "Arată numărul noului jucător"
+    starter-kit: "Oferă jucătorilor noi un pachet de început configurabil"
+    starter-kit-once: "Pachetul de început este oferit o singură dată fiecărui jucător"
+    starter-money: "Oferă jucătorilor noi bani de început"
+    motd: "Mesajul zilei la conectare și cu /motd"
+    welcome-back: "Salută jucătorii care revin după o absență lungă"
+    silent: "Intră și ieși fără mesaj"

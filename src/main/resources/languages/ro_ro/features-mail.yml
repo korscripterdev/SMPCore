@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Meniul poștei tale"
+    send: "Trimite o scrisoare scrisă"
+    offline: "Poșta ajunge și la jucătorii offline"
+    items: "Atașează obiecte printr-un ecran de cufăr"
+    items-returned: "Obiectele se întorc când scrisoarea nu poate fi trimisă"
+    claim: "Ia obiectele atașate dintr-o scrisoare"
+    claim-partial: "Obiectele care nu încap rămân în scrisoare"
+    delete: "Șterge scrisorile fără obiecte"
+    clear: "Șterge toate scrisorile citite fără obiecte"
+    sendall: "Trimite o scrisoare tuturor jucătorilor"
+    join-notice: "Anunță poșta nouă la conectare"
+    inbox-limit: "Limitează câte scrisori poate avea un jucător"
+    length-limit: "Limitează lungimea scrisorilor"
+    menu-entry: "Buton de poștă în meniu"
