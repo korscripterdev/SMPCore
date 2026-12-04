@@ -2,9 +2,8 @@ package team.korscripterdev.smpcore.feature.friends;
 
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
-import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import team.korscripterdev.smpcore.command.CommandCall;
@@ -13,6 +12,10 @@ import team.korscripterdev.smpcore.command.CommandSpec;
 import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.gui.Heads;
 import team.korscripterdev.smpcore.gui.PagedMenu;
+import team.korscripterdev.smpcore.interactive.Button;
+import team.korscripterdev.smpcore.interactive.ButtonGroup;
+import team.korscripterdev.smpcore.interactive.ButtonRole;
+import team.korscripterdev.smpcore.interactive.Interactions;
 import team.korscripterdev.smpcore.player.KnownPlayer;
 import team.korscripterdev.smpcore.util.Times;
 
@@ -25,6 +28,7 @@ import java.util.UUID;
 final class FriendCommands {
 
     static final String P = "smpcore.friends.";
+    private static final String M = FriendModule.ID;
 
     private final SMPCore core;
     private final FriendModule module;
@@ -38,6 +42,10 @@ final class FriendCommands {
 
     private String label(String commandId) {
         return core.commands().settings(commandId).name();
+    }
+
+    private Interactions ui() {
+        return core.interactions();
     }
 
     private String name(UUID uuid) {
@@ -81,7 +89,7 @@ final class FriendCommands {
                         core.messages().send(player, "friends.request-sent", Placeholder.unparsed("player", target.name()));
                         Player online = Bukkit.getPlayer(target.uuid());
                         if (online != null) {
-                            notifyRequest(online, player.getName());
+                            notifyRequest(online, player.getUniqueId(), player.getName(), now);
                         }
                     }
                 }
@@ -89,15 +97,33 @@ final class FriendCommands {
         });
     }
 
-    private void notifyRequest(Player target, String senderName) {
-        Component accept = core.messages().render(target, "friends.accept-button")
-                .clickEvent(ClickEvent.runCommand("/" + label("friend") + " accept " + senderName))
-                .hoverEvent(HoverEvent.showText(core.messages().render(target, "friends.hover-accept")));
-        Component deny = core.messages().render(target, "friends.deny-button")
-                .clickEvent(ClickEvent.runCommand("/" + label("friend") + " deny " + senderName))
-                .hoverEvent(HoverEvent.showText(core.messages().render(target, "friends.hover-deny")));
+    /**
+     * The request message with Accept and Deny. A request is identified by who sent it and when, so the buttons stop
+     * working once it is answered, cancelled or replaced by a newer request; the click runs /friend accept or deny,
+     * which checks everything again.
+     */
+    private void notifyRequest(Player target, UUID sender, String senderName, long created) {
+        // Language files installed before the buttons moved to their own line may still contain <accept> <deny>.
         core.messages().send(target, "friends.request-received", Placeholder.unparsed("player", senderName),
-                Placeholder.component("accept", accept), Placeholder.component("deny", deny));
+                Placeholder.component("accept", Component.empty()), Placeholder.component("deny", Component.empty()));
+        UUID targetId = target.getUniqueId();
+        ui().sendRow(target, M,
+                Button.run(ButtonRole.POSITIVE, "interactive.button.accept", "friend", "accept", senderName)
+                        .group(ButtonGroup.REQUESTS).hover("friends.hover-accept")
+                        .guard(p -> stillRequested(targetId, sender, created, true)).once(),
+                Button.run(ButtonRole.NEGATIVE, "interactive.button.deny", "friend", "deny", senderName)
+                        .group(ButtonGroup.REQUESTS).hover("friends.hover-deny")
+                        .guard(p -> stillRequested(targetId, sender, created, true)).once());
+    }
+
+    /** Whether the request between these players is still the one sent at {@code created}. */
+    private boolean stillRequested(UUID owner, UUID other, long created, boolean incoming) {
+        FriendService.Profile profile = service.cached(owner);
+        if (profile == null) {
+            return true;
+        }
+        Long current = (incoming ? profile.incoming : profile.outgoing).get(other);
+        return current != null && current == created;
     }
 
     /** Main thread, after the database made two players friends. */
@@ -134,7 +160,7 @@ final class FriendCommands {
             if (accepted) {
                 befriended(player.getUniqueId(), sender.uuid(), now);
             } else {
-                core.messages().send(player, "friends.no-request", Placeholder.unparsed("player", sender.name()));
+                ui().send(player, M, "friends.no-request", new TagResolver[]{Placeholder.unparsed("player", sender.name())}, requestsButton());
             }
         }));
     }
@@ -144,7 +170,7 @@ final class FriendCommands {
         KnownPlayer sender = call.known(0);
         service.store().deleteRequest(sender.uuid(), player.getUniqueId()).thenAccept(removed -> core.sync(() -> {
             if (!removed) {
-                core.messages().send(player, "friends.no-request", Placeholder.unparsed("player", sender.name()));
+                ui().send(player, M, "friends.no-request", new TagResolver[]{Placeholder.unparsed("player", sender.name())}, requestsButton());
                 return;
             }
             service.ifCached(player.getUniqueId(), p -> p.incoming.remove(sender.uuid()));
@@ -170,14 +196,24 @@ final class FriendCommands {
     void remove(CommandCall call) throws CommandFailure {
         Player player = call.player();
         KnownPlayer target = call.known(0);
+        if (!ui().confirmed(call, M, "friends.confirm-remove", Placeholder.unparsed("player", target.name()))) {
+            return;
+        }
         remove(player, target.uuid());
+    }
+
+    private Button requestsButton() {
+        return Button.run(ButtonRole.INFO, "interactive.button.requests", "friend", "requests")
+                .group(ButtonGroup.FOLLOW_UPS).hover("friends.hover-requests");
     }
 
     private void remove(Player player, UUID friend) {
         String friendName = name(friend);
         service.store().remove(player.getUniqueId(), friend).thenAccept(removed -> core.sync(() -> {
             if (!removed) {
-                core.messages().send(player, "friends.not-friends", Placeholder.unparsed("player", friendName));
+                ui().send(player, M, "friends.not-friends", new TagResolver[]{Placeholder.unparsed("player", friendName)},
+                        Button.run(ButtonRole.INFO, "interactive.button.view-list", "friends").group(ButtonGroup.FOLLOW_UPS)
+                                .hover("friends.hover-list"));
                 return;
             }
             service.ifCached(player.getUniqueId(), p -> p.friends.remove(friend));
@@ -194,11 +230,17 @@ final class FriendCommands {
                 return;
             }
             for (Map.Entry<UUID, Long> entry : sorted(profile.incoming)) {
-                notifyRequest(player, name(entry.getKey()));
+                notifyRequest(player, entry.getKey(), name(entry.getKey()), entry.getValue());
             }
+            UUID owner = player.getUniqueId();
             for (Map.Entry<UUID, Long> entry : sorted(profile.outgoing)) {
-                core.messages().send(player, "friends.outgoing-line", Placeholder.unparsed("player", name(entry.getKey())),
-                        Placeholder.unparsed("date", Times.date(entry.getValue())));
+                String other = name(entry.getKey());
+                long created = entry.getValue();
+                ui().sendLine(player, M, core.messages().render(player, "friends.outgoing-line", Placeholder.unparsed("player", other),
+                                Placeholder.unparsed("date", Times.date(created))),
+                        Button.run(ButtonRole.NEGATIVE, "interactive.button.cancel-request", "friend", "cancel", other)
+                                .group(ButtonGroup.REQUESTS).hover("friends.hover-cancel")
+                                .guard(p -> stillRequested(owner, entry.getKey(), created, false)).once());
             }
         }));
     }
@@ -292,7 +334,8 @@ final class FriendCommands {
                 }
             }
             if (!profile.incoming.isEmpty()) {
-                core.messages().send(player, "friends.pending", Placeholder.unparsed("count", String.valueOf(profile.incoming.size())));
+                ui().send(player, M, "friends.pending", new TagResolver[]{Placeholder.unparsed("count", String.valueOf(profile.incoming.size()))},
+                        requestsButton().group(ButtonGroup.REQUESTS));
             }
             if (module.settings().loginSummary() && !profile.friends.isEmpty()) {
                 core.messages().send(player, "friends.summary", Placeholder.unparsed("online", String.valueOf(online)),
