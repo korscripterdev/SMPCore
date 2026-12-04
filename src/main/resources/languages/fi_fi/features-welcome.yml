@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Käännetyt liittymisviestit"
+    quit-message: "Käännetyt poistumisviestit"
+    localized-messages: "Jokainen pelaaja lukee liittymis- ja poistumisviestit omalla kielellään"
+    first-join-broadcast: "Ilmoita ensimmäistä kertaa liittyvistä pelaajista"
+    first-join-number: "Näytä uuden pelaajan järjestysnumero"
+    starter-kit: "Anna uusille pelaajille muokattava aloituspaketti"
+    starter-kit-once: "Aloituspaketti annetaan jokaiselle pelaajalle vain kerran"
+    starter-money: "Anna uusille pelaajille aloitusrahaa"
+    motd: "Päivän viesti kirjautuessa ja komennolla /motd"
+    welcome-back: "Tervehdi pelaajia, jotka palaavat pitkän poissaolon jälkeen"
+    silent: "Liity ja poistu ilman viestiä"

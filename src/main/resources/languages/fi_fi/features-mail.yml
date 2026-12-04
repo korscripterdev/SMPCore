@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Postisi valikko"
+    send: "Lähetä kirjoitettu kirje"
+    offline: "Posti saapuu myös pelaajille, jotka eivät ole paikalla"
+    items: "Liitä esineitä arkkunäkymän kautta"
+    items-returned: "Esineet palautuvat, kun kirjettä ei voi lähettää"
+    claim: "Ota liitetyt esineet kirjeestä"
+    claim-partial: "Esineet, jotka eivät mahdu, jäävät kirjeeseen"
+    delete: "Poista kirjeitä, joissa ei ole esineitä"
+    clear: "Poista kaikki luetut kirjeet, joissa ei ole esineitä"
+    sendall: "Lähetä kirje kaikille pelaajille"
+    join-notice: "Ilmoita uudesta postista kirjautuessa"
+    inbox-limit: "Rajoita, montako kirjettä pelaajalla voi olla"
+    length-limit: "Rajoita kirjeiden pituutta"
+    menu-entry: "Postipainike valikossa"

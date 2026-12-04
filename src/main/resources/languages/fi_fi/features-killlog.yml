@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Omat kuolinviestit"
+    localized: "Jokainen pelaaja lukee kuolinviestit omalla kielellään"
+    player-kill: "Viestit pelaajista, jotka pelaaja tappoi"
+    projectile-kill: "Viestit pelaajista, jotka pelaaja ampui"
+    mob-kill: "Viestit pelaajista, jotka otus tappoi"
+    cause-messages: "Viestit putoamisista, laavasta, hukkumisesta ja muista syistä"
+    weapon: "Näytä tappajan ase vihjeineen"
+    killer-health: "Näytä tappajan jäljellä olevat sydämet"
+    radius: "Näytä kuolinviestit vain lähellä"
+    stats: "Tapot, kuolemat ja K/D-suhde pelaajittain"
+    log: "Näytä pelaajan viimeisimmät tapot ja kuolemat"
+    top: "Näytä eniten tappaneet pelaajat"
+    streaks: "Ilmoita tappoputkista"
+    best-streak: "Muista jokaisen pelaajan paras putki"
+    anti-farm: "Saman pelaajan toistuvia tappoja lyhyessä ajassa ei lasketa"

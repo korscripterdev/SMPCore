@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Tervetuloa palvelimelle, <player>! <muted>(pelaaja #<number>)"
+  kit: "<success>Sait aloituspaketin."
+  money: "<success>Sait <amount> aloitukseen."
+  back: "<info>Tervetuloa takaisin! Olit poissa: <time>."
+  motd: "<accent>Tervetuloa, <player>!\n<info>Pelaajia paikalla: <online>/<max>.\n<muted>Paina ESC avataksesi valikon tai kirjoita /sc menu."
