@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Meny med din post"
+    send: "Skicka ett skrivet brev"
+    offline: "Post når spelare som är offline"
+    items: "Bifoga föremål via en kistskärm"
+    items-returned: "Föremål återlämnas när ett brev inte kan skickas"
+    claim: "Ta bifogade föremål från ett brev"
+    claim-partial: "Föremål som inte får plats stannar i brevet"
+    delete: "Ta bort brev utan föremål"
+    clear: "Ta bort alla lästa brev utan föremål"
+    sendall: "Skicka ett brev till alla spelare"
+    join-notice: "Meddela ny post vid inloggning"
+    inbox-limit: "Begränsa hur många brev en spelare kan ha"
+    length-limit: "Begränsa brevens längd"
+    menu-entry: "Postknapp i menyn"

@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Översatta anslutningsmeddelanden"
+    quit-message: "Översatta lämnameddelanden"
+    localized-messages: "Varje spelare läser anslutnings- och lämnameddelanden på sitt eget språk"
+    first-join-broadcast: "Meddela spelare som ansluter för första gången"
+    first-join-number: "Visa den nya spelarens nummer"
+    starter-kit: "Ge nya spelare ett inställbart startpaket"
+    starter-kit-once: "Startpaketet ges bara en gång per spelare"
+    starter-money: "Ge nya spelare startpengar"
+    motd: "Dagens meddelande vid inloggning och med /motd"
+    welcome-back: "Hälsa spelare som kommer tillbaka efter lång frånvaro"
+    silent: "Anslut och lämna utan meddelande"

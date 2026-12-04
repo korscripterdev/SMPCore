@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Egna dödsmeddelanden"
+    localized: "Varje spelare läser dödsmeddelanden på sitt eget språk"
+    player-kill: "Meddelanden för spelare som dödats av spelare"
+    projectile-kill: "Meddelanden för spelare som skjutits av spelare"
+    mob-kill: "Meddelanden för spelare som dödats av varelser"
+    cause-messages: "Meddelanden för fall, lava, drunkning och andra orsaker"
+    weapon: "Visa mördarens vapen med verktygstips"
+    killer-health: "Visa mördarens återstående hjärtan"
+    radius: "Visa dödsmeddelanden bara i närheten"
+    stats: "Dödanden, dödsfall och K/D-kvot per spelare"
+    log: "Visa en spelares senaste dödanden och dödsfall"
+    top: "Visa spelarna med flest dödanden"
+    streaks: "Meddela dödandesviter"
+    best-streak: "Kom ihåg varje spelares bästa svit"
+    anti-farm: "Upprepade dödanden av samma spelare inom kort tid räknas inte"
