@@ -47,3 +47,4 @@ feature:
     performance-mode: "Tilpas visuelle effekter efter ydelsestilstanden"
     chat-buttons: "Vælg hvordan klikbare chatknapper vises, eller skift til skrevne kommandoer"
     chat-confirm: "Bekræft eller annuller vigtige handlinger med en knap eller med /sc confirm og /sc cancel"
+    chat-buttons-admin: "Skift indstillingerne for chatknapper på hele serveren i en dialog eller med en kommando"

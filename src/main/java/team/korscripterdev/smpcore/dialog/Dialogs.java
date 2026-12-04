@@ -84,6 +84,29 @@ public final class Dialogs {
         player.showDialog(dialog);
     }
 
+    /**
+     * A form with inputs and Save and Back buttons. {@code onSave} receives the submitted values; it runs at
+     * most once per form shown, so a double click cannot save twice.
+     */
+    public void form(Player player, Component title, List<Component> body, List<DialogInput> inputs,
+                     BiConsumer<io.papermc.paper.dialog.DialogResponseView, Player> onSave, Consumer<Player> onBack) {
+        List<DialogBody> bodies = body.stream().map(line -> (DialogBody) DialogBody.plainMessage(line)).toList();
+        java.util.concurrent.atomic.AtomicBoolean saved = new java.util.concurrent.atomic.AtomicBoolean();
+        ActionButton save = ActionButton.builder(messages.render(player, "menu.save")).width(120)
+                .action(callback(player, (view, p) -> {
+                    if (saved.compareAndSet(false, true)) {
+                        onSave.accept(view, p);
+                    }
+                })).build();
+        ActionButton back = ActionButton.builder(messages.render(player, "menu.back")).width(120)
+                .action(callback(player, (view, p) -> onBack.accept(p))).build();
+        Dialog dialog = Dialog.create(factory -> factory.empty()
+                .base(DialogBase.builder(title).canCloseWithEscape(true).pause(false)
+                        .afterAction(DialogBase.DialogAfterAction.CLOSE).body(bodies).inputs(inputs).build())
+                .type(DialogType.confirmation(save, back)));
+        player.showDialog(dialog);
+    }
+
     public void notice(Player player, Component title, List<Component> body) {
         List<DialogBody> bodies = body.stream().map(line -> (DialogBody) DialogBody.plainMessage(line)).toList();
         Dialog dialog = Dialog.create(factory -> factory.empty()

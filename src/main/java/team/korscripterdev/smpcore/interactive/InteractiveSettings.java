@@ -1,5 +1,8 @@
 package team.korscripterdev.smpcore.interactive;
 
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import team.korscripterdev.smpcore.configuration.SettingsReader;
 
 import java.time.Duration;
@@ -9,6 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * The interactive section of config.yml.
@@ -38,6 +42,9 @@ public record InteractiveSettings(
         boolean confirmations,
         Set<String> disabledModules) {
 
+    /** Tags that would change what a button does or hide its real hover text. */
+    private static final Pattern BEHAVIOUR_TAGS = Pattern.compile("<\\s*/?\\s*(click|hover|insert|insertion)\\b", Pattern.CASE_INSENSITIVE);
+
     public static InteractiveSettings defaults() {
         Map<ButtonRole, String> styles = new EnumMap<>(ButtonRole.class);
         for (ButtonRole role : ButtonRole.values()) {
@@ -57,12 +64,26 @@ public record InteractiveSettings(
         }
         Map<ButtonRole, String> styles = new EnumMap<>(ButtonRole.class);
         for (ButtonRole role : ButtonRole.values()) {
-            styles.put(role, reader.string("colors." + role.configKey(), role.defaultStyle()));
+            String style = reader.string("colors." + role.configKey(), role.defaultStyle());
+            if (!isStyle(style)) {
+                reader.problems().add(reader.source() + ".colors." + role.configKey() + " '" + style
+                        + "' is not a colour name, #RRGGBB or decoration, using " + role.defaultStyle());
+                style = role.defaultStyle();
+            }
+            styles.put(role, style);
         }
         String format = reader.string("format", def.format());
         if (!format.contains("<label>")) {
             reader.problems().add(reader.source() + ".format has no <label>, using " + def.format());
             format = def.format();
+        } else if (BEHAVIOUR_TAGS.matcher(format).find()) {
+            reader.problems().add(reader.source() + ".format must not contain click, hover or insert tags, using " + def.format());
+            format = def.format();
+        }
+        String separator = reader.string("separator", def.separator());
+        if (BEHAVIOUR_TAGS.matcher(separator).find()) {
+            reader.problems().add(reader.source() + ".separator must not contain click, hover or insert tags, using the default");
+            separator = def.separator();
         }
         String modeName = reader.string("default-mode", def.defaultMode().id());
         DisplayMode mode = DisplayMode.parse(modeName).orElse(null);
@@ -80,12 +101,28 @@ public record InteractiveSettings(
                 groups,
                 Map.copyOf(styles),
                 format,
-                reader.string("separator", def.separator()),
+                separator,
                 reader.duration("action-lifetime", def.actionLifetime(), Duration.ofSeconds(10), Duration.ofHours(1)),
                 mode,
                 reader.bool("bedrock-fallback", true),
                 reader.bool("confirm-important-actions", true),
                 Set.copyOf(disabled));
+    }
+
+    /** True for one or more of: a colour name, {@code #RRGGBB}, or a decoration such as bold. */
+    public static boolean isStyle(String definition) {
+        if (definition == null || definition.isBlank()) {
+            return false;
+        }
+        for (String token : definition.trim().split(" +")) {
+            String lower = token.toLowerCase(Locale.ROOT);
+            boolean known = lower.startsWith("#") ? lower.length() == 7 && TextColor.fromHexString(lower) != null
+                    : NamedTextColor.NAMES.value(lower) != null || TextDecoration.NAMES.value(lower) != null;
+            if (!known) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public boolean shows(ButtonGroup group) {

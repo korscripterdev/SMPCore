@@ -26,6 +26,7 @@ menu:
   empty: "Zatiaľ tu nič nie je"
   confirm: "Potvrdiť"
   cancel: "Zrušiť"
+  save: "Uložiť"
 arg:
   player: "hráč"
   query: "hľadať"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "domov"
   duration: "trvanie"
+  setting: "nastavenie"
+  value: "hodnota"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Overiť konfiguráciu"
     status: "Stav"
     rollback: "Vrátiť späť"
+    change: "Zmeniť"
+    server-settings: "Nastavenia servera"
+    undo: "Vrátiť"
   hover-command: "<muted>Príkaz: <white><command>"
   expired: "<error>Toto tlačidlo už nefunguje. Žiadosť alebo akcia vypršala alebo už bola vybavená."
   unavailable: "<muted>Tu nie je dostupné"

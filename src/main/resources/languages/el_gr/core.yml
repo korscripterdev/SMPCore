@@ -26,6 +26,7 @@ menu:
   empty: "Δεν υπάρχει τίποτα εδώ ακόμα"
   confirm: "Επιβεβαίωση"
   cancel: "Ακύρωση"
+  save: "Αποθήκευση"
 arg:
   player: "παίκτης"
   query: "αναζήτηση"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "σπίτι"
   duration: "διάρκεια"
+  setting: "ρύθμιση"
+  value: "τιμή"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Έλεγχος ρυθμίσεων"
     status: "Κατάσταση"
     rollback: "Επαναφορά"
+    change: "Αλλαγή"
+    server-settings: "Ρυθμίσεις διακομιστή"
+    undo: "Αναίρεση"
   hover-command: "<muted>Εντολή: <white><command>"
   expired: "<error>Αυτό το κουμπί δεν λειτουργεί πια. Το αίτημα ή η ενέργεια έληξε ή έχει ήδη διεκπεραιωθεί."
   unavailable: "<muted>Δεν είναι διαθέσιμο εδώ"

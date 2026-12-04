@@ -26,6 +26,7 @@ menu:
   empty: "Na razie nic tu nie ma"
   confirm: "Potwierdź"
   cancel: "Anuluj"
+  save: "Zapisz"
 arg:
   player: "gracz"
   query: "szukaj"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "dom"
   duration: "czas"
+  setting: "ustawienie"
+  value: "wartość"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Sprawdź konfigurację"
     status: "Stan"
     rollback: "Cofnij"
+    change: "Zmień"
+    server-settings: "Ustawienia serwera"
+    undo: "Cofnij"
   hover-command: "<muted>Komenda: <white><command>"
   expired: "<error>Ten przycisk już nie działa. Prośba lub akcja wygasła albo została już obsłużona."
   unavailable: "<muted>Niedostępne tutaj"

@@ -26,6 +26,7 @@ menu:
   empty: "まだ何もありません"
   confirm: "確認"
   cancel: "キャンセル"
+  save: "保存"
 arg:
   player: "プレイヤー"
   query: "検索語"
@@ -49,6 +50,8 @@ arg:
   warp: "ワープ"
   home: "ホーム"
   duration: "期間"
+  setting: "設定"
+  value: "値"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "設定を検証"
     status: "状態"
     rollback: "元に戻す"
+    change: "変更"
+    server-settings: "サーバー設定"
+    undo: "元に戻す"
   hover-command: "<muted>コマンド: <white><command>"
   expired: "<error>このボタンはもう使えません。リクエストや操作が期限切れか、すでに処理されています。"
   unavailable: "<muted>ここでは使えません"

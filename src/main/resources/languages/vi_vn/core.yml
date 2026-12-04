@@ -26,6 +26,7 @@ menu:
   empty: "Chưa có gì ở đây"
   confirm: "Xác nhận"
   cancel: "Hủy"
+  save: "Lưu"
 arg:
   player: "người chơi"
   query: "tìm kiếm"
@@ -49,6 +50,8 @@ arg:
   warp: "điểm dịch chuyển"
   home: "nhà"
   duration: "thời lượng"
+  setting: "cài đặt"
+  value: "giá trị"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Kiểm tra cấu hình"
     status: "Trạng thái"
     rollback: "Hoàn tác"
+    change: "Đổi"
+    server-settings: "Cài đặt máy chủ"
+    undo: "Hoàn tác"
   hover-command: "<muted>Lệnh: <white><command>"
   expired: "<error>Nút này không còn hoạt động. Yêu cầu hoặc thao tác đã hết hạn hoặc đã được xử lý."
   unavailable: "<muted>Không dùng được ở đây"

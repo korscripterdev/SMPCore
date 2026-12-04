@@ -47,3 +47,4 @@ feature:
     performance-mode: "Adaptează efectele vizuale la modul de performanță"
     chat-buttons: "Alegerea modului de afișare a butoanelor din chat sau trecerea la comenzi scrise"
     chat-confirm: "Confirmarea sau anularea acțiunilor importante cu un buton sau cu /sc confirm și /sc cancel"
+    chat-buttons-admin: "Schimbă setările butoanelor din chat pentru tot serverul, din dialog sau prin comandă"

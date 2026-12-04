@@ -47,3 +47,4 @@ feature:
     performance-mode: "Visuelle Effekte an den Leistungsmodus anpassen"
     chat-buttons: "Anzeige der klickbaren Chat-Buttons wählen oder auf getippte Befehle umstellen"
     chat-confirm: "Wichtige Aktionen per Button oder mit /sc confirm und /sc cancel bestätigen oder abbrechen"
+    chat-buttons-admin: "Die serverweiten Chat-Schaltflächen per Dialog oder Befehl einstellen"

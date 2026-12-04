@@ -103,6 +103,43 @@ public final class ReloadService {
         return lastResult;
     }
 
+    /**
+     * Changes config.yml from inside the game. {@code change} is applied to a fresh read of the file; when that
+     * adds a problem the file did not already have, nothing is saved and the new problems are returned.
+     * Otherwise the file is saved, applied like {@code /sc reload config}, and the old file is kept so
+     * {@code /sc reload rollback} can undo the change.
+     */
+    public Result changeConfig(String actor, String what, java.util.function.Consumer<YamlConfiguration> change) {
+        Map<String, String> before = takeSnapshot();
+        List<String> locales = core.messages().availableLocales();
+        try {
+            YamlConfiguration parsed = core.config().parse();
+            List<String> existing = CoreSettings.read(parsed, locales).problems();
+            change.accept(parsed);
+            CoreSettings settings = CoreSettings.read(parsed, locales);
+            List<String> added = new ArrayList<>(settings.problems());
+            added.removeAll(existing);
+            if (!added.isEmpty()) {
+                core.audit().log(LogCategory.SETTINGS, actor, "change config " + what, "rejected: " + added);
+                return new Result(false, List.copyOf(added), List.of());
+            }
+            YamlConfiguration previous = core.config().yaml();
+            core.config().replace(parsed);
+            try {
+                core.config().save();
+            } catch (IOException e) {
+                core.config().replace(previous);
+                throw e;
+            }
+            CoreBootstrap.applySettings(core, settings);
+            snapshot = before;
+            core.audit().log(LogCategory.SETTINGS, actor, "change config " + what, "applied");
+            return new Result(true, List.of(), List.of());
+        } catch (Exception e) {
+            return new Result(false, List.of("config.yml: " + e.getMessage()), List.of());
+        }
+    }
+
     public List<String> module(String id, String actor) {
         List<String> problems = core.modules().reload(id);
         core.audit().log(LogCategory.SETTINGS, actor, "reload module " + id, problems.toString());

@@ -47,3 +47,4 @@ feature:
     performance-mode: "Prispôsobiť vizuálne efekty režimu výkonu"
     chat-buttons: "Výber zobrazenia klikacích tlačidiel v chate alebo prepnutie na písané príkazy"
     chat-confirm: "Potvrdenie alebo zrušenie dôležitých akcií tlačidlom alebo príkazmi /sc confirm a /sc cancel"
+    chat-buttons-admin: "Zmena nastavení tlačidiel v chate pre celý server v dialógu alebo príkazom"

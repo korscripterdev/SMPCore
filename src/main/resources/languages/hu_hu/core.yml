@@ -26,6 +26,7 @@ menu:
   empty: "Itt még nincs semmi"
   confirm: "Megerősítés"
   cancel: "Mégse"
+  save: "Mentés"
 arg:
   player: "játékos"
   query: "keresés"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "otthon"
   duration: "időtartam"
+  setting: "beállítás"
+  value: "érték"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Konfiguráció ellenőrzése"
     status: "Állapot"
     rollback: "Visszaállítás"
+    change: "Módosítás"
+    server-settings: "Szerverbeállítások"
+    undo: "Visszavonás"
   hover-command: "<muted>Parancs: <white><command>"
   expired: "<error>Ez a gomb már nem működik. A kérés vagy művelet lejárt, vagy már feldolgozták."
   unavailable: "<muted>Itt nem érhető el"

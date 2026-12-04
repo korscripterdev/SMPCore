@@ -75,6 +75,8 @@ final class DisplayCommands implements Suggester {
                     .enabledIf(mode != current, "interactive.mode-selected"));
         }
         buttons.add(Button.open(ButtonRole.INFO, "interactive.button.settings", this::openDialog).optional());
+        buttons.add(Button.run(ButtonRole.WARNING, "interactive.button.server-settings", "smpcore", "interactive")
+                .permission(ButtonSettingsCommands.PERMISSION).hover("admin.buttons.body").optional());
         interactions().sendRow(player, "administration", buttons);
     }
 

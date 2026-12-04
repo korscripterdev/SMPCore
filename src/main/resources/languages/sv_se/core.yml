@@ -26,6 +26,7 @@ menu:
   empty: "Inget här än"
   confirm: "Bekräfta"
   cancel: "Avbryt"
+  save: "Spara"
 arg:
   player: "spelare"
   query: "sök"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "hem"
   duration: "tid"
+  setting: "inställning"
+  value: "värde"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Kontrollera konfiguration"
     status: "Status"
     rollback: "Återställ"
+    change: "Ändra"
+    server-settings: "Serverinställningar"
+    undo: "Ångra"
   hover-command: "<muted>Kommando: <white><command>"
   expired: "<error>Den här knappen fungerar inte längre. Förfrågan eller åtgärden har gått ut eller redan hanterats."
   unavailable: "<muted>Inte tillgänglig här"

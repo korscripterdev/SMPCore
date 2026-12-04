@@ -26,6 +26,7 @@ menu:
   empty: "Nimic aici deocamdată"
   confirm: "Confirmă"
   cancel: "Anulează"
+  save: "Salvează"
 arg:
   player: "jucător"
   query: "căutare"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "casă"
   duration: "durată"
+  setting: "setare"
+  value: "valoare"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Verifică configurația"
     status: "Stare"
     rollback: "Revino"
+    change: "Schimbă"
+    server-settings: "Setările serverului"
+    undo: "Anulează"
   hover-command: "<muted>Comandă: <white><command>"
   expired: "<error>Acest buton nu mai funcționează. Cererea sau acțiunea a expirat ori a fost deja rezolvată."
   unavailable: "<muted>Indisponibil aici"

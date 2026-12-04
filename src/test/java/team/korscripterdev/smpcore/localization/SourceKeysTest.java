@@ -42,6 +42,30 @@ class SourceKeysTest {
         assertTrue(missing.isEmpty(), () -> "Keys used in code but missing from en_us:\n" + String.join("\n", missing));
     }
 
+    /** The button settings dialog builds its label keys from the setting names, which the scan above cannot see. */
+    @Test
+    void everyButtonSettingHasADialogLabel() throws Exception {
+        LanguageStore store = TranslationFilesTest.bundled(new ArrayList<>());
+        Set<String> missing = new TreeSet<>();
+        for (String key : team.korscripterdev.smpcore.interactive.InteractiveConfig.keys().keySet()) {
+            if (key.equals("disabled-modules")) {
+                continue; // one switch per module, labelled by admin.buttons.field.module
+            }
+            String label = "admin.buttons.field." + key.replace('.', '-');
+            if (store.find(Locales.FALLBACK, label) == null) {
+                missing.add(label);
+            }
+        }
+        for (String page : List.of("general", "groups", "look", "modules", "reset")) {
+            for (String key : List.of("admin.buttons.page-" + page, "admin.buttons.page-" + page + "-hover")) {
+                if (store.find(Locales.FALLBACK, key) == null) {
+                    missing.add(key);
+                }
+            }
+        }
+        assertTrue(missing.isEmpty(), () -> "Missing dialog labels:\n" + String.join("\n", missing));
+    }
+
     private static void check(Path file, LanguageStore store, Set<String> missing) throws IOException {
         String source = Files.readString(file, StandardCharsets.UTF_8);
         Matcher matcher = LITERAL.matcher(source);

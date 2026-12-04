@@ -26,6 +26,7 @@ menu:
   empty: "Здесь пока пусто"
   confirm: "Подтвердить"
   cancel: "Отмена"
+  save: "Сохранить"
 arg:
   player: "игрок"
   query: "поиск"
@@ -49,6 +50,8 @@ arg:
   warp: "варп"
   home: "дом"
   duration: "длительность"
+  setting: "настройка"
+  value: "значение"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Проверить конфиг"
     status: "Статус"
     rollback: "Откатить"
+    change: "Изменить"
+    server-settings: "Настройки сервера"
+    undo: "Отменить"
   hover-command: "<muted>Команда: <white><command>"
   expired: "<error>Эта кнопка больше не работает. Запрос или действие истекли или уже обработаны."
   unavailable: "<muted>Здесь недоступно"

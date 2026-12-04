@@ -47,3 +47,4 @@ feature:
     performance-mode: "Vizuális effektek igazítása a teljesítménymódhoz"
     chat-buttons: "A kattintható csevegőgombok megjelenésének kiválasztása vagy váltás begépelt parancsokra"
     chat-confirm: "Fontos műveletek megerősítése vagy megszakítása gombbal vagy a /sc confirm és /sc cancel paranccsal"
+    chat-buttons-admin: "A chatgombok szerverszintű beállítása párbeszédablakban vagy paranccsal"

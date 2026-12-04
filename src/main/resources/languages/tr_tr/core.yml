@@ -26,6 +26,7 @@ menu:
   empty: "Burada henüz bir şey yok"
   confirm: "Onayla"
   cancel: "İptal"
+  save: "Kaydet"
 arg:
   player: "oyuncu"
   query: "arama"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "ev"
   duration: "süre"
+  setting: "ayar"
+  value: "değer"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Yapılandırmayı doğrula"
     status: "Durum"
     rollback: "Geri al"
+    change: "Değiştir"
+    server-settings: "Sunucu ayarları"
+    undo: "Geri al"
   hover-command: "<muted>Komut: <white><command>"
   expired: "<error>Bu düğme artık çalışmıyor. İstek veya işlemin süresi doldu ya da zaten işlendi."
   unavailable: "<muted>Burada kullanılamaz"

@@ -26,6 +26,7 @@ menu:
   empty: "ยังไม่มีอะไรที่นี่"
   confirm: "ยืนยัน"
   cancel: "ยกเลิก"
+  save: "บันทึก"
 arg:
   player: "ผู้เล่น"
   query: "คำค้น"
@@ -49,6 +50,8 @@ arg:
   warp: "วาร์ป"
   home: "บ้าน"
   duration: "ระยะเวลา"
+  setting: "การตั้งค่า"
+  value: "ค่า"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "ตรวจการตั้งค่า"
     status: "สถานะ"
     rollback: "ย้อนกลับ"
+    change: "เปลี่ยน"
+    server-settings: "การตั้งค่าเซิร์ฟเวอร์"
+    undo: "เลิกทำ"
   hover-command: "<muted>คำสั่ง: <white><command>"
   expired: "<error>ปุ่มนี้ใช้ไม่ได้แล้ว คำขอหรือการกระทำหมดเวลาหรือถูกจัดการไปแล้ว"
   unavailable: "<muted>ใช้ที่นี่ไม่ได้"

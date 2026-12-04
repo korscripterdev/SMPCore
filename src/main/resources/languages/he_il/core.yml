@@ -26,6 +26,7 @@ menu:
   empty: "אין כאן עדיין כלום"
   confirm: "אישור"
   cancel: "ביטול"
+  save: "שמירה"
 arg:
   player: "שחקן"
   query: "חיפוש"
@@ -49,6 +50,8 @@ arg:
   warp: "נקודת שיגור"
   home: "בית"
   duration: "משך"
+  setting: "הגדרה"
+  value: "ערך"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "בדיקת הגדרות"
     status: "מצב"
     rollback: "שחזור"
+    change: "שינוי"
+    server-settings: "הגדרות שרת"
+    undo: "ביטול"
   hover-command: "<muted>פקודה: <white><command>"
   expired: "<error>הכפתור הזה כבר לא עובד. הבקשה או הפעולה פגו או כבר טופלו."
   unavailable: "<muted>לא זמין כאן"

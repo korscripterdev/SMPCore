@@ -26,6 +26,7 @@ menu:
   empty: "Hier ist noch nichts"
   confirm: "Bestätigen"
   cancel: "Abbrechen"
+  save: "Speichern"
 arg:
   player: "Spieler"
   query: "Suche"
@@ -49,6 +50,8 @@ arg:
   warp: "Warp"
   home: "Zuhause"
   duration: "Dauer"
+  setting: "Einstellung"
+  value: "Wert"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Konfiguration prüfen"
     status: "Status"
     rollback: "Zurückrollen"
+    change: "Ändern"
+    server-settings: "Servereinstellungen"
+    undo: "Rückgängig"
   hover-command: "<muted>Befehl: <white><command>"
   expired: "<error>Dieser Button funktioniert nicht mehr. Die Anfrage oder Aktion ist abgelaufen oder wurde schon erledigt."
   unavailable: "<muted>Hier nicht verfügbar"

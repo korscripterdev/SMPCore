@@ -26,6 +26,7 @@ menu:
   empty: "这里还没有内容"
   confirm: "确认"
   cancel: "取消"
+  save: "保存"
 arg:
   player: "玩家"
   query: "搜索"
@@ -49,6 +50,8 @@ arg:
   warp: "传送点"
   home: "家"
   duration: "时长"
+  setting: "设置"
+  value: "值"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "检查配置"
     status: "状态"
     rollback: "回滚"
+    change: "修改"
+    server-settings: "服务器设置"
+    undo: "撤销"
   hover-command: "<muted>命令：<white><command>"
   expired: "<error>此按钮已失效。请求或操作已过期或已被处理。"
   unavailable: "<muted>此处不可用"

@@ -26,6 +26,7 @@ menu:
   empty: "Täällä ei ole vielä mitään"
   confirm: "Vahvista"
   cancel: "Peruuta"
+  save: "Tallenna"
 arg:
   player: "pelaaja"
   query: "haku"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "koti"
   duration: "kesto"
+  setting: "asetus"
+  value: "arvo"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Tarkista asetukset"
     status: "Tila"
     rollback: "Palauta"
+    change: "Muuta"
+    server-settings: "Palvelimen asetukset"
+    undo: "Peru"
   hover-command: "<muted>Komento: <white><command>"
   expired: "<error>Tämä painike ei enää toimi. Pyyntö tai toiminto on vanhentunut tai jo käsitelty."
   unavailable: "<muted>Ei käytettävissä tässä"

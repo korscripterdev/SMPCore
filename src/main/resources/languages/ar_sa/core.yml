@@ -26,6 +26,7 @@ menu:
   empty: "لا يوجد شيء هنا بعد"
   confirm: "تأكيد"
   cancel: "إلغاء"
+  save: "حفظ"
 arg:
   player: "لاعب"
   query: "بحث"
@@ -49,6 +50,8 @@ arg:
   warp: "نقطة انتقال"
   home: "منزل"
   duration: "مدة"
+  setting: "إعداد"
+  value: "قيمة"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "التحقق من الإعدادات"
     status: "الحالة"
     rollback: "تراجع"
+    change: "تغيير"
+    server-settings: "إعدادات الخادم"
+    undo: "تراجع"
   hover-command: "<muted>الأمر: <white><command>"
   expired: "<error>هذا الزر لم يعد يعمل. انتهت صلاحية الطلب أو الإجراء أو تمت معالجته بالفعل."
   unavailable: "<muted>غير متاح هنا"

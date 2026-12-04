@@ -26,6 +26,7 @@ menu:
   empty: "Hier staat nog niets"
   confirm: "Bevestigen"
   cancel: "Annuleren"
+  save: "Opslaan"
 arg:
   player: "speler"
   query: "zoekterm"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "thuis"
   duration: "duur"
+  setting: "instelling"
+  value: "waarde"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Configuratie controleren"
     status: "Status"
     rollback: "Terugdraaien"
+    change: "Wijzigen"
+    server-settings: "Serverinstellingen"
+    undo: "Ongedaan maken"
   hover-command: "<muted>Commando: <white><command>"
   expired: "<error>Deze knop werkt niet meer. Het verzoek of de actie is verlopen of al afgehandeld."
   unavailable: "<muted>Hier niet beschikbaar"

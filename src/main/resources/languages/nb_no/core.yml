@@ -26,6 +26,7 @@ menu:
   empty: "Ingenting her ennå"
   confirm: "Bekreft"
   cancel: "Avbryt"
+  save: "Lagre"
 arg:
   player: "spiller"
   query: "søk"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "hjem"
   duration: "varighet"
+  setting: "innstilling"
+  value: "verdi"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Sjekk konfigurasjon"
     status: "Status"
     rollback: "Rull tilbake"
+    change: "Endre"
+    server-settings: "Serverinnstillinger"
+    undo: "Angre"
   hover-command: "<muted>Kommando: <white><command>"
   expired: "<error>Denne knappen virker ikke lenger. Forespørselen eller handlingen har utløpt eller er allerede behandlet."
   unavailable: "<muted>Ikke tilgjengelig her"

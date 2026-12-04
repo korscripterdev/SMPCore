@@ -26,6 +26,7 @@ menu:
   empty: "這裡還沒有內容"
   confirm: "確認"
   cancel: "取消"
+  save: "儲存"
 arg:
   player: "玩家"
   query: "搜尋"
@@ -49,6 +50,8 @@ arg:
   warp: "傳送點"
   home: "家"
   duration: "時長"
+  setting: "設定"
+  value: "值"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "檢查設定"
     status: "狀態"
     rollback: "還原"
+    change: "變更"
+    server-settings: "伺服器設定"
+    undo: "復原"
   hover-command: "<muted>指令：<white><command>"
   expired: "<error>此按鈕已失效。請求或操作已過期或已被處理。"
   unavailable: "<muted>此處無法使用"

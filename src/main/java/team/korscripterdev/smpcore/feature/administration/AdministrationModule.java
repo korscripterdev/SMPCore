@@ -48,6 +48,7 @@ public final class AdministrationModule implements SmpModule {
         SuperAdminCommands superAdmins = new SuperAdminCommands(core);
         InfoCommands info = new InfoCommands(core);
         DisplayCommands display = new DisplayCommands(core);
+        ButtonSettingsCommands buttonSettings = new ButtonSettingsCommands(core, reloads);
 
         SubcommandRouter router = new SubcommandRouter()
                 .fallback(info::menuOrHelp)
@@ -67,6 +68,8 @@ public final class AdministrationModule implements SmpModule {
                         superAdmins::execute, superAdmins)
                 .route("buttons", List.of("btn", "display"), "smpcore.buttons", "[full|simple|text|reset]",
                         display::buttons, display)
+                .route("interactive", List.of("ia", "buttonsettings"), ButtonSettingsCommands.PERMISSION,
+                        "[show|set|reset] [{setting}] [{value}]", buttonSettings::execute, buttonSettings)
                 .route("confirm", List.of("yes"), "", "", display::confirm)
                 .route("cancel", List.of("no"), "", "", display::cancel);
 
@@ -109,6 +112,8 @@ public final class AdministrationModule implements SmpModule {
         d.feature("language-client-detect").setting("language.detect-client");
         d.feature("language-forced").setting("language.forced");
         d.feature("chat-buttons").permission("smpcore.buttons").command("smpcore").gui("dialog:buttons").setting("interactive.enabled");
+        d.feature("chat-buttons-admin").permission(ButtonSettingsCommands.PERMISSION).command("smpcore")
+                .gui("dialog:button-settings").setting("interactive");
         d.feature("chat-confirm").command("smpcore").setting("interactive.confirm-important-actions");
         d.feature("superadmin-list").permission(P + "superadmin.list").command("smpcore");
         d.feature("superadmin-manage").command("smpcore").setting("superadmins.yml");
@@ -126,6 +131,7 @@ public final class AdministrationModule implements SmpModule {
         d.permission("smpcore.language", PermissionDefault.TRUE, "language-select");
         d.permission("smpcore.buttons", PermissionDefault.TRUE, "chat-buttons");
         d.permission(P + "menu", PermissionDefault.OP, "admin-menu");
+        d.permission(ButtonSettingsCommands.PERMISSION, PermissionDefault.OP, "chat-buttons-admin");
         d.permission(P + "version", PermissionDefault.OP, "version");
         d.permission(P + "player.info", PermissionDefault.OP, "player-info");
         d.permission(P + "reload", PermissionDefault.OP, "reload-all");
@@ -151,6 +157,9 @@ public final class AdministrationModule implements SmpModule {
                 new DisplayCommands(core)::openDialog));
         menu.add(new MainMenu.Entry("modules", MainMenu.Section.ADMIN, 10, ID + ".module-list", P + "modules",
                 p -> core.messages().render(p, "admin.menu.modules"), p -> Component.empty(), modules::openDialog));
+        menu.add(new MainMenu.Entry("button-settings", MainMenu.Section.ADMIN, 30, ID + ".chat-buttons-admin",
+                ButtonSettingsCommands.PERMISSION, p -> core.messages().render(p, "admin.buttons.title"),
+                p -> core.messages().render(p, "admin.buttons.body"), new ButtonSettingsCommands(core, reloads)::openMenu));
         menu.add(new MainMenu.Entry("reload", MainMenu.Section.ADMIN, 20, ID + ".reload-all", P + "reload",
                 p -> core.messages().render(p, "admin.menu.reload"), p -> Component.empty(),
                 p -> new ReloadCommands(core, reloads).reloadFromMenu(p)));
@@ -159,6 +168,7 @@ public final class AdministrationModule implements SmpModule {
             menu.remove("buttons");
             menu.remove("modules");
             menu.remove("reload");
+            menu.remove("button-settings");
         });
     }
 }

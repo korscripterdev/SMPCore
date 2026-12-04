@@ -47,3 +47,4 @@ feature:
     performance-mode: "Sesuaikan efek visual dengan mode performa"
     chat-buttons: "Memilih tampilan tombol obrolan yang bisa diklik, atau beralih ke perintah yang diketik"
     chat-confirm: "Mengonfirmasi atau membatalkan tindakan penting dengan tombol atau dengan /sc confirm dan /sc cancel"
+    chat-buttons-admin: "Ubah pengaturan tombol chat untuk seluruh server lewat dialog atau perintah"

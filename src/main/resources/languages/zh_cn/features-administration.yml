@@ -47,3 +47,4 @@ feature:
     performance-mode: "根据性能模式调整视觉效果"
     chat-buttons: "选择聊天按钮的显示方式，或改为输入命令"
     chat-confirm: "通过按钮或 /sc confirm、/sc cancel 确认或取消重要操作"
+    chat-buttons-admin: "通过对话框或命令修改全服聊天按钮设置"

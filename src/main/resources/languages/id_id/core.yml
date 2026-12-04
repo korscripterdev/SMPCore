@@ -26,6 +26,7 @@ menu:
   empty: "Belum ada apa-apa di sini"
   confirm: "Konfirmasi"
   cancel: "Batal"
+  save: "Simpan"
 arg:
   player: "pemain"
   query: "pencarian"
@@ -49,6 +50,8 @@ arg:
   warp: "warp"
   home: "rumah"
   duration: "durasi"
+  setting: "pengaturan"
+  value: "nilai"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Periksa konfigurasi"
     status: "Status"
     rollback: "Kembalikan"
+    change: "Ubah"
+    server-settings: "Pengaturan server"
+    undo: "Urungkan"
   hover-command: "<muted>Perintah: <white><command>"
   expired: "<error>Tombol ini sudah tidak berfungsi. Permintaan atau tindakan sudah kedaluwarsa atau sudah ditangani."
   unavailable: "<muted>Tidak tersedia di sini"

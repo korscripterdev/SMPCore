@@ -26,6 +26,7 @@ menu:
   empty: "아직 아무것도 없습니다"
   confirm: "확인"
   cancel: "취소"
+  save: "저장"
 arg:
   player: "플레이어"
   query: "검색어"
@@ -49,6 +50,8 @@ arg:
   warp: "워프"
   home: "집"
   duration: "기간"
+  setting: "설정"
+  value: "값"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "설정 검사"
     status: "상태"
     rollback: "되돌리기"
+    change: "변경"
+    server-settings: "서버 설정"
+    undo: "되돌리기"
   hover-command: "<muted>명령어: <white><command>"
   expired: "<error>이 버튼은 더 이상 쓸 수 없습니다. 요청이나 작업이 만료되었거나 이미 처리되었습니다."
   unavailable: "<muted>지금은 사용할 수 없음"

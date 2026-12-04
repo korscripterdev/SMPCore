@@ -47,3 +47,4 @@ feature:
     performance-mode: "Scale visual effects with the performance mode"
     chat-buttons: "Choose how clickable chat buttons are shown, or switch to typed commands"
     chat-confirm: "Confirm or cancel important actions by button or with /sc confirm and /sc cancel"
+    chat-buttons-admin: "Change the server-wide chat button settings in a dialog or by command"

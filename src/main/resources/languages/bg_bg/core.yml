@@ -26,6 +26,7 @@ menu:
   empty: "Тук още няма нищо"
   confirm: "Потвърди"
   cancel: "Отказ"
+  save: "Запази"
 arg:
   player: "играч"
   query: "търсене"
@@ -49,6 +50,8 @@ arg:
   warp: "варп"
   home: "дом"
   duration: "продължителност"
+  setting: "настройка"
+  value: "стойност"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Провери настройките"
     status: "Състояние"
     rollback: "Върни назад"
+    change: "Промени"
+    server-settings: "Настройки на сървъра"
+    undo: "Отмени"
   hover-command: "<muted>Команда: <white><command>"
   expired: "<error>Този бутон вече не работи. Заявката или действието са изтекли или вече са обработени."
   unavailable: "<muted>Не е налично тук"

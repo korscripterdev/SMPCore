@@ -26,6 +26,7 @@ menu:
   empty: "Тут поки порожньо"
   confirm: "Підтвердити"
   cancel: "Скасувати"
+  save: "Зберегти"
 arg:
   player: "гравець"
   query: "пошук"
@@ -49,6 +50,8 @@ arg:
   warp: "варп"
   home: "дім"
   duration: "тривалість"
+  setting: "налаштування"
+  value: "значення"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "Перевірити конфіг"
     status: "Стан"
     rollback: "Відкотити"
+    change: "Змінити"
+    server-settings: "Налаштування сервера"
+    undo: "Скасувати"
   hover-command: "<muted>Команда: <white><command>"
   expired: "<error>Ця кнопка більше не працює. Запит або дія закінчилися чи вже оброблені."
   unavailable: "<muted>Тут недоступно"

@@ -47,3 +47,4 @@ feature:
     performance-mode: "パフォーマンスモードに合わせて視覚効果を調整"
     chat-buttons: "チャットボタンの表示方法を選ぶか、コマンド入力に切り替える"
     chat-confirm: "重要な操作をボタンまたは /sc confirm と /sc cancel で確認・取り消し"
+    chat-buttons-admin: "サーバー全体のチャットボタン設定をダイアログやコマンドで変更します"

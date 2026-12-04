@@ -26,6 +26,7 @@ menu:
   empty: "यहाँ अभी कुछ नहीं है"
   confirm: "पुष्टि करो"
   cancel: "रद्द करो"
+  save: "सहेजें"
 arg:
   player: "खिलाड़ी"
   query: "खोज"
@@ -49,6 +50,8 @@ arg:
   warp: "वार्प"
   home: "घर"
   duration: "अवधि"
+  setting: "सेटिंग"
+  value: "मान"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -100,6 +103,9 @@ interactive:
     validate: "कॉन्फ़िग जाँचें"
     status: "स्थिति"
     rollback: "वापस लौटाएँ"
+    change: "बदलें"
+    server-settings: "सर्वर सेटिंग्स"
+    undo: "पूर्ववत करें"
   hover-command: "<muted>कमांड: <white><command>"
   expired: "<error>यह बटन अब काम नहीं करता। अनुरोध या कार्रवाई की समय सीमा खत्म हो गई है या वह पहले ही पूरी हो चुकी है।"
   unavailable: "<muted>यहाँ उपलब्ध नहीं"
