@@ -1,0 +1,53 @@
+plugins {
+    java
+}
+
+val paperVersion = "26.2.build.135-stable"
+val sqliteVersion = "3.54.1.0"
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
+
+repositories {
+    mavenCentral()
+    maven("https://repo.papermc.io/repository/maven-public/")
+}
+
+dependencies {
+    compileOnly("io.papermc.paper:paper-api:$paperVersion")
+    compileOnly("org.xerial:sqlite-jdbc:$sqliteVersion")
+
+    testImplementation("io.papermc.paper:paper-api:$paperVersion")
+    testImplementation("org.xerial:sqlite-jdbc:$sqliteVersion")
+    testImplementation(platform("org.junit:junit-bom:5.13.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+    options.release.set(25)
+    options.compilerArgs.addAll(listOf("-Xlint:all,-processing,-serial", "-parameters"))
+}
+
+tasks.processResources {
+    val props = mapOf(
+        "version" to project.version,
+        "sqliteVersion" to sqliteVersion,
+    )
+    inputs.properties(props)
+    filesMatching("paper-plugin.yml") {
+        expand(props)
+    }
+}
+
+tasks.test {
+    useJUnitPlatform()
+    systemProperty("smpcore.resources", layout.projectDirectory.dir("src/main/resources").asFile.absolutePath)
+}
+
+tasks.jar {
+    archiveFileName.set("SMPCore-${project.version}.jar")
+    from("LICENSE")
+}
