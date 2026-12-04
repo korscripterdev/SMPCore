@@ -1,0 +1,13 @@
+# Super administrators, identified by UUID. This list is independent of operator status.
+# It can only be changed here (while the server is stopped or followed by /sc reload permissions)
+# or from the console with /sc superadmin add|remove <player|uuid>.
+#
+# Example:
+# superadmins:
+#   - uuid: 069a79f4-44e9-4726-a5be-fca90e38aaf5
+#     name: Notch
+#     note: owner
+superadmins: []
+
+# When true, super administrators pass every smpcore.* permission check.
+grant-all-smpcore-permissions: true

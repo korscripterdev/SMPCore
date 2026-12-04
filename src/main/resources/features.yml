@@ -1,0 +1,3 @@
+# Individual features can be switched off here without disabling their whole module.
+# Use the feature ids from /sc features list, then /sc reload features.
+disabled: []

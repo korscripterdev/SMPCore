@@ -1,0 +1,3 @@
+# true enables a module, false disables it. Apply with /sc reload modules or /sc modules enable|disable <id>.
+# Disabling a module also disables the modules that depend on it.
+modules: {}

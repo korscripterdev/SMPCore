@@ -1,0 +1,22 @@
+package team.korscripterdev.smpcore;
+
+import team.korscripterdev.smpcore.core.SMPCore;
+import team.korscripterdev.smpcore.feature.administration.AdministrationModule;
+import team.korscripterdev.smpcore.lifecycle.ReloadService;
+import team.korscripterdev.smpcore.module.SmpModule;
+
+import java.util.List;
+
+/**
+ * The modules shipped in this jar, in declaration order.
+ */
+final class Modules {
+
+    private Modules() {
+    }
+
+    static List<SmpModule> create(SMPCore core, ReloadService reloads) {
+        return List.of(
+                new AdministrationModule(core, reloads));
+    }
+}

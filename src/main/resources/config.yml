@@ -1,0 +1,52 @@
+# SMPCore main configuration.
+# Changes apply with /sc reload config. Values that fail validation are reported and the previous value is kept.
+config-version: 1
+
+language:
+  # Language used for the console and for players whose language cannot be detected.
+  # Any folder name under languages/ is accepted, for example en_us or ko_kr.
+  default: en_us
+  # Use the language the player's client reports when they have not picked one with /sc language.
+  detect-client: true
+  # When set, every player sees this language and personal choices are ignored. Leave empty to disable.
+  forced: ""
+
+# Colours used by the <success>, <error>, <warn>, <info>, <accent>, <muted> and <highlight> tags in language files.
+# Each value is a colour name or #RRGGBB, optionally followed by bold, italic, underlined or strikethrough.
+styles:
+  success: green
+  error: red
+  warn: gold
+  info: gray
+  accent: aqua
+  muted: dark_gray
+  highlight: yellow
+
+esc-menu:
+  # Adds a button to the pause screen that opens the SMPCore menu. Requires a server restart to change.
+  enabled: true
+  # Also list the menu under the client's quick actions key. Requires a restart.
+  quick-actions: true
+  # Title and button text of the pause screen entry (MiniMessage). Requires a restart.
+  title: "Server Menu"
+  button: "Open"
+
+dialogs:
+  # How long buttons in an open dialog keep working. Range 30s to 6h.
+  callback-lifetime: 10m
+
+logging:
+  # Log categories written to logs/<category>/. Use "all" or list names such as commands, economy, security.
+  categories: [all]
+  # Log files older than this are deleted on startup. 0s keeps them forever.
+  retention: 30d
+  # Time zone for log timestamps, for example Asia/Seoul. "system" uses the server's zone.
+  timezone: system
+
+storage:
+  # Only sqlite is available in this build.
+  type: sqlite
+
+performance:
+  # eco, balanced, performance or custom. Scales particles and display refresh rates only.
+  mode: balanced

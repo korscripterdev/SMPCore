@@ -1,0 +1,27 @@
+name: SMPCore
+version: '${version}'
+main: team.korscripterdev.smpcore.SMPCorePlugin
+bootstrapper: team.korscripterdev.smpcore.bootstrap.SMPCoreBootstrap
+loader: team.korscripterdev.smpcore.bootstrap.SMPCoreLoader
+api-version: '26.2'
+description: Server management, economy, social and quality-of-life features for SMP servers.
+authors: [KorscripterDev]
+website: https://github.com/korscripterdev
+dependencies:
+  server:
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    LuckPerms:
+      load: BEFORE
+      required: false
+      join-classpath: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    WorldGuard:
+      load: BEFORE
+      required: false
+      join-classpath: true
