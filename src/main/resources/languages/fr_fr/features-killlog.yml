@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Messages de mort personnalisés"
+    localized: "Chaque joueur lit les messages de mort dans sa langue"
+    player-kill: "Messages pour les joueurs tués par des joueurs"
+    projectile-kill: "Messages pour les joueurs abattus par des joueurs"
+    mob-kill: "Messages pour les joueurs tués par des monstres"
+    cause-messages: "Messages pour les chutes, la lave, la noyade et d'autres causes"
+    weapon: "Afficher l'arme du tueur avec son infobulle"
+    killer-health: "Afficher les cœurs restants du tueur"
+    radius: "Afficher les messages de mort seulement à proximité"
+    stats: "Victimes, morts et ratio K/D par joueur"
+    log: "Lister les meurtres et morts récents d'un joueur"
+    top: "Lister les joueurs avec le plus de victimes"
+    streaks: "Annoncer les séries de victimes"
+    best-streak: "Mémoriser la meilleure série de chaque joueur"
+    anti-farm: "Tuer plusieurs fois le même joueur dans un délai ne compte pas"

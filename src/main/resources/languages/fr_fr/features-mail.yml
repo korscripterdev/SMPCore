@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu de ton courrier"
+    send: "Envoyer un courrier écrit"
+    offline: "Le courrier atteint les joueurs hors ligne"
+    items: "Joindre des objets via un écran de coffre"
+    items-returned: "Les objets reviennent si un courrier ne peut pas être envoyé"
+    claim: "Prendre les objets joints d'un courrier"
+    claim-partial: "Les objets qui ne rentrent pas restent dans le courrier"
+    delete: "Supprimer un courrier sans objets"
+    clear: "Supprimer tous les courriers lus sans objets"
+    sendall: "Envoyer un courrier à tous les joueurs"
+    join-notice: "Prévenir les joueurs des nouveaux courriers à la connexion"
+    inbox-limit: "Limiter le nombre de courriers par joueur"
+    length-limit: "Limiter la longueur des courriers"
+    menu-entry: "Bouton du courrier dans le menu"
