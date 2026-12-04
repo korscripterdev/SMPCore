@@ -27,6 +27,8 @@ Not yet tested on a running server.
   next, last, keeping search and filters) under chat lists, shortcuts under admin output and suggested next steps
   under errors. Colours, format, separator, hover text, button groups and lifetime are set in `config.yml`.
   Players choose full, simple or typed-command mode with `/sc buttons`; Bedrock players get typed commands
+- `/sc interactive`: a dialog and commands for staff to change the chat button settings in game, with
+  validation before saving, comments in `config.yml` kept and undo through `/sc reload rollback`
 - Confirmation in chat (`/sc confirm`, `/sc cancel`) before deleting homes, clearing mail, admin balance
   changes, resetting teleport settings, config rollback and turning off modules or features
 

@@ -19,6 +19,7 @@ commands a player can use, and `/sc features export` writes the full feature ref
 | `/smpcore language [list\|set\|reset] [language] [player]` | `/sc lang` | `smpcore.language` | Language choice |
 | `/smpcore superadmin [list\|add\|remove] [player]` | `/sc sa` | `smpcore.admin.superadmin.list` | Add and remove only from the console |
 | `/smpcore buttons [full\|simple\|text\|reset]` | `/sc btn` | `smpcore.buttons` | How chat buttons are shown to you |
+| `/smpcore interactive [show\|set\|reset] [setting] [value]` | `/sc ia` | `smpcore.admin.buttons` | Server-wide chat button settings (dialog without arguments) |
 | `/smpcore confirm` | `/sc yes` | – | Confirm your last pending action |
 | `/smpcore cancel` | `/sc no` | – | Cancel your last pending action |
 | `/admin` | `/adm` | `smpcore.admin.menu` | Administration dialog |

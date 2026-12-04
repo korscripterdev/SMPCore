@@ -34,8 +34,14 @@ The `interactive` section of `config.yml` controls the buttons under chat messag
 - `confirm-important-actions`: ask before deletions, balance changes and similar actions
 - `disabled-modules`: modules that show commands to type instead of buttons
 
-Changes apply with `/sc reload config`. Players can override the display mode for themselves with `/sc buttons`;
-their choice is stored in the database.
+Changes apply with `/sc reload config`. Staff with `smpcore.admin.buttons` can also change every setting in game:
+`/sc interactive` opens a dialog (also under Administration in the menu), and `/sc interactive set <setting>
+<value>` works from the console, for example `/sc interactive set colors.positive dark_green bold`. A change that
+would add a problem to `config.yml` is refused before anything is written; an accepted one is saved with the
+file's comments kept, applied at once, and can be undone with `/sc reload rollback`. Saving also applies any
+other edits already made to `config.yml` on disk, as `/sc reload config` would.
+
+Players can override the display mode for themselves with `/sc buttons`; their choice is stored in the database.
 
 ## Storage
 

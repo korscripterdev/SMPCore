@@ -6,7 +6,7 @@ what the project brief asks for, and says how each part was checked.
 ## How things were checked
 
 - **Compiles** against `paper-api 26.2.build.135-stable` with Java 25.
-- **Unit tests** (`./gradlew test`, 79 tests) cover: locales, translation validation, style parsing, durations,
+- **Unit tests** (`./gradlew test`, 85 tests) cover: locales, translation validation, style parsing, durations,
   YAML merging, the database layer, command settings, module declarations (unique ids, short forms, feature
   descriptions), economy (parsing, formatting, transfers, overdraft, max balance, 400 concurrent transfers,
   fees), chat (filter, caps, duplicates, mentions, highlight, line format colours, config parsing, range,
@@ -15,8 +15,9 @@ what the project brief asks for, and says how each part was checked.
   (item mail never deleted, partial claims), welcome config and kit parsing, kill log storage and death causes,
   chat buttons (page maths, safe click arguments, one-time and expiring pending actions, settings parsing,
   Bedrock detection), teleport requests (unique ids, an old button cannot answer a newer request, expiry,
-  eight threads answering one request at once), and that every message key written in the code exists in
-  English.
+  eight threads answering one request at once), the button settings keys (typed values, writing and reading
+  every key back, comments of the bundled config.yml kept after a change, colours and click/hover tags in the
+  format refused), and that every message key written in the code exists in English.
 - **Not tested on a server.** No Paper server has been run with this plugin yet. Every in-game behaviour
   (events, dialogs, chest menus, teleports, chat rendering, boss bars, fake blocks) is unverified until then.
   `/sc features stats` reports this honestly: 0 features are marked server tested.
@@ -28,7 +29,7 @@ MiniMessage. It does not check wording. No translation has been reviewed by a na
 
 | | Count |
 |---|---|
-| Registered features | 312 (target in the brief: 10,000+) |
+| Registered features | 313 (target in the brief: 10,000+) |
 | Marked unit tested | 28 |
 | Marked server tested | 0 |
 | Commands | 90 (each with full name and short form) |
@@ -59,7 +60,9 @@ See the README for what each does and `docs/commands.md` for commands.
     Check that clicks arrive, that one-time buttons stop working after one click and that they expire.
 11. Bedrock players are recognised by a UUID whose upper 64 bits are zero (Floodgate's default). A Floodgate
     setup with linked Java accounts is not detected and gets normal buttons.
-12. Chest menus (homes, friends, channels, mail, warps) keep their own previous and next items; the shared chat
+12. The `/sc interactive` dialog: switches, the mode choice, the lifetime slider and text fields return the values
+    read by `DialogResponseView`, and the dialog fits on screen with all pages.
+13. Chest menus (homes, friends, channels, mail, warps) keep their own previous and next items; the shared chat
     page bar is only used for chat lists.
 
 ## Not started (from the brief)
