@@ -7,6 +7,7 @@ import team.korscripterdev.smpcore.feature.combat.CombatModule;
 import team.korscripterdev.smpcore.feature.economy.EconomyModule;
 import team.korscripterdev.smpcore.feature.friends.FriendModule;
 import team.korscripterdev.smpcore.feature.teleport.TeleportModule;
+import team.korscripterdev.smpcore.feature.welcome.WelcomeModule;
 import team.korscripterdev.smpcore.feature.home.HomeModule;
 import team.korscripterdev.smpcore.feature.mail.MailModule;
 import team.korscripterdev.smpcore.lifecycle.ReloadService;
@@ -31,6 +32,7 @@ final class Modules {
                 new ChatModule(core),
                 new FriendModule(core),
                 new CombatModule(core),
-                new MailModule(core));
+                new MailModule(core),
+                new WelcomeModule(core));
     }
 }

@@ -1,0 +1,28 @@
+# Welcome settings. The texts are in languages/<language>/welcome.yml.
+
+# Replace the vanilla join and leave messages with translated ones, shown in each reader's language.
+join-messages: true
+quit-messages: true
+
+first-join:
+  # Announce new players with their player number.
+  broadcast: true
+  # Items given once on the first join, as "ITEM amount".
+  kit-enabled: true
+  kit:
+    - BREAD 16
+    - STONE_SWORD 1
+    - STONE_PICKAXE 1
+    - TORCH 16
+  # Money given once on the first join in the default currency; 0 = none. Needs the economy module.
+  money: "0"
+
+motd:
+  enabled: true
+  # Wait before showing it so it is not lost among other join messages.
+  delay: 1s
+
+# Greet players who were away for a long time.
+welcome-back:
+  enabled: true
+  after: 3d
