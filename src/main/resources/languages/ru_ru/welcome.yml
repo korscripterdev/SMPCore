@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Добро пожаловать на сервер, <player>! <muted>(игрок №<number>)"
+  kit: "<success>Вы получили стартовый набор."
+  money: "<success>Вы получили <amount> для начала."
+  back: "<info>С возвращением! Вас не было <time>."
+  motd: "<accent>Добро пожаловать, <player>!\n<info>Игроков в сети: <online>/<max>.\n<muted>Нажмите ESC, чтобы открыть меню, или введите /sc menu."
