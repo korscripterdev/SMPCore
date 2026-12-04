@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Özel ölüm mesajları"
+    localized: "Her oyuncu ölüm mesajlarını kendi dilinde okur"
+    player-kill: "Oyuncular tarafından öldürülen oyuncular için mesajlar"
+    projectile-kill: "Oyuncular tarafından vurulan oyuncular için mesajlar"
+    mob-kill: "Yaratıklar tarafından öldürülen oyuncular için mesajlar"
+    cause-messages: "Düşme, lav, boğulma ve diğer sebepler için mesajlar"
+    weapon: "Katilin silahını açıklamasıyla birlikte göster"
+    killer-health: "Katilin kalan kalplerini göster"
+    radius: "Ölüm mesajlarını yalnızca yakında göster"
+    stats: "Oyuncu başına leş, ölüm ve leş/ölüm oranı"
+    log: "Bir oyuncunun son leşlerini ve ölümlerini listele"
+    top: "En çok leşe sahip oyuncuları listele"
+    streaks: "Leş serilerini duyur"
+    best-streak: "Her oyuncunun en iyi leş serisini hatırla"
+    anti-farm: "Aynı oyuncuyu kısa süre içinde tekrar öldürmek sayılmaz"

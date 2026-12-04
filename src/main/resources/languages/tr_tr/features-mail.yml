@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Postanı gösteren menü"
+    send: "Yazılı posta gönder"
+    offline: "Posta çevrimdışı oyunculara da ulaşır"
+    items: "Sandık ekranıyla eşya ekle"
+    items-returned: "Posta gönderilemezse eşyalar geri gelir"
+    claim: "Postaya ekli eşyaları al"
+    claim-partial: "Sığmayan eşyalar postada kalır"
+    delete: "Eşyasız postayı sil"
+    clear: "Eşyasız tüm okunmuş postaları sil"
+    sendall: "Her oyuncuya posta gönder"
+    join-notice: "Girişte yeni posta hakkında bilgi ver"
+    inbox-limit: "Bir oyuncunun tutabileceği posta sayısını sınırla"
+    length-limit: "Posta uzunluğunu sınırla"
+    menu-entry: "Menüde posta düğmesi"

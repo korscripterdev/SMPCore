@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Sunucuya hoş geldin, <player>! <muted>(oyuncu #<number>)"
+  kit: "<success>Bir başlangıç kiti aldın."
+  money: "<success>Başlaman için <amount> aldın."
+  back: "<info>Tekrar hoş geldin! <time> boyunca yoktun."
+  motd: "<accent>Hoş geldin, <player>!\n<info><online>/<max> oyuncu çevrimiçi.\n<muted>Menü için ESC'ye bas veya /sc menu yaz."

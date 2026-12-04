@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Çevrilmiş giriş mesajları"
+    quit-message: "Çevrilmiş çıkış mesajları"
+    localized-messages: "Her oyuncu giriş ve çıkış mesajlarını kendi dilinde okur"
+    first-join-broadcast: "İlk kez giren oyuncuları duyur"
+    first-join-number: "Yeni oyuncunun numarasını göster"
+    starter-kit: "Yeni oyunculara ayarlanabilir bir başlangıç kiti ver"
+    starter-kit-once: "Başlangıç kiti oyuncu başına yalnızca bir kez verilir"
+    starter-money: "Yeni oyunculara başlangıç parası ver"
+    motd: "Girişte ve /motd ile günün mesajı"
+    welcome-back: "Uzun bir aradan sonra dönen oyuncuları karşıla"
+    silent: "Mesaj olmadan gir ve çık"
