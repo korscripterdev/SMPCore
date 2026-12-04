@@ -27,7 +27,8 @@ final class TpaService implements Listener {
 
     enum AutoAccept { OFF, FRIENDS, ALLOWED, ALL }
 
-    record Request(UUID sender, UUID target, boolean here, long created, long expires) {
+    /** A pending request. The id is unique for the server's uptime, so a button can only act on its own request. */
+    record Request(long id, UUID sender, UUID target, boolean here, long created, long expires) {
     }
 
     static final class Profile {
@@ -44,6 +45,7 @@ final class TpaService implements Listener {
     private final TeleportStore store;
     private final Map<UUID, Map<UUID, Request>> incoming = new ConcurrentHashMap<>();
     private final Map<UUID, Profile> profiles = new ConcurrentHashMap<>();
+    private final java.util.concurrent.atomic.AtomicLong ids = new java.util.concurrent.atomic.AtomicLong();
     private volatile TeleportSettings settings;
 
     TpaService(SMPCore core, TeleportStore store, TeleportSettings settings) {
@@ -119,9 +121,15 @@ final class TpaService implements Listener {
         };
     }
 
+    /** The live request from sender to target. Requests past their expiry count as gone even before the sweep. */
     Request find(UUID sender, UUID target) {
         Map<UUID, Request> map = incoming.get(target);
-        return map == null ? null : map.get(sender);
+        Request request = map == null ? null : map.get(sender);
+        return request != null && live(request) ? request : null;
+    }
+
+    private static boolean live(Request request) {
+        return request.expires() > System.currentTimeMillis();
     }
 
     List<Request> incoming(UUID target) {
@@ -131,6 +139,7 @@ final class TpaService implements Listener {
         }
         synchronized (map) {
             List<Request> list = new ArrayList<>(map.values());
+            list.removeIf(request -> !live(request));
             java.util.Collections.reverse(list);
             return list;
         }
@@ -141,7 +150,7 @@ final class TpaService implements Listener {
         for (Map<UUID, Request> map : incoming.values()) {
             synchronized (map) {
                 Request request = map.get(sender);
-                if (request != null) {
+                if (request != null && live(request)) {
                     result.add(request);
                 }
             }
@@ -151,14 +160,23 @@ final class TpaService implements Listener {
     }
 
     Request add(UUID sender, UUID target, boolean here) {
-        long now = System.currentTimeMillis();
-        Request request = new Request(sender, target, here, now, now + settings.requestTimeout().toMillis());
+        return add(sender, target, here, System.currentTimeMillis());
+    }
+
+    Request add(UUID sender, UUID target, boolean here, long now) {
+        Request request = new Request(ids.incrementAndGet(), sender, target, here, now, now + settings.requestTimeout().toMillis());
         Map<UUID, Request> map = incoming.computeIfAbsent(target, k -> java.util.Collections.synchronizedMap(new LinkedHashMap<>()));
         synchronized (map) {
             map.remove(sender);
             map.put(sender, request);
         }
         return request;
+    }
+
+    /** Whether this exact request is still waiting: not accepted, denied, cancelled, expired or replaced. */
+    boolean isPending(Request request) {
+        Request current = find(request.sender(), request.target());
+        return current != null && current.id() == request.id();
     }
 
     boolean remove(Request request) {

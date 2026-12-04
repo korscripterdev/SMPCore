@@ -2,8 +2,6 @@ package team.korscripterdev.smpcore.feature.teleport;
 
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
-import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -15,6 +13,11 @@ import team.korscripterdev.smpcore.command.CommandSpec;
 import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.gui.Heads;
 import team.korscripterdev.smpcore.gui.PagedMenu;
+import team.korscripterdev.smpcore.interactive.Button;
+import team.korscripterdev.smpcore.interactive.ButtonGroup;
+import team.korscripterdev.smpcore.interactive.ButtonRole;
+import team.korscripterdev.smpcore.interactive.Interactions;
+import team.korscripterdev.smpcore.interactive.PageView;
 import team.korscripterdev.smpcore.player.KnownPlayer;
 import team.korscripterdev.smpcore.util.Times;
 
@@ -30,6 +33,8 @@ final class TpaCommands {
 
     static final String P = "smpcore.tpa.";
     private static final int HISTORY_PAGE = 8;
+    private static final int LIST_PAGE = 10;
+    private static final String M = TeleportModule.ID;
 
     private final SMPCore core;
     private final TeleportModule module;
@@ -49,6 +54,10 @@ final class TpaCommands {
 
     private String label(String commandId) {
         return core.commands().settings(commandId).name();
+    }
+
+    private Interactions ui() {
+        return core.interactions();
     }
 
     // requests
@@ -71,11 +80,15 @@ final class TpaCommands {
             throw new CommandFailure("tpa.not-accepting", Placeholder.unparsed("player", target.getName()));
         }
         if (tpa().find(sender.getUniqueId(), target.getUniqueId()) != null) {
-            throw new CommandFailure("tpa.already", Placeholder.unparsed("player", target.getName()));
+            throw new CommandFailure("tpa.already", Placeholder.unparsed("player", target.getName()))
+                    .followUp(Button.run(ButtonRole.NEGATIVE, "interactive.button.cancel-request", "teleportcancel", target.getName())
+                            .group(ButtonGroup.FOLLOW_UPS).hover("tpa.hover-cancel"));
         }
         TeleportSettings s = teleports().settings();
         if (tpa().outgoing(sender.getUniqueId()).size() >= s.maxOutgoing()) {
-            throw new CommandFailure("tpa.too-many-out", Placeholder.unparsed("count", String.valueOf(s.maxOutgoing())));
+            throw new CommandFailure("tpa.too-many-out", Placeholder.unparsed("count", String.valueOf(s.maxOutgoing())))
+                    .followUp(Button.run(ButtonRole.INFO, "interactive.button.view-list", "teleportoutgoing")
+                            .group(ButtonGroup.FOLLOW_UPS).hover("tpa.hover-outgoing"));
         }
         if (tpa().incoming(target.getUniqueId()).size() >= s.maxIncoming()) {
             throw new CommandFailure("tpa.too-many-in", Placeholder.unparsed("player", target.getName()));
@@ -91,26 +104,37 @@ final class TpaCommands {
         long seconds = s.requestTimeout().toSeconds();
         core.messages().send(sender, here ? "tpa.sent-here" : "tpa.sent", Placeholder.unparsed("player", target.getName()),
                 Placeholder.unparsed("seconds", String.valueOf(seconds)));
-        notifyTarget(target, sender, here, seconds);
+        notifyTarget(target, sender, request, seconds);
     }
 
-    private void notifyTarget(Player target, Player sender, boolean here, long seconds) {
+    private void notifyTarget(Player target, Player sender, TpaService.Request request, long seconds) {
         TpaService.Profile profile = tpa().profile(target.getUniqueId());
-        Component accept = core.messages().render(target, "tpa.accept-button")
-                .clickEvent(ClickEvent.runCommand("/" + label("teleportaccept") + " " + sender.getName()))
-                .hoverEvent(HoverEvent.showText(core.messages().render(target, "tpa.hover-accept")));
-        Component deny = core.messages().render(target, "tpa.deny-button")
-                .clickEvent(ClickEvent.runCommand("/" + label("teleportdeny") + " " + sender.getName()))
-                .hoverEvent(HoverEvent.showText(core.messages().render(target, "tpa.hover-deny")));
-        core.messages().send(target, here ? "tpa.received-here" : "tpa.received",
+        // Language files installed before the buttons moved to their own line may still contain <accept> <deny>.
+        core.messages().send(target, request.here() ? "tpa.received-here" : "tpa.received",
                 Placeholder.unparsed("player", sender.getName()), Placeholder.unparsed("seconds", String.valueOf(seconds)),
-                Placeholder.component("accept", accept), Placeholder.component("deny", deny));
+                Placeholder.component("accept", Component.empty()), Placeholder.component("deny", Component.empty()));
+        ui().sendRow(target, M, requestButtons(request, sender.getName()));
         if (profile.settings.alerts()) {
             core.messages().actionBar(target, "tpa.actionbar", Placeholder.unparsed("player", sender.getName()));
         }
         if (profile.settings.sound() && teleports().settings().requestSound()) {
             target.playSound(Sound.sound(org.bukkit.Sound.BLOCK_NOTE_BLOCK_PLING, Sound.Source.PLAYER, 0.8f, 1.4f));
         }
+    }
+
+    /**
+     * Accept, deny and block for one request. Accept and deny only work while this exact request is pending, so a
+     * button from an old request cannot act on a newer one from the same player, and an expired one does nothing.
+     * The click runs the normal command, which checks permission, combat and the rest again.
+     */
+    private List<Button> requestButtons(TpaService.Request request, String senderName) {
+        return List.of(
+                Button.run(ButtonRole.POSITIVE, "interactive.button.accept", "teleportaccept", senderName)
+                        .group(ButtonGroup.REQUESTS).hover("tpa.hover-accept").guard(p -> tpa().isPending(request)).once(),
+                Button.run(ButtonRole.NEGATIVE, "interactive.button.deny", "teleportdeny", senderName)
+                        .group(ButtonGroup.REQUESTS).hover("tpa.hover-deny").guard(p -> tpa().isPending(request)).once(),
+                Button.run(ButtonRole.NEGATIVE, "interactive.button.block", "teleportblock", senderName)
+                        .group(ButtonGroup.REQUESTS).hover("tpa.hover-block", Placeholder.unparsed("player", senderName)).once());
     }
 
     /** Moves the right player once a request is accepted. The destination follows the other player during warmup. */
@@ -137,7 +161,9 @@ final class TpaCommands {
                 return request;
             }
         }
-        throw new CommandFailure("tpa.none-from", Placeholder.unparsed("player", name));
+        throw new CommandFailure("tpa.none-from", Placeholder.unparsed("player", name))
+                .followUp(Button.run(ButtonRole.INFO, "interactive.button.view-list", bySender ? "teleportincoming" : "teleportoutgoing")
+                        .group(ButtonGroup.FOLLOW_UPS).hover(bySender ? "tpa.hover-incoming" : "tpa.hover-outgoing"));
     }
 
     void accept(CommandCall call) throws CommandFailure {
@@ -231,7 +257,15 @@ final class TpaCommands {
         Player sender = Bukkit.getPlayer(request.sender());
         Player target = Bukkit.getPlayer(request.target());
         if (sender != null) {
-            core.messages().send(sender, "tpa.expired-sender", Placeholder.unparsed("player", core.players().nameOf(request.target())));
+            String targetName = core.players().nameOf(request.target());
+            core.messages().send(sender, "tpa.expired-sender", Placeholder.unparsed("player", targetName));
+            ui().sendRow(sender, M,
+                    Button.run(ButtonRole.POSITIVE, "interactive.button.request-again",
+                                    request.here() ? "teleportrequesthere" : "teleportrequest", targetName)
+                            .group(ButtonGroup.FOLLOW_UPS).hover("tpa.hover-request-again", Placeholder.unparsed("player", targetName))
+                            .showIf(target != null).once(),
+                    Button.run(ButtonRole.INFO, "interactive.button.settings", "teleportsettings")
+                            .group(ButtonGroup.FOLLOW_UPS).hover("tpa.hover-settings").optional());
         }
         if (target != null) {
             core.messages().send(target, "tpa.expired-target", Placeholder.unparsed("player", core.players().nameOf(request.sender())));
@@ -309,14 +343,26 @@ final class TpaCommands {
     }
 
     void blockList(CommandCall call) throws CommandFailure {
-        listNames(call, tpa().profile(call.player().getUniqueId()).blocked, "tpa.block-list", "tpa.block-list-empty");
+        int page = call.size() > 0 ? call.integer(0, 1, 9999) : 1;
+        listNames(call, tpa().profile(call.player().getUniqueId()).blocked, "tpa.block-list-header", "tpa.block-list-empty",
+                page, "teleportblocklist", p -> new String[]{String.valueOf(p)},
+                name -> Button.run(ButtonRole.POSITIVE, "interactive.button.unblock", "teleportunblock", name)
+                        .hover("tpa.hover-unblock", Placeholder.unparsed("player", name)));
     }
 
     void allowList(CommandCall call) throws CommandFailure {
         Player player = call.player();
         String action = call.argOr(0, "list").toLowerCase(Locale.ROOT);
         switch (action) {
-            case "list", "ls" -> listNames(call, tpa().profile(player.getUniqueId()).allowed, "tpa.allow-list", "tpa.allow-list-empty");
+            case "list", "ls" -> {
+                int page = call.size() > 1 ? call.integer(1, 1, 9999) : 1;
+                listNames(call, tpa().profile(player.getUniqueId()).allowed, "tpa.allow-list-header", "tpa.allow-list-empty",
+                        page, "teleportallowlist", p -> new String[]{"list", String.valueOf(p)},
+                        name -> Button.run(ButtonRole.NEGATIVE, "interactive.button.remove", "teleportallowlist", "remove", name)
+                                .hover("tpa.hover-allow-remove", Placeholder.unparsed("player", name)));
+                ui().sendRow(player, M, Button.suggest(ButtonRole.POSITIVE, "interactive.button.add", "teleportallowlist", "add")
+                        .hover("tpa.hover-allow-add").optional());
+            }
             case "add", "remove", "rm" -> {
                 KnownPlayer other = call.known(1);
                 boolean add = action.equals("add");
@@ -327,13 +373,22 @@ final class TpaCommands {
         }
     }
 
-    private void listNames(CommandCall call, Set<UUID> ids, String key, String emptyKey) {
+    private void listNames(CommandCall call, Set<UUID> ids, String headerKey, String emptyKey, int page, String commandId,
+                           java.util.function.IntFunction<String[]> pageArgs, java.util.function.Function<String, Button> action) {
         if (ids.isEmpty()) {
             call.reply(emptyKey);
             return;
         }
         List<String> names = ids.stream().map(core.players()::nameOf).sorted(String.CASE_INSENSITIVE_ORDER).toList();
-        call.reply(key, Placeholder.unparsed("players", String.join(", ", names)));
+        PageView view = PageView.of(names.size(), LIST_PAGE, page);
+        call.reply(headerKey, Placeholder.unparsed("count", String.valueOf(names.size())));
+        for (String name : view.slice(names)) {
+            ui().sendLine(call.sender(), M, core.messages().render(call.sender(), "tpa.list-entry", Placeholder.unparsed("player", name)),
+                    action.apply(name));
+        }
+        if (view.pages() > 1) {
+            ui().sendPageBar(call.sender(), M, view, commandId, pageArgs, null);
+        }
     }
 
     // information
@@ -347,9 +402,10 @@ final class TpaCommands {
         List<TpaService.Request> requests = tpa().incoming(player.getUniqueId());
         call.reply("tpa.incoming-header", Placeholder.unparsed("count", String.valueOf(requests.size())));
         for (TpaService.Request request : requests) {
-            call.reply(request.here() ? "tpa.entry-in-here" : "tpa.entry-in",
-                    Placeholder.unparsed("player", core.players().nameOf(request.sender())),
-                    Placeholder.unparsed("seconds", secondsLeft(request)));
+            String name = core.players().nameOf(request.sender());
+            ui().sendLine(player, M, core.messages().render(player, request.here() ? "tpa.entry-in-here" : "tpa.entry-in",
+                    Placeholder.unparsed("player", name), Placeholder.unparsed("seconds", secondsLeft(request))),
+                    requestButtons(request, name).subList(0, 2).toArray(Button[]::new));
         }
     }
 
@@ -358,9 +414,11 @@ final class TpaCommands {
         List<TpaService.Request> requests = tpa().outgoing(player.getUniqueId());
         call.reply("tpa.outgoing-header", Placeholder.unparsed("count", String.valueOf(requests.size())));
         for (TpaService.Request request : requests) {
-            call.reply(request.here() ? "tpa.entry-out-here" : "tpa.entry-out",
-                    Placeholder.unparsed("player", core.players().nameOf(request.target())),
-                    Placeholder.unparsed("seconds", secondsLeft(request)));
+            String name = core.players().nameOf(request.target());
+            ui().sendLine(player, M, core.messages().render(player, request.here() ? "tpa.entry-out-here" : "tpa.entry-out",
+                    Placeholder.unparsed("player", name), Placeholder.unparsed("seconds", secondsLeft(request))),
+                    Button.run(ButtonRole.NEGATIVE, "interactive.button.cancel-request", "teleportcancel", name)
+                            .group(ButtonGroup.REQUESTS).hover("tpa.hover-cancel").guard(p -> tpa().isPending(request)).once());
         }
     }
 
@@ -378,6 +436,14 @@ final class TpaCommands {
                 Placeholder.component("notify", onOff(player, s.alerts())),
                 Placeholder.unparsed("incoming", String.valueOf(tpa().incoming(player.getUniqueId()).size())),
                 Placeholder.unparsed("outgoing", String.valueOf(tpa().outgoing(player.getUniqueId()).size())));
+        ui().sendRow(player, M,
+                Button.run(s.accepting() ? ButtonRole.WARNING : ButtonRole.POSITIVE,
+                        s.accepting() ? "interactive.button.turn-off" : "interactive.button.turn-on", "teleporttoggle")
+                        .hover("tpa.hover-toggle"),
+                Button.run(ButtonRole.INFO, "interactive.button.settings", "teleportsettings").group(ButtonGroup.GUI_LINKS)
+                        .hover("tpa.hover-settings"),
+                Button.run(ButtonRole.INFO, "interactive.button.requests", "teleportrequests").group(ButtonGroup.GUI_LINKS)
+                        .hover("tpa.hover-requests").optional());
     }
 
     void timeout(CommandCall call) {
@@ -428,17 +494,20 @@ final class TpaCommands {
     void history(CommandCall call) throws CommandFailure {
         Player player = call.player();
         int page = call.size() > 0 ? call.integer(0, 1, 9999) : 1;
-        showHistory(call, player.getUniqueId(), page);
+        showHistory(call, player.getUniqueId(), page, "teleporthistory", p -> new String[]{String.valueOf(p)});
     }
 
     void audit(CommandCall call) throws CommandFailure {
         KnownPlayer target = call.known(0);
         int page = call.size() > 1 ? call.integer(1, 1, 9999) : 1;
-        showHistory(call, target.uuid(), page);
+        showHistory(call, target.uuid(), page, "teleportaudit", p -> new String[]{target.name(), String.valueOf(p)});
     }
 
-    private void showHistory(CommandCall call, UUID uuid, int page) {
-        module.store().history(uuid, (page - 1) * HISTORY_PAGE, HISTORY_PAGE).thenAccept(rows -> core.sync(() -> {
+    private void showHistory(CommandCall call, UUID uuid, int page, String commandId,
+                             java.util.function.IntFunction<String[]> pageArgs) {
+        module.store().history(uuid, (page - 1) * HISTORY_PAGE, HISTORY_PAGE + 1).thenAccept(fetched -> core.sync(() -> {
+            PageView view = PageView.open(page, HISTORY_PAGE, fetched.size() > HISTORY_PAGE);
+            List<TeleportStore.HistoryEntry> rows = fetched.subList(0, Math.min(HISTORY_PAGE, fetched.size()));
             call.reply("tpa.history-header", Placeholder.unparsed("player", core.players().nameOf(uuid)),
                     Placeholder.unparsed("page", String.valueOf(page)));
             if (rows.isEmpty()) {
@@ -449,6 +518,9 @@ final class TpaCommands {
                         Placeholder.unparsed("type", row.category()),
                         Placeholder.unparsed("from", row.fromWorld() + " " + (int) row.fromX() + " " + (int) row.fromY() + " " + (int) row.fromZ()),
                         Placeholder.unparsed("to", row.toWorld() + " " + (int) row.toX() + " " + (int) row.toY() + " " + (int) row.toZ()));
+            }
+            if (view.hasPrevious() || view.hasNext()) {
+                ui().sendPageBar(call.sender(), M, view, commandId, pageArgs, null);
             }
         }));
     }
@@ -470,7 +542,10 @@ final class TpaCommands {
             if (!spec.feature().startsWith(TeleportModule.ID + ".tpa-")) {
                 continue;
             }
-            call.reply("tpa.help-entry", Placeholder.unparsed("command", "/" + core.commands().settings(spec.id()).shortName()),
+            Component command = Component.text("/" + core.commands().settings(spec.id()).shortName());
+            call.reply("tpa.help-entry", Placeholder.component("command", ui().link(call.sender(), M, command,
+                            Button.suggest(ButtonRole.INFO, "interactive.button.use", spec.id()).group(ButtonGroup.DETAILS)
+                                    .hover("interactive.hover-suggest"))),
                     Placeholder.component("description", core.messages().render(call.sender(), "feature." + spec.feature())));
         }
     }

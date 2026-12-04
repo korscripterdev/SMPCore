@@ -90,7 +90,7 @@ public final class TeleportModule implements SmpModule {
                 call -> List.of("off", "friends", "allowed", "all"));
         tpaCommand(d, "teleportblock", "tpblock", "tpa-block", T + "block", "{player}", c::block, known());
         tpaCommand(d, "teleportunblock", "tpunblock", "tpa-unblock", T + "block", "{player}", c::unblock, known());
-        tpaCommand(d, "teleportblocklist", "tpblacklist", "tpa-block-list", T + "block", "", c::blockList, Suggester.NONE);
+        tpaCommand(d, "teleportblocklist", "tpblacklist", "tpa-block-list", T + "block", "[{page}]", c::blockList, Suggester.NONE);
         tpaCommand(d, "teleportallowlist", "tpwhitelist", "tpa-allow-list", T + "allow", "[list|add|remove] [{player}]", c::allowList,
                 call -> call.size() <= 1 ? List.of("list", "add", "remove") : List.copyOf(core.players().names()));
         tpaCommand(d, "teleportrequests", "tprequests", "tpa-requests-gui", T + "accept", "", c::requestsGui, Suggester.NONE);

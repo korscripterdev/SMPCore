@@ -89,6 +89,18 @@ public final class Interactions {
 
     /** The button for this viewer, or empty when they should not see it. */
     public Optional<Component> button(CommandSender viewer, String module, Button button) {
+        return render(viewer, module, button, null);
+    }
+
+    /**
+     * Makes existing text act like the button, for example a command name in a help list. The text is returned
+     * unchanged when the viewer should not get a button.
+     */
+    public Component link(CommandSender viewer, String module, Component text, Button button) {
+        return render(viewer, module, button, text).orElse(text);
+    }
+
+    private Optional<Component> render(CommandSender viewer, String module, Button button, Component face) {
         if (!button.visible || !settings.shows(button.group)) {
             return Optional.empty();
         }
@@ -106,9 +118,12 @@ public final class Interactions {
         if (mode == DisplayMode.SIMPLE && button.optional) {
             return Optional.empty();
         }
-        Component label = messages.render(viewer, button.labelKey, button.labelResolvers);
         String typed = typedCommand(viewer, button);
         if (mode == DisplayMode.TEXT) {
+            if (face != null) {
+                return Optional.empty();
+            }
+            Component label = messages.render(viewer, button.labelKey, button.labelResolvers);
             if (button.kind == Button.Kind.COPY) {
                 return Optional.of(messages.render(viewer, "interactive.typed",
                         Placeholder.component("label", label), Placeholder.unparsed("command", button.text)));
@@ -119,9 +134,13 @@ public final class Interactions {
             return Optional.of(messages.render(viewer, "interactive.typed",
                     Placeholder.component("label", label), Placeholder.unparsed("command", typed)));
         }
-        ButtonRole role = button.enabled ? button.role : ButtonRole.DISABLED;
-        Component shown = messages.deserialize(settings.format(), Placeholder.component("label", label))
-                .applyFallbackStyle(Messages.parseStyle(settings.styles().get(role)));
+        Component shown = face;
+        if (shown == null) {
+            ButtonRole role = button.enabled ? button.role : ButtonRole.DISABLED;
+            Component label = messages.render(viewer, button.labelKey, button.labelResolvers);
+            shown = messages.deserialize(settings.format(), Placeholder.component("label", label))
+                    .applyFallbackStyle(Messages.parseStyle(settings.styles().get(role)));
+        }
         if (!button.enabled) {
             if (settings.hover() && mode == DisplayMode.FULL && button.disabledKey != null) {
                 shown = shown.hoverEvent(HoverEvent.showText(messages.render(viewer, button.disabledKey)));
@@ -253,6 +272,12 @@ public final class Interactions {
 
     public void sendRow(CommandSender viewer, String module, Button... buttons) {
         sendRow(viewer, module, List.of(buttons));
+    }
+
+    /** One line of a list: the text, then its buttons on the same line. */
+    public void sendLine(CommandSender viewer, String module, Component text, Button... buttons) {
+        Component row = row(viewer, module, buttons);
+        viewer.sendMessage(Component.empty().equals(row) ? text : text.append(Component.space()).append(row));
     }
 
     /** Sends a message, then its buttons on the next line. */

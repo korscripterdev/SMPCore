@@ -74,7 +74,7 @@ final class DisplayCommands implements Suggester {
                     .hover("interactive.mode." + mode.id() + "-hover")
                     .enabledIf(mode != current, "interactive.mode-selected"));
         }
-        buttons.add(Button.open(ButtonRole.INFO, "interactive.button.open-dialog", this::openDialog).optional());
+        buttons.add(Button.open(ButtonRole.INFO, "interactive.button.settings", this::openDialog).optional());
         interactions().sendRow(player, "administration", buttons);
     }
 
