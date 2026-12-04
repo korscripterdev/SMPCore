@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu della tua posta"
+    send: "Invia una lettera scritta"
+    offline: "Le lettere arrivano anche ai giocatori offline"
+    items: "Allega oggetti tramite una schermata a forma di baule"
+    items-returned: "Gli oggetti tornano indietro se la lettera non può essere inviata"
+    claim: "Prendi gli oggetti allegati a una lettera"
+    claim-partial: "Gli oggetti che non entrano restano nella lettera"
+    delete: "Elimina lettere senza oggetti"
+    clear: "Elimina tutte le lettere lette senza oggetti"
+    sendall: "Invia una lettera a tutti i giocatori"
+    join-notice: "Avvisa di nuove lettere all'entrata"
+    inbox-limit: "Limita quante lettere può avere un giocatore"
+    length-limit: "Limita la lunghezza delle lettere"
+    menu-entry: "Pulsante della posta nel menu"
