@@ -45,3 +45,5 @@ feature:
     audit-log: "Külön naplófájlok kategóriánként"
     log-retention: "Régi naplófájlok automatikus törlése"
     performance-mode: "Vizuális effektek igazítása a teljesítménymódhoz"
+    chat-buttons: "A kattintható csevegőgombok megjelenésének kiválasztása vagy váltás begépelt parancsokra"
+    chat-confirm: "Fontos műveletek megerősítése vagy megszakítása gombbal vagy a /sc confirm és /sc cancel paranccsal"

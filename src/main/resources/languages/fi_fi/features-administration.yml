@@ -45,3 +45,5 @@ feature:
     audit-log: "Erilliset lokitiedostot kategorioittain"
     log-retention: "Poista vanhat lokitiedostot automaattisesti"
     performance-mode: "Sovita visuaaliset tehosteet suorituskykytilaan"
+    chat-buttons: "Valitse, miten chat-painikkeet näytetään, tai vaihda kirjoitettaviin komentoihin"
+    chat-confirm: "Vahvista tai peru tärkeät toiminnot painikkeella tai komennoilla /sc confirm ja /sc cancel"

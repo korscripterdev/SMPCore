@@ -45,3 +45,5 @@ feature:
     audit-log: "依類別分開的日誌檔"
     log-retention: "自動刪除舊日誌檔"
     performance-mode: "依效能模式調整視覺效果"
+    chat-buttons: "選擇聊天按鈕的顯示方式，或改為輸入指令"
+    chat-confirm: "透過按鈕或 /sc confirm、/sc cancel 確認或取消重要操作"

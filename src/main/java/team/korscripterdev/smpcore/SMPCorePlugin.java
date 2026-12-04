@@ -7,6 +7,7 @@ import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.permissions.PermissionDefault;
 import org.bukkit.plugin.java.JavaPlugin;
 import team.korscripterdev.smpcore.audit.AuditLog;
@@ -20,6 +21,8 @@ import team.korscripterdev.smpcore.dialog.Dialogs;
 import team.korscripterdev.smpcore.dialog.MainMenu;
 import team.korscripterdev.smpcore.gui.MenuListener;
 import team.korscripterdev.smpcore.lifecycle.CoreBootstrap;
+import team.korscripterdev.smpcore.interactive.DisplayPreferences;
+import team.korscripterdev.smpcore.interactive.Interactions;
 import team.korscripterdev.smpcore.lifecycle.CoreSettings;
 import team.korscripterdev.smpcore.lifecycle.LanguageInstaller;
 import team.korscripterdev.smpcore.lifecycle.ReloadService;
@@ -98,8 +101,13 @@ public final class SMPCorePlugin extends JavaPlugin implements Listener {
         ServiceRegistry services = new ServiceRegistry();
         Dialogs dialogs = new Dialogs(this, messages);
         MainMenu mainMenu = new MainMenu(dialogs, messages, permissions, features);
+        database.migrate("interactive", DisplayPreferences.MIGRATIONS);
+        DisplayPreferences displayPreferences = new DisplayPreferences(database);
+        displayPreferences.loadAll();
+        Interactions interactions = new Interactions(this, messages, commands, permissions, displayPreferences);
+        commands.followUps((sender, buttons) -> interactions.sendRow(sender, null, buttons));
         core = new SMPCore(this, data, resources, config, messages, superAdmins, permissions, features, commands,
-                database, audit, players, services, dialogs, mainMenu);
+                database, audit, players, services, dialogs, mainMenu, interactions);
 
         CoreSettings settings = CoreSettings.read(config.yaml(), store.locales());
         settings.problems().forEach(getLogger()::warning);
@@ -164,6 +172,13 @@ public final class SMPCorePlugin extends JavaPlugin implements Listener {
         }
         permissions.register("smpcore.bypass.cooldown", "", PermissionDefault.OP, Map.of());
         permissions.register("smpcore.bypass.world", "", PermissionDefault.OP, Map.of());
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        if (core != null) {
+            core.interactions().forget(event.getPlayer().getUniqueId());
+        }
     }
 
     @EventHandler

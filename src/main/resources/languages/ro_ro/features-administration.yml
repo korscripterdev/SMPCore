@@ -45,3 +45,5 @@ feature:
     audit-log: "Fișiere de jurnal separate pe categorii"
     log-retention: "Șterge automat fișierele de jurnal vechi"
     performance-mode: "Adaptează efectele vizuale la modul de performanță"
+    chat-buttons: "Alegerea modului de afișare a butoanelor din chat sau trecerea la comenzi scrise"
+    chat-confirm: "Confirmarea sau anularea acțiunilor importante cu un buton sau cu /sc confirm și /sc cancel"

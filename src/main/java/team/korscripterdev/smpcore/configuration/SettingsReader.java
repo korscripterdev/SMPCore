@@ -32,6 +32,11 @@ public final class SettingsReader {
         return new SettingsReader(child, source + ":" + path, problems);
     }
 
+    /** The file and section these values come from, for problem messages. */
+    public String source() {
+        return source;
+    }
+
     public List<String> problems() {
         return problems;
     }

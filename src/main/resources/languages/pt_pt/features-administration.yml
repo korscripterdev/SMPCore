@@ -45,3 +45,5 @@ feature:
     audit-log: "Ficheiros de registo separados por categoria"
     log-retention: "Apagar ficheiros de log antigos automaticamente"
     performance-mode: "Ajustar os efeitos visuais ao modo de desempenho"
+    chat-buttons: "Escolher como aparecem os botões do chat ou mudar para comandos escritos"
+    chat-confirm: "Confirmar ou cancelar ações importantes por botão ou com /sc confirm e /sc cancel"

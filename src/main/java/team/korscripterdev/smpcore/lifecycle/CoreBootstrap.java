@@ -16,5 +16,6 @@ public final class CoreBootstrap {
         core.audit().configure(settings.logCategories(), settings.zone());
         core.dialogs().callbackLifetime(settings.dialogCallbackLifetime());
         core.performanceMode(settings.performanceMode());
+        core.interactions().apply(settings.interactive());
     }
 }

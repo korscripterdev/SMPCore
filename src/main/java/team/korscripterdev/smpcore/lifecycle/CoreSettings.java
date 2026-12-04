@@ -4,6 +4,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import team.korscripterdev.smpcore.audit.LogCategory;
 import team.korscripterdev.smpcore.configuration.SettingsReader;
 import team.korscripterdev.smpcore.core.PerformanceMode;
+import team.korscripterdev.smpcore.interactive.InteractiveSettings;
 import team.korscripterdev.smpcore.localization.Locales;
 
 import java.time.Duration;
@@ -30,6 +31,7 @@ public record CoreSettings(
         Set<LogCategory> logCategories,
         ZoneId zone,
         PerformanceMode performanceMode,
+        InteractiveSettings interactive,
         List<String> problems) {
 
     public static final int CONFIG_VERSION = 1;
@@ -83,6 +85,7 @@ public record CoreSettings(
         if (!storage.equalsIgnoreCase("sqlite")) {
             reader.problems().add("config.yml:storage.type '" + storage + "' is not available in this build, using sqlite");
         }
+        InteractiveSettings interactive = InteractiveSettings.read(reader.child("interactive"));
         return new CoreSettings(
                 locale,
                 reader.bool("language.detect-client", true),
@@ -95,6 +98,7 @@ public record CoreSettings(
                 categories,
                 zone,
                 reader.enumValue("performance.mode", PerformanceMode.class, PerformanceMode.BALANCED),
+                interactive,
                 List.copyOf(reader.problems()));
     }
 }

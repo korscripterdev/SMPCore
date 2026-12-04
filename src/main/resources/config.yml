@@ -50,3 +50,38 @@ storage:
 performance:
   # eco, balanced, performance or custom. Scales particles and display refresh rates only.
   mode: balanced
+
+interactive:
+  # Clickable buttons under messages. When false, everyone sees the command to type instead.
+  enabled: true
+  # Text shown when hovering over a button, including the command it runs.
+  hover: true
+  # Turn off whole groups of buttons.
+  show:
+    requests: true        # accept, deny and block under requests
+    pagination: true      # first, previous, next, last and search under lists
+    gui-links: true       # buttons that open a chest menu or dialog
+    details: true         # buttons that show more about one line
+    follow-ups: true      # suggested next steps under errors
+    actions: true         # every other button
+  # Colour of each kind of button: a colour name or #RRGGBB, optionally followed by bold, italic or underlined.
+  colors:
+    positive: green       # accept, confirm, move, done
+    negative: red         # deny, delete, block
+    info: aqua            # view, details, help
+    warning: yellow       # actions that need care
+    disabled: gray        # buttons that cannot be used right now
+  # MiniMessage around each button label. Must contain <label>.
+  format: "[ <label> ]"
+  # MiniMessage placed between buttons.
+  separator: " <white>|</white> "
+  # How long one-time buttons such as accept and confirm keep working. Range 10s to 1h.
+  action-lifetime: 5m
+  # full (buttons with hover text), simple (buttons only) or text (commands to type). Players can pick their own with /sc buttons.
+  default-mode: full
+  # Bedrock players joined through Geyser and Floodgate cannot click chat. Show them the command to type instead.
+  bedrock-fallback: true
+  # Ask for confirmation before deleting data, changing balances or similar actions from a player.
+  confirm-important-actions: true
+  # Modules whose messages show the command to type instead of buttons, for example [economy, mail].
+  disabled-modules: []

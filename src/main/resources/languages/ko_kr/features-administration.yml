@@ -45,3 +45,5 @@ feature:
     audit-log: "분류별로 나뉜 로그 파일"
     log-retention: "오래된 로그 파일 자동 삭제"
     performance-mode: "성능 모드에 맞춰 시각 효과 조절"
+    chat-buttons: "채팅 버튼 표시 방식을 고르거나 명령어 입력 방식으로 전환"
+    chat-confirm: "중요한 작업을 버튼이나 /sc confirm, /sc cancel로 확인 또는 취소"

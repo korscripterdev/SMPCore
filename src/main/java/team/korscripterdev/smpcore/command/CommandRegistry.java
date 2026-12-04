@@ -17,6 +17,7 @@ import team.korscripterdev.smpcore.audit.LogCategory;
 import team.korscripterdev.smpcore.configuration.Durations;
 import team.korscripterdev.smpcore.configuration.SettingsReader;
 import team.korscripterdev.smpcore.configuration.YamlFile;
+import team.korscripterdev.smpcore.interactive.Button;
 import team.korscripterdev.smpcore.localization.Messages;
 import team.korscripterdev.smpcore.permission.PermissionService;
 import team.korscripterdev.smpcore.player.PlayerLookup;
@@ -37,6 +38,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiConsumer;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -60,6 +62,7 @@ public final class CommandRegistry {
     private final Map<String, List<String>> registeredLabels = new ConcurrentHashMap<>();
     private final Map<String, Map<UUID, Long>> cooldowns = new ConcurrentHashMap<>();
     private final List<CommandGuard> guards = new CopyOnWriteArrayList<>();
+    private volatile BiConsumer<CommandSender, List<Button>> followUps = (sender, buttons) -> { };
     private volatile Predicate<String> moduleEnabled = module -> true;
 
     public CommandRegistry(Logger logger, Messages messages, PermissionService permissions, PlayerLookup players,
@@ -245,10 +248,16 @@ public final class CommandRegistry {
         return com.mojang.brigadier.Command.SINGLE_SUCCESS;
     }
 
-    /** Runs a command with every check applied. Also used by menus so a hidden button cannot skip checks. */
+    /** Shows the suggested next steps a failed command attached; set once the button service exists. */
+    public void followUps(BiConsumer<CommandSender, List<Button>> renderer) {
+        this.followUps = renderer;
+    }
+
+    /** Runs a command with every check applied. Also used by menus and chat buttons so a click cannot skip checks. */
     public boolean execute(CommandSpec spec, CommandSender sender, String label, String[] args) {
         CommandSettings config = settings(spec.id());
-        CommandCall call = new CommandCall(sender, label, args, spec.usage(), messages, permissions, players);
+        CommandCall call = new CommandCall(sender, label, args, spec.usage(), messages, permissions, players,
+                new CommandCall.Origin(spec, label, args));
         try {
             if (!canSee(sender, spec)) {
                 if (!(sender instanceof Player) && config != null && !config.console()) {
@@ -282,6 +291,9 @@ public final class CommandRegistry {
             return true;
         } catch (CommandFailure failure) {
             messages.send(sender, failure.key(), failure.resolvers());
+            if (!failure.followUps().isEmpty()) {
+                followUps.accept(sender, failure.followUps());
+            }
             return false;
         } catch (RuntimeException e) {
             logger.log(Level.SEVERE, "Command /" + label + " failed", e);

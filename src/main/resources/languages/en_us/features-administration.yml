@@ -45,3 +45,5 @@ feature:
     audit-log: "Separate log files per category"
     log-retention: "Delete old log files automatically"
     performance-mode: "Scale visual effects with the performance mode"
+    chat-buttons: "Choose how clickable chat buttons are shown, or switch to typed commands"
+    chat-confirm: "Confirm or cancel important actions by button or with /sc confirm and /sc cancel"

@@ -28,9 +28,28 @@ public final class CommandCall {
     private final Messages messages;
     private final PermissionService permissions;
     private final PlayerLookup players;
+    private final Origin origin;
+
+    /** The command as the sender typed it, before subcommands were split off, so it can be run again. */
+    public record Origin(CommandSpec spec, String label, String[] args) {
+        public Origin {
+            args = args.clone();
+        }
+
+        @Override
+        public String[] args() {
+            return args.clone();
+        }
+    }
 
     public CommandCall(CommandSender sender, String label, String[] args, String usage,
                        Messages messages, PermissionService permissions, PlayerLookup players) {
+        this(sender, label, args, usage, messages, permissions, players, null);
+    }
+
+    public CommandCall(CommandSender sender, String label, String[] args, String usage,
+                       Messages messages, PermissionService permissions, PlayerLookup players, Origin origin) {
+        this.origin = origin;
         this.sender = sender;
         this.label = label;
         this.args = args;
@@ -43,7 +62,12 @@ public final class CommandCall {
     /** A call for a subcommand: the first argument becomes part of the label. */
     public CommandCall shift(String subUsage) {
         return new CommandCall(sender, label + " " + args[0], Arrays.copyOfRange(args, 1, args.length),
-                subUsage, messages, permissions, players);
+                subUsage, messages, permissions, players, origin);
+    }
+
+    /** The full command this call belongs to, or null for calls not made through the registry. */
+    public Origin origin() {
+        return origin;
     }
 
     public CommandSender sender() {

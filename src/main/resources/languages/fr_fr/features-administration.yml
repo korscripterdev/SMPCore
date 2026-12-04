@@ -45,3 +45,5 @@ feature:
     audit-log: "Fichiers journaux séparés par catégorie"
     log-retention: "Supprimer automatiquement les anciens journaux"
     performance-mode: "Adapter les effets visuels au mode performance"
+    chat-buttons: "Choisir l’affichage des boutons cliquables du chat ou passer aux commandes tapées"
+    chat-confirm: "Confirmer ou annuler les actions importantes par bouton ou avec /sc confirm et /sc cancel"

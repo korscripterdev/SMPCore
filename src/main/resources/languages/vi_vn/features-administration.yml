@@ -45,3 +45,5 @@ feature:
     audit-log: "Tệp nhật ký riêng cho từng loại"
     log-retention: "Tự động xóa tệp nhật ký cũ"
     performance-mode: "Điều chỉnh hiệu ứng hình ảnh theo chế độ hiệu năng"
+    chat-buttons: "Chọn cách hiển thị nút trò chuyện bấm được, hoặc chuyển sang gõ lệnh"
+    chat-confirm: "Xác nhận hoặc hủy thao tác quan trọng bằng nút hoặc bằng /sc confirm và /sc cancel"

@@ -7,6 +7,7 @@ import team.korscripterdev.smpcore.command.CommandRegistry;
 import team.korscripterdev.smpcore.configuration.YamlFile;
 import team.korscripterdev.smpcore.dialog.Dialogs;
 import team.korscripterdev.smpcore.dialog.MainMenu;
+import team.korscripterdev.smpcore.interactive.Interactions;
 import team.korscripterdev.smpcore.localization.Messages;
 import team.korscripterdev.smpcore.module.ModuleManager;
 import team.korscripterdev.smpcore.permission.PermissionService;
@@ -39,13 +40,14 @@ public final class SMPCore {
     private final ServiceRegistry services;
     private final Dialogs dialogs;
     private final MainMenu mainMenu;
+    private final Interactions interactions;
     private ModuleManager modules;
     private volatile PerformanceMode performanceMode = PerformanceMode.BALANCED;
 
     public SMPCore(JavaPlugin plugin, Path dataDirectory, BundledResources resources, YamlFile config, Messages messages,
                    SuperAdmins superAdmins, PermissionService permissions, FeatureRegistry features,
                    CommandRegistry commands, Database database, AuditLog audit, PlayerDirectory players,
-                   ServiceRegistry services, Dialogs dialogs, MainMenu mainMenu) {
+                   ServiceRegistry services, Dialogs dialogs, MainMenu mainMenu, Interactions interactions) {
         this.plugin = plugin;
         this.dataDirectory = dataDirectory;
         this.resources = resources;
@@ -61,6 +63,7 @@ public final class SMPCore {
         this.services = services;
         this.dialogs = dialogs;
         this.mainMenu = mainMenu;
+        this.interactions = interactions;
     }
 
     public void attachModules(ModuleManager modules) {
@@ -86,6 +89,7 @@ public final class SMPCore {
     public ServiceRegistry services() { return services; }
     public Dialogs dialogs() { return dialogs; }
     public MainMenu mainMenu() { return mainMenu; }
+    public Interactions interactions() { return interactions; }
     public ModuleManager modules() { return modules; }
     public PerformanceMode performanceMode() { return performanceMode; }
 

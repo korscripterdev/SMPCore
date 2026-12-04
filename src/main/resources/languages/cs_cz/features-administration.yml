@@ -45,3 +45,5 @@ feature:
     audit-log: "Samostatné soubory protokolu pro každou kategorii"
     log-retention: "Automaticky mazat staré soubory protokolu"
     performance-mode: "Přizpůsobit vizuální efekty režimu výkonu"
+    chat-buttons: "Výběr zobrazení klikacích tlačítek v chatu nebo přepnutí na psané příkazy"
+    chat-confirm: "Potvrzení nebo zrušení důležitých akcí tlačítkem nebo příkazy /sc confirm a /sc cancel"

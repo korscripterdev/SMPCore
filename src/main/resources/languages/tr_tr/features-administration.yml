@@ -45,3 +45,5 @@ feature:
     audit-log: "Kategori başına ayrı günlük dosyaları"
     log-retention: "Eski günlük dosyalarını otomatik sil"
     performance-mode: "Görsel efektleri performans moduna göre ayarla"
+    chat-buttons: "Tıklanabilir sohbet düğmelerinin görünümünü seçme veya yazılan komutlara geçme"
+    chat-confirm: "Önemli işlemleri düğmeyle ya da /sc confirm ve /sc cancel ile onaylama veya iptal etme"

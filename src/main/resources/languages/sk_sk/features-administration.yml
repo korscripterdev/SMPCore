@@ -45,3 +45,5 @@ feature:
     audit-log: "Samostatné súbory denníka pre každú kategóriu"
     log-retention: "Automaticky mazať staré súbory denníka"
     performance-mode: "Prispôsobiť vizuálne efekty režimu výkonu"
+    chat-buttons: "Výber zobrazenia klikacích tlačidiel v chate alebo prepnutie na písané príkazy"
+    chat-confirm: "Potvrdenie alebo zrušenie dôležitých akcií tlačidlom alebo príkazmi /sc confirm a /sc cancel"

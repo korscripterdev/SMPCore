@@ -45,3 +45,5 @@ feature:
     audit-log: "Getrennte Protokolldateien je Kategorie"
     log-retention: "Alte Protokolldateien automatisch löschen"
     performance-mode: "Visuelle Effekte an den Leistungsmodus anpassen"
+    chat-buttons: "Anzeige der klickbaren Chat-Buttons wählen oder auf getippte Befehle umstellen"
+    chat-confirm: "Wichtige Aktionen per Button oder mit /sc confirm und /sc cancel bestätigen oder abbrechen"

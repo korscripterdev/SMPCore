@@ -45,3 +45,5 @@ feature:
     audit-log: "Osobne pliki dziennika dla każdej kategorii"
     log-retention: "Automatycznie usuwaj stare pliki dziennika"
     performance-mode: "Dostosuj efekty wizualne do trybu wydajności"
+    chat-buttons: "Wybór wyglądu klikalnych przycisków czatu lub przejście na wpisywane komendy"
+    chat-confirm: "Potwierdzanie lub anulowanie ważnych akcji przyciskiem albo komendami /sc confirm i /sc cancel"

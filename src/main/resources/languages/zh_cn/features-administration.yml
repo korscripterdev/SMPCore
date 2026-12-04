@@ -45,3 +45,5 @@ feature:
     audit-log: "按类别分开的日志文件"
     log-retention: "自动删除旧日志文件"
     performance-mode: "根据性能模式调整视觉效果"
+    chat-buttons: "选择聊天按钮的显示方式，或改为输入命令"
+    chat-confirm: "通过按钮或 /sc confirm、/sc cancel 确认或取消重要操作"

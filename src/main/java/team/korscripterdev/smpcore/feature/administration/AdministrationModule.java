@@ -47,6 +47,7 @@ public final class AdministrationModule implements SmpModule {
         LanguageCommands language = new LanguageCommands(core);
         SuperAdminCommands superAdmins = new SuperAdminCommands(core);
         InfoCommands info = new InfoCommands(core);
+        DisplayCommands display = new DisplayCommands(core);
 
         SubcommandRouter router = new SubcommandRouter()
                 .fallback(info::menuOrHelp)
@@ -63,7 +64,11 @@ public final class AdministrationModule implements SmpModule {
                 .route("language", List.of("lang", "l"), "smpcore.language", "[list|set|reset] [{language}] [{player}]",
                         language::execute, language)
                 .route("superadmin", List.of("sa"), P + "superadmin.list", "[list|add|remove] [{player}]",
-                        superAdmins::execute, superAdmins);
+                        superAdmins::execute, superAdmins)
+                .route("buttons", List.of("btn", "display"), "smpcore.buttons", "[full|simple|text|reset]",
+                        display::buttons, display)
+                .route("confirm", List.of("yes"), "", "", display::confirm)
+                .route("cancel", List.of("no"), "", "", display::cancel);
 
         d.command("smpcore", "sc").id("smpcore").feature("command").router(router);
         d.command("admin", "adm").id("admin").feature("admin-menu").permission(P + "menu").playerOnly()
@@ -103,6 +108,8 @@ public final class AdministrationModule implements SmpModule {
         d.feature("language-others").permission(P + "language.others").command("smpcore");
         d.feature("language-client-detect").setting("language.detect-client");
         d.feature("language-forced").setting("language.forced");
+        d.feature("chat-buttons").permission("smpcore.buttons").command("smpcore").gui("dialog:buttons").setting("interactive.enabled");
+        d.feature("chat-confirm").command("smpcore").setting("interactive.confirm-important-actions");
         d.feature("superadmin-list").permission(P + "superadmin.list").command("smpcore");
         d.feature("superadmin-manage").command("smpcore").setting("superadmins.yml");
         d.feature("superadmin-bypass").setting("grant-all-smpcore-permissions");
@@ -117,6 +124,7 @@ public final class AdministrationModule implements SmpModule {
 
         d.permission("smpcore.menu", PermissionDefault.TRUE, "menu");
         d.permission("smpcore.language", PermissionDefault.TRUE, "language-select");
+        d.permission("smpcore.buttons", PermissionDefault.TRUE, "chat-buttons");
         d.permission(P + "menu", PermissionDefault.OP, "admin-menu");
         d.permission(P + "version", PermissionDefault.OP, "version");
         d.permission(P + "player.info", PermissionDefault.OP, "player-info");
@@ -138,6 +146,9 @@ public final class AdministrationModule implements SmpModule {
         menu.add(new MainMenu.Entry("language", MainMenu.Section.PLAYER, 900, ID + ".language-select", "smpcore.language",
                 p -> core.messages().render(p, "admin.menu.language"), p -> core.messages().render(p, "admin.menu.language-tooltip"),
                 language::openDialog));
+        menu.add(new MainMenu.Entry("buttons", MainMenu.Section.PLAYER, 910, ID + ".chat-buttons", "smpcore.buttons",
+                p -> core.messages().render(p, "interactive.dialog-title"), p -> core.messages().render(p, "interactive.dialog-body"),
+                new DisplayCommands(core)::openDialog));
         menu.add(new MainMenu.Entry("modules", MainMenu.Section.ADMIN, 10, ID + ".module-list", P + "modules",
                 p -> core.messages().render(p, "admin.menu.modules"), p -> Component.empty(), modules::openDialog));
         menu.add(new MainMenu.Entry("reload", MainMenu.Section.ADMIN, 20, ID + ".reload-all", P + "reload",
@@ -145,6 +156,7 @@ public final class AdministrationModule implements SmpModule {
                 p -> new ReloadCommands(core, reloads).reloadFromMenu(p)));
         context.onClose(() -> {
             menu.remove("language");
+            menu.remove("buttons");
             menu.remove("modules");
             menu.remove("reload");
         });

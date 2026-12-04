@@ -45,3 +45,5 @@ feature:
     audit-log: "Aparte logbestanden per categorie"
     log-retention: "Verwijder oude logbestanden automatisch"
     performance-mode: "Pas visuele effecten aan de prestatiemodus aan"
+    chat-buttons: "Kiezen hoe klikbare chatknoppen worden getoond, of overschakelen naar getypte commando's"
+    chat-confirm: "Belangrijke acties bevestigen of annuleren met een knop of met /sc confirm en /sc cancel"

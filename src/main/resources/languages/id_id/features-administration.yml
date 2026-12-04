@@ -45,3 +45,5 @@ feature:
     audit-log: "File log terpisah per kategori"
     log-retention: "Hapus file log lama secara otomatis"
     performance-mode: "Sesuaikan efek visual dengan mode performa"
+    chat-buttons: "Memilih tampilan tombol obrolan yang bisa diklik, atau beralih ke perintah yang diketik"
+    chat-confirm: "Mengonfirmasi atau membatalkan tindakan penting dengan tombol atau dengan /sc confirm dan /sc cancel"
