@@ -20,6 +20,23 @@ the running configuration stays as it was. `/sc reload validate` only checks, `/
 files from before the last reload, `/sc reload status` shows what still needs a restart (command renames and new
 aliases, because commands are registered once when the server starts).
 
+## Chat buttons
+
+The `interactive` section of `config.yml` controls the buttons under chat messages:
+
+- `enabled`, `hover`: turn buttons or their hover text off for everyone
+- `show.<group>`: turn off `requests`, `pagination`, `gui-links`, `details`, `follow-ups` or `actions`
+- `colors.<role>`: colour of `positive`, `negative`, `info`, `warning` and `disabled` buttons
+- `format` (must contain `<label>`) and `separator`: MiniMessage around and between buttons
+- `action-lifetime`: how long one-time buttons such as accept and confirm keep working (10s to 1h)
+- `default-mode`: `full`, `simple` (no hover text, fewer extra buttons) or `text` (commands to type)
+- `bedrock-fallback`: show Bedrock players the commands instead of buttons
+- `confirm-important-actions`: ask before deletions, balance changes and similar actions
+- `disabled-modules`: modules that show commands to type instead of buttons
+
+Changes apply with `/sc reload config`. Players can override the display mode for themselves with `/sc buttons`;
+their choice is stored in the database.
+
 ## Storage
 
 Only SQLite (`plugins/SMPCore/database/smpcore.db`) is implemented in this build. MySQL, MariaDB, PostgreSQL,

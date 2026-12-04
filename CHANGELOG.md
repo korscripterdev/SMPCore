@@ -23,3 +23,15 @@ Not yet tested on a running server.
 - Translated join and leave messages, one-time starter kit, MOTD and welcome back
 - Translated death messages, kill statistics, streaks and anti-farming
 - Translations for 32 languages, checked against English by a test (not yet reviewed by native speakers)
+- Chat buttons: accept, deny and block under teleport and friend requests, a shared page bar (first, previous,
+  next, last, keeping search and filters) under chat lists, shortcuts under admin output and suggested next steps
+  under errors. Colours, format, separator, hover text, button groups and lifetime are set in `config.yml`.
+  Players choose full, simple or typed-command mode with `/sc buttons`; Bedrock players get typed commands
+- Confirmation in chat (`/sc confirm`, `/sc cancel`) before deleting homes, clearing mail, admin balance
+  changes, resetting teleport settings, config rollback and turning off modules or features
+
+### Fixed
+
+- `/tpstatus` showed `tpa.on` and `tpa.off` instead of on and off, because YAML reads bare `on:` and `off:`
+  keys as booleans
+- A dialog confirmation can no longer run twice from a double click

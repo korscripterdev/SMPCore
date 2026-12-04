@@ -5,7 +5,7 @@ vanilla dialogs and chest screens, chat heads use the native player head text co
 
 > **Status: early development.** The modules listed below are written and compile, and their storage and rule
 > logic is covered by unit tests. **Nothing has been tested on a running server yet.** The long-term goal in the
-> project brief is 10,000+ registered features; 310 are registered today. See
+> project brief is 10,000+ registered features; 312 are registered today. See
 > [docs/development/PROGRESS.md](docs/development/PROGRESS.md) for exactly what is done, what is only unit
 > tested and what is not started.
 
@@ -40,6 +40,18 @@ Command reference: [docs/commands.md](docs/commands.md). Configuration: [docs/co
 
 Players open the menu from the pause screen (or the quick actions key, or `/sc menu`). It only shows what the
 player has permission for. Staff see an extra administration section.
+
+## Chat buttons
+
+Messages that used to ask players to type a command now carry buttons, for example `[ Accept ] | [ Deny ] |
+[ Block ]` under a teleport request. Every click is checked again on the server: permission, whether the
+request is still open, whether the player is still online. Requests carry their own id, so an old button can
+never answer a newer request. Lists get a page bar that keeps the search term and filters. Important actions ask
+for confirmation first.
+
+Players who prefer typing can switch to plain commands with `/sc buttons text`; everything still works by
+command. Bedrock players (Geyser/Floodgate) see the commands to type by default. Server owners can change
+colours and format, or turn buttons off by group or module, in the `interactive` section of `config.yml`.
 
 ## Languages
 
