@@ -423,7 +423,7 @@ final class TpaCommands {
     }
 
     private Component onOff(org.bukkit.command.CommandSender viewer, boolean value) {
-        return core.messages().render(viewer, value ? "tpa.on" : "tpa.off");
+        return core.messages().render(viewer, value ? "tpa.state-on" : "tpa.state-off");
     }
 
     void status(CommandCall call) throws CommandFailure {
