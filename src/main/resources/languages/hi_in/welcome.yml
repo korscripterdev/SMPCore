@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>सर्वर पर स्वागत है, <player>! <muted>(खिलाड़ी #<number>)"
+  kit: "<success>तुम्हें स्टार्टर किट मिली।"
+  money: "<success>शुरुआत के लिए तुम्हें <amount> मिले।"
+  back: "<info>फिर से स्वागत है! तुम <time> से दूर थे।"
+  motd: "<accent>स्वागत है, <player>!\n<info><online>/<max> खिलाड़ी ऑनलाइन।\n<muted>मेनू के लिए ESC दबाओ या /sc menu लिखो।"
