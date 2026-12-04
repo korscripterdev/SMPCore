@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Eigene Todesnachrichten"
+    localized: "Jeder Spieler liest Todesnachrichten in seiner Sprache"
+    player-kill: "Nachrichten für von Spielern getötete Spieler"
+    projectile-kill: "Nachrichten für von Spielern erschossene Spieler"
+    mob-kill: "Nachrichten für von Mobs getötete Spieler"
+    cause-messages: "Nachrichten für Stürze, Lava, Ertrinken und andere Ursachen"
+    weapon: "Waffe des Töters mit Tooltip anzeigen"
+    killer-health: "Verbleibende Herzen des Töters anzeigen"
+    radius: "Todesnachrichten nur in der Nähe anzeigen"
+    stats: "Kills, Tode und K/D-Verhältnis pro Spieler"
+    log: "Letzte Kills und Tode eines Spielers auflisten"
+    top: "Spieler mit den meisten Kills auflisten"
+    streaks: "Kill-Serien ankündigen"
+    best-streak: "Beste Kill-Serie jedes Spielers speichern"
+    anti-farm: "Wiederholte Kills am selben Spieler innerhalb einer Zeit zählen nicht"

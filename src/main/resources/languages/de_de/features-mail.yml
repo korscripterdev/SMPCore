@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menü deiner Post"
+    send: "Eine geschriebene Nachricht senden"
+    offline: "Post erreicht auch Spieler, die offline sind"
+    items: "Gegenstände über ein Truhenfenster anhängen"
+    items-returned: "Gegenstände kommen zurück, wenn Post nicht gesendet werden kann"
+    claim: "Angehängte Gegenstände aus der Post nehmen"
+    claim-partial: "Gegenstände, die nicht passen, bleiben in der Post"
+    delete: "Post ohne Gegenstände löschen"
+    clear: "Alle gelesene Post ohne Gegenstände löschen"
+    sendall: "Post an alle Spieler senden"
+    join-notice: "Spieler beim Beitritt über neue Post informieren"
+    inbox-limit: "Begrenzen, wie viel Post ein Spieler haben kann"
+    length-limit: "Länge der Post begrenzen"
+    menu-entry: "Post-Schaltfläche im Menü"

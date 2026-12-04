@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Übersetzte Beitrittsnachrichten"
+    quit-message: "Übersetzte Austrittsnachrichten"
+    localized-messages: "Jeder Spieler liest Beitritts- und Austrittsnachrichten in seiner Sprache"
+    first-join-broadcast: "Spieler ankündigen, die zum ersten Mal beitreten"
+    first-join-number: "Nummer des neuen Spielers anzeigen"
+    starter-kit: "Neuen Spielern ein einstellbares Starterpaket geben"
+    starter-kit-once: "Das Starterpaket gibt es nur einmal pro Spieler"
+    starter-money: "Neuen Spielern Startgeld geben"
+    motd: "Nachricht des Tages beim Beitritt und mit /motd"
+    welcome-back: "Spieler begrüßen, die nach langer Abwesenheit zurückkehren"
+    silent: "Ohne Nachricht beitreten und gehen"
