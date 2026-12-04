@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "自訂死亡訊息"
+    localized: "每位玩家以自己的語言閱讀死亡訊息"
+    player-kill: "玩家被玩家殺死時的訊息"
+    projectile-kill: "玩家被玩家射殺時的訊息"
+    mob-kill: "玩家被生物殺死時的訊息"
+    cause-messages: "摔落、熔岩、溺水等死因的訊息"
+    weapon: "顯示擊殺者的武器及其提示"
+    killer-health: "顯示擊殺者剩餘的生命值"
+    radius: "只在附近顯示死亡訊息"
+    stats: "每位玩家的擊殺、死亡與 K/D"
+    log: "列出玩家最近的擊殺與死亡"
+    top: "列出擊殺最多的玩家"
+    streaks: "公告連殺"
+    best-streak: "記錄每位玩家的最高連殺"
+    anti-farm: "一定時間內重複擊殺同一玩家不計入"

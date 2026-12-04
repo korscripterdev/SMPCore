@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "你的郵件選單"
+    send: "寄送文字郵件"
+    offline: "離線玩家也能收到郵件"
+    items: "透過箱子畫面附加物品"
+    items-returned: "郵件無法寄送時物品會退還"
+    claim: "從郵件中領取附帶的物品"
+    claim-partial: "放不下的物品留在郵件中"
+    delete: "刪除沒有物品的郵件"
+    clear: "刪除所有沒有物品的已讀郵件"
+    sendall: "寄送郵件給所有玩家"
+    join-notice: "玩家加入時提醒新郵件"
+    inbox-limit: "限制每位玩家可保存的郵件數量"
+    length-limit: "限制郵件長度"
+    menu-entry: "選單中的郵件按鈕"

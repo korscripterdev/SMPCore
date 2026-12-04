@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "翻譯過的加入訊息"
+    quit-message: "翻譯過的離開訊息"
+    localized-messages: "每位玩家以自己的語言閱讀加入與離開訊息"
+    first-join-broadcast: "公告首次加入的玩家"
+    first-join-number: "顯示新玩家的編號"
+    starter-kit: "給新玩家可設定的新手禮包"
+    starter-kit-once: "每位玩家只能獲得一次新手禮包"
+    starter-money: "給新玩家起始資金"
+    motd: "加入時與使用 /motd 時顯示的每日訊息"
+    welcome-back: "歡迎長時間離開後回來的玩家"
+    silent: "無訊息地加入與離開"
