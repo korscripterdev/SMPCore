@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Welkom op de server, <player>! <muted>(speler #<number>)"
+  kit: "<success>Je hebt een starterspakket gekregen."
+  money: "<success>Je hebt <amount> gekregen om te beginnen."
+  back: "<info>Welkom terug! Je was <time> weg."
+  motd: "<accent>Welkom, <player>!\n<info><online>/<max> spelers online.\n<muted>Druk op ESC voor het menu of typ /sc menu."

@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Eigen doodsberichten"
+    localized: "Elke speler leest doodsberichten in de eigen taal"
+    player-kill: "Berichten voor spelers die door spelers zijn gedood"
+    projectile-kill: "Berichten voor spelers die door spelers zijn neergeschoten"
+    mob-kill: "Berichten voor spelers die door wezens zijn gedood"
+    cause-messages: "Berichten voor vallen, lava, verdrinken en andere oorzaken"
+    weapon: "Toon het wapen van de doder met tooltip"
+    killer-health: "Toon de resterende harten van de doder"
+    radius: "Toon doodsberichten alleen in de buurt"
+    stats: "Kills, doden en K/D-verhouding per speler"
+    log: "Toon recente kills en doden van een speler"
+    top: "Toon de spelers met de meeste kills"
+    streaks: "Meld killreeksen"
+    best-streak: "Onthoud de beste killreeks van elke speler"
+    anti-farm: "Herhaalde kills op dezelfde speler binnen een tijd tellen niet"

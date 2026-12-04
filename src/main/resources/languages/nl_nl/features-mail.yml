@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu met je post"
+    send: "Stuur een geschreven brief"
+    offline: "Post komt aan bij spelers die offline zijn"
+    items: "Voeg voorwerpen toe via een kistscherm"
+    items-returned: "Voorwerpen komen terug als een brief niet verstuurd kan worden"
+    claim: "Pak bijgevoegde voorwerpen uit een brief"
+    claim-partial: "Voorwerpen die niet passen blijven in de brief"
+    delete: "Verwijder brieven zonder voorwerpen"
+    clear: "Verwijder alle gelezen brieven zonder voorwerpen"
+    sendall: "Stuur een brief naar alle spelers"
+    join-notice: "Meld nieuwe post bij het inloggen"
+    inbox-limit: "Beperk hoeveel brieven een speler kan hebben"
+    length-limit: "Beperk de lengte van brieven"
+    menu-entry: "Postknop in het menu"

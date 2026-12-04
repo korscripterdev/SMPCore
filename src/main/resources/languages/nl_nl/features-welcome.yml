@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Vertaalde inlogberichten"
+    quit-message: "Vertaalde uitlogberichten"
+    localized-messages: "Elke speler leest in- en uitlogberichten in de eigen taal"
+    first-join-broadcast: "Meld spelers die voor het eerst inloggen"
+    first-join-number: "Toon het nummer van de nieuwe speler"
+    starter-kit: "Geef nieuwe spelers een instelbaar starterspakket"
+    starter-kit-once: "Het starterspakket wordt maar één keer per speler gegeven"
+    starter-money: "Geef nieuwe spelers startgeld"
+    motd: "Bericht van de dag bij het inloggen en met /motd"
+    welcome-back: "Begroet spelers die na lange afwezigheid terugkomen"
+    silent: "Zonder bericht in- en uitloggen"
