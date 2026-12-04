@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>ยินดีต้อนรับ <player> สู่เซิร์ฟเวอร์! <muted>(ผู้เล่นคนที่ <number>)"
+  kit: "<success>คุณได้รับชุดเริ่มต้น"
+  money: "<success>คุณได้รับ <amount> เพื่อเริ่มต้น"
+  back: "<info>ยินดีต้อนรับกลับ! คุณหายไป <time>"
+  motd: "<accent>ยินดีต้อนรับ <player>!\n<info>ผู้เล่นออนไลน์ <online>/<max>\n<muted>กด ESC เพื่อเปิดเมนู หรือพิมพ์ /sc menu"
