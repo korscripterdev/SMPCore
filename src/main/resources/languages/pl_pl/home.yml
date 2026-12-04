@@ -33,3 +33,5 @@ home:
   option-delete: "Usuń"
   confirm-delete: "Usunąć dom <home>? Tego nie da się cofnąć."
   menu: "Domy"
+  hover-list: "Pokaż swoje domy"
+  hover-new: "Ustaw tu dom o tej nazwie"

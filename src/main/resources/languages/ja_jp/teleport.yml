@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "許可リストにプレイヤーを追加します"
   hover-toggle: "テレポートリクエストを受け付けるか切り替えます"
   hover-requests: "届いたリクエストをメニューで開きます"
+  confirm-reset: "<warn><player> のテレポート設定をリセットしますか？"

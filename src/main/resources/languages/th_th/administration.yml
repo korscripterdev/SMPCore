@@ -23,6 +23,10 @@ admin:
     restart: "<warn>การเปลี่ยนแปลงเหล่านี้จะมีผลหลังรีสตาร์ท: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... และอีก <count> รายการ"
+    confirm-rollback: "<warn>กลับไปใช้การตั้งค่าก่อนรีโหลดครั้งล่าสุดไหม?"
+    hover-validate: "ตรวจไฟล์การตั้งค่าและไฟล์ภาษาทั้งหมดโดยไม่นำไปใช้"
+    hover-status: "แสดงเวลารีโหลดครั้งล่าสุดและสิ่งที่รอการรีสตาร์ต"
+    hover-rollback: "กลับไปใช้การตั้งค่าก่อนรีโหลดครั้งล่าสุด"
   module:
     unknown: "<error>ไม่มีโมดูลชื่อ <module>"
     not-enabled: "<error>โมดูล <module> ไม่ได้เปิดใช้งาน"

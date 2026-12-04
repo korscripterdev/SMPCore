@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "Adaugă un jucător în lista permisă"
   hover-toggle: "Alege dacă accepți cereri de teleportare"
   hover-requests: "Deschide cererile într-un meniu"
+  confirm-reset: "<warn>Resetezi setările de teleportare ale lui <player>?"

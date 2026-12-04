@@ -33,3 +33,5 @@ home:
   option-delete: "मिटाओ"
   confirm-delete: "घर <home> मिटाएँ? यह वापस नहीं होगा।"
   menu: "घर"
+  hover-list: "अपने घर देखें"
+  hover-new: "यहीं इस नाम से घर सेट करें"

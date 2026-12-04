@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Ia obiectele înainte să ștergi această scrisoare."
   cleared: "<success>Scrisori citite șterse: <count>."
   join-notice: "<info>Ai <unread> scrisori necitite și <items> scrisori cu obiecte. Deschide-le cu /mail."
+  confirm-clear: "<warn>Ștergi toate scrisorile citite? Nu se poate anula."

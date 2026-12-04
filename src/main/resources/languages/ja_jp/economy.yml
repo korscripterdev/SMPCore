@@ -25,3 +25,7 @@ economy:
   admin-set: "<success><player> の残高を <amount> に設定しました (以前は <balance>)。"
   admin-insufficient: "<error><player> の所持金は <balance> しかありません。"
   menu: "残高"
+  confirm-give: "<warn><player> に <amount> を付与しますか？"
+  confirm-take: "<warn><player> から <amount> を没収しますか？"
+  confirm-set: "<warn><player> の残高を <amount> に設定しますか？"
+  confirm-reset: "<warn><player> の残高を初期額 <amount> にリセットしますか？"

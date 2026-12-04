@@ -7,6 +7,8 @@ import team.korscripterdev.smpcore.command.CommandCall;
 import team.korscripterdev.smpcore.command.CommandFailure;
 import team.korscripterdev.smpcore.command.Suggester;
 import team.korscripterdev.smpcore.core.SMPCore;
+import team.korscripterdev.smpcore.interactive.Button;
+import team.korscripterdev.smpcore.interactive.ButtonRole;
 import team.korscripterdev.smpcore.lifecycle.ReloadService;
 import team.korscripterdev.smpcore.module.SmpModule;
 import team.korscripterdev.smpcore.util.Times;
@@ -39,6 +41,7 @@ final class ReloadCommands implements Suggester {
                     call.reply("admin.reload.valid");
                 } else {
                     report(call.sender(), "admin.reload.invalid", problems);
+                    followUps(call.sender(), false);
                 }
             }
             case "status" -> {
@@ -51,6 +54,9 @@ final class ReloadCommands implements Suggester {
             case "rollback" -> {
                 if (!reloads.canRollback()) {
                     throw new CommandFailure("admin.reload.no-rollback");
+                }
+                if (!core.interactions().confirmed(call, AdministrationModule.ID, "admin.reload.confirm-rollback")) {
+                    return;
                 }
                 show(call.sender(), reloads.rollback(actor));
             }
@@ -93,16 +99,30 @@ final class ReloadCommands implements Suggester {
     private void show(CommandSender sender, ReloadService.Result result, String target) {
         if (!result.applied()) {
             report(sender, "admin.reload.rejected", result.problems());
+            followUps(sender, false);
             return;
         }
         if (result.problems().isEmpty()) {
             core.messages().send(sender, "admin.reload.done", Placeholder.unparsed("target", target));
         } else {
             report(sender, "admin.reload.warnings", result.problems());
+            followUps(sender, true);
         }
         if (!result.restartRequired().isEmpty()) {
             core.messages().send(sender, "admin.reload.restart", Placeholder.unparsed("items", String.join(", ", result.restartRequired())));
         }
+    }
+
+    /** After a failed or partial reload: check the files again, see the status, or go back to the last good config. */
+    private void followUps(CommandSender sender, boolean applied) {
+        String permission = AdministrationModule.P + "reload";
+        core.interactions().sendRow(sender, AdministrationModule.ID,
+                Button.run(ButtonRole.INFO, "interactive.button.validate", "smpcore", "reload", "validate")
+                        .permission(permission).hover("admin.reload.hover-validate"),
+                Button.run(ButtonRole.INFO, "interactive.button.status", "smpcore", "reload", "status")
+                        .permission(permission).hover("admin.reload.hover-status").optional(),
+                Button.run(ButtonRole.WARNING, "interactive.button.rollback", "smpcore", "reload", "rollback")
+                        .permission(permission).hover("admin.reload.hover-rollback").showIf(applied && reloads.canRollback()));
     }
 
     private void report(CommandSender sender, String key, List<String> problems) {

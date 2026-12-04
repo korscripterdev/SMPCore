@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Pred zmazaním tohto listu si vezmi predmety."
   cleared: "<success>Zmazané prečítané listy: <count>."
   join-notice: "<info>Neprečítané listy: <unread>, listy s predmetmi: <items>. Otvor ich príkazom /mail."
+  confirm-clear: "<warn>Zmazať všetky prečítané listy? Nedá sa to vrátiť späť."

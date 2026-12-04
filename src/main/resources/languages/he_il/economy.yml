@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>היתרה של <player> הוגדרה ל-<amount> (הייתה <balance>)."
   admin-insufficient: "<error>ל-<player> יש רק <balance>."
   menu: "יתרה"
+  confirm-give: "<warn>לתת <amount> ל־<player>?"
+  confirm-take: "<warn>לקחת <amount> מ־<player>?"
+  confirm-set: "<warn>לקבוע את היתרה של <player> ל־<amount>?"
+  confirm-reset: "<warn>לאפס את היתרה של <player> לסכום ההתחלתי <amount>?"

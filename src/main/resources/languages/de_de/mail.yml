@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Nimm die Gegenstände heraus, bevor du diese Post löschst."
   cleared: "<success><count> gelesene Nachrichten gelöscht."
   join-notice: "<info>Du hast <unread> ungelesene Nachrichten und <items> Nachrichten mit Gegenständen. Öffne sie mit /mail."
+  confirm-clear: "<warn>Alle gelesenen Nachrichten löschen? Das lässt sich nicht rückgängig machen."

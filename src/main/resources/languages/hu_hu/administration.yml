@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Ezek a változások újraindítás után lépnek életbe: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... és még <count>"
+    confirm-rollback: "<warn>Visszatérsz a legutóbbi újratöltés előtti konfigurációhoz?"
+    hover-validate: "Minden konfigurációs és nyelvi fájl ellenőrzése alkalmazás nélkül"
+    hover-status: "Mutatja, mikor volt az utolsó újratöltés, és mi vár újraindításra"
+    hover-rollback: "Visszatérés a legutóbbi újratöltés előtti konfigurációhoz"
   module:
     unknown: "<error>Nincs <module> nevű modul."
     not-enabled: "<error>A(z) <module> modul nincs bekapcsolva."

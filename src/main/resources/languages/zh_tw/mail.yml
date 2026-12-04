@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>刪除這封郵件前請先領取物品。"
   cleared: "<success>已刪除 <count> 封已讀郵件。"
   join-notice: "<info>你有 <unread> 封未讀郵件和 <items> 封附帶物品的郵件。用 /mail 開啟。"
+  confirm-clear: "<warn>刪除所有已讀郵件？此操作無法復原。"

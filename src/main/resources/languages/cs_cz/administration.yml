@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Tyto změny se projeví po restartu: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... a dalších <count>"
+    confirm-rollback: "<warn>Vrátit konfiguraci z doby před posledním načtením?"
+    hover-validate: "Zkontrolovat všechny konfigurační a jazykové soubory bez použití změn"
+    hover-status: "Ukázat, kdy proběhlo poslední načtení a co čeká na restart"
+    hover-rollback: "Vrátit konfiguraci z doby před posledním načtením"
   module:
     unknown: "<error>Modul <module> neexistuje."
     not-enabled: "<error>Modul <module> není zapnutý."

@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Тези промени влизат в сила след рестарт: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... и още <count>"
+    confirm-rollback: "<warn>Да се върнат настройките отпреди последното презареждане?"
+    hover-validate: "Провери всички файлове с настройки и езици, без да прилагаш нищо"
+    hover-status: "Покажи кога е последното презареждане и какво чака рестарт"
+    hover-rollback: "Върни настройките отпреди последното презареждане"
   module:
     unknown: "<error>Няма модул с име <module>."
     not-enabled: "<error>Модулът <module> не е включен."

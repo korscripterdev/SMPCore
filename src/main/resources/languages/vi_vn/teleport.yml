@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "Thêm người chơi vào danh sách được phép"
   hover-toggle: "Bật hoặc tắt việc nhận yêu cầu dịch chuyển"
   hover-requests: "Mở các yêu cầu của bạn trong menu"
+  confirm-reset: "<warn>Đặt lại cài đặt dịch chuyển của <player>?"

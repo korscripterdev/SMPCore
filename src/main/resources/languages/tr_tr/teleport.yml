@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "İzin listesine oyuncu ekle"
   hover-toggle: "Işınlanma isteklerini kabul edip etmeyeceğini değiştir"
   hover-requests: "İsteklerini bir menüde aç"
+  confirm-reset: "<warn><player> ışınlanma ayarları sıfırlansın mı?"

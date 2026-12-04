@@ -23,6 +23,10 @@ admin:
     restart: "<warn>以下更改将在重启后生效：<items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>…… 还有 <count> 个"
+    confirm-rollback: "<warn>恢复到上次重载之前的配置？"
+    hover-validate: "检查所有配置和语言文件，不应用任何更改"
+    hover-status: "显示上次重载的时间以及等待重启的项目"
+    hover-rollback: "恢复到上次重载之前的配置"
   module:
     unknown: "<error>没有名为 <module> 的模块。"
     not-enabled: "<error>模块 <module> 未启用。"

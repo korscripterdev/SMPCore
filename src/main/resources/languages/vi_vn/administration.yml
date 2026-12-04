@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Các thay đổi này có hiệu lực sau khi khởi động lại: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... và <count> mục khác"
+    confirm-rollback: "<warn>Quay về cấu hình trước lần tải lại gần nhất?"
+    hover-validate: "Kiểm tra mọi tệp cấu hình và ngôn ngữ mà không áp dụng gì"
+    hover-status: "Xem lần tải lại gần nhất và những gì đang chờ khởi động lại"
+    hover-rollback: "Quay về cấu hình trước lần tải lại gần nhất"
   module:
     unknown: "<error>Không có mô-đun nào tên <module>."
     not-enabled: "<error>Mô-đun <module> chưa được bật."

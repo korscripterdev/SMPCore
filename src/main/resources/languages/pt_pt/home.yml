@@ -33,3 +33,5 @@ home:
   option-delete: "Apagar"
   confirm-delete: "Apagar a casa <home>? Isso não pode ser desfeito."
   menu: "Casas"
+  hover-list: "Ver as tuas casas"
+  hover-new: "Definir uma casa aqui com este nome"

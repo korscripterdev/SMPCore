@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>已将 <player> 的余额设为 <amount>（原为 <balance>）。"
   admin-insufficient: "<error><player> 只有 <balance>。"
   menu: "余额"
+  confirm-give: "<warn>给予 <player> <amount>？"
+  confirm-take: "<warn>从 <player> 扣除 <amount>？"
+  confirm-set: "<warn>将 <player> 的余额设为 <amount>？"
+  confirm-reset: "<warn>将 <player> 的余额重置为初始金额 <amount>？"

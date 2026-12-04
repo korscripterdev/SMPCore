@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "Añadir un jugador a tu lista de permitidos"
   hover-toggle: "Cambiar si aceptas solicitudes de teletransporte"
   hover-requests: "Abrir tus solicitudes en un menú"
+  confirm-reset: "<warn>¿Restablecer los ajustes de teletransporte de <player>?"

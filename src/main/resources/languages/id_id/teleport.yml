@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "Tambahkan pemain ke daftar izinmu"
   hover-toggle: "Atur apakah kamu menerima permintaan teleportasi"
   hover-requests: "Buka permintaanmu di menu"
+  confirm-reset: "<warn>Atur ulang pengaturan teleportasi <player>?"

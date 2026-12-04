@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>이 우편을 삭제하기 전에 아이템을 먼저 받으세요."
   cleared: "<success>읽은 우편 <count>개를 삭제했습니다."
   join-notice: "<info>읽지 않은 우편 <unread>개, 아이템이 있는 우편 <items>개가 있습니다. /mail로 여세요."
+  confirm-clear: "<warn>읽은 우편을 모두 삭제할까요? 되돌릴 수 없습니다."

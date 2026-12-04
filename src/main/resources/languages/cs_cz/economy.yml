@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Zůstatek hráče <player> nastaven na <amount> (dříve <balance>)."
   admin-insufficient: "<error>Hráč <player> má jen <balance>."
   menu: "Zůstatek"
+  confirm-give: "<warn>Dát <amount> hráči <player>?"
+  confirm-take: "<warn>Vzít <amount> hráči <player>?"
+  confirm-set: "<warn>Nastavit zůstatek hráče <player> na <amount>?"
+  confirm-reset: "<warn>Obnovit zůstatek hráče <player> na počáteční <amount>?"

@@ -33,3 +33,5 @@ home:
   option-delete: "Xóa"
   confirm-delete: "Xóa nhà <home>? Không thể hoàn tác."
   menu: "Nhà"
+  hover-list: "Xem các nhà của bạn"
+  hover-new: "Đặt nhà tại đây với tên này"

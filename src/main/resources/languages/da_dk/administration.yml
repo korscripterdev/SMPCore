@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Disse ændringer træder i kraft efter en genstart: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... og <count> mere"
+    confirm-rollback: "<warn>Gå tilbage til konfigurationen fra før sidste genindlæsning?"
+    hover-validate: "Tjek alle konfigurations- og sprogfiler uden at anvende noget"
+    hover-status: "Vis hvornår der sidst blev genindlæst, og hvad der venter på genstart"
+    hover-rollback: "Gå tilbage til konfigurationen fra før sidste genindlæsning"
   module:
     unknown: "<error>Der findes intet modul ved navn <module>."
     not-enabled: "<error>Modulet <module> er ikke slået til."

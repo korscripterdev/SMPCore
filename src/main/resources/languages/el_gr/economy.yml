@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Το υπόλοιπο του <player> ορίστηκε σε <amount> (ήταν <balance>)."
   admin-insufficient: "<error>Ο <player> έχει μόνο <balance>."
   menu: "Υπόλοιπο"
+  confirm-give: "<warn>Να δοθούν <amount> στον <player>;"
+  confirm-take: "<warn>Να αφαιρεθούν <amount> από τον <player>;"
+  confirm-set: "<warn>Να οριστεί το υπόλοιπο του <player> σε <amount>;"
+  confirm-reset: "<warn>Να επανέλθει το υπόλοιπο του <player> στο αρχικό ποσό <amount>;"

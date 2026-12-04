@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Pelaajan <player> saldoksi asetettiin <amount> (oli <balance>)."
   admin-insufficient: "<error>Pelaajalla <player> on vain <balance>."
   menu: "Saldo"
+  confirm-give: "<warn>Annetaanko <amount> pelaajalle <player>?"
+  confirm-take: "<warn>Otetaanko <amount> pelaajalta <player>?"
+  confirm-set: "<warn>Asetetaanko pelaajan <player> saldoksi <amount>?"
+  confirm-reset: "<warn>Palautetaanko pelaajan <player> saldo aloitussummaan <amount>?"

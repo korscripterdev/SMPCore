@@ -23,6 +23,10 @@ admin:
     restart: "<warn>次の変更は再起動後に反映されます: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... ほか <count> 件"
+    confirm-rollback: "<warn>最後のリロード前の設定に戻しますか？"
+    hover-validate: "何も適用せずにすべての設定と言語ファイルを検証します"
+    hover-status: "最後のリロード時刻と再起動待ちの項目を表示します"
+    hover-rollback: "最後のリロード前の設定に戻します"
   module:
     unknown: "<error><module> というモジュールはありません。"
     not-enabled: "<error>モジュール <module> は有効ではありません。"

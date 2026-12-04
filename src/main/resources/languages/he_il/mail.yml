@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>יש להוציא את הפריטים לפני מחיקת הדואר הזה."
   cleared: "<success>נמחקו <count> הודעות דואר שנקראו."
   join-notice: "<info>יש לך <unread> הודעות דואר שלא נקראו ו-<items> הודעות עם פריטים. אפשר לפתוח אותן עם /mail."
+  confirm-clear: "<warn>למחוק את כל הדואר שנקרא? אי אפשר לבטל את זה."

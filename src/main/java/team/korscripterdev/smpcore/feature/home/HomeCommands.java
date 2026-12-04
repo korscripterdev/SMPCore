@@ -2,6 +2,7 @@ package team.korscripterdev.smpcore.feature.home;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -12,6 +13,8 @@ import team.korscripterdev.smpcore.command.CommandFailure;
 import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.gui.Items;
 import team.korscripterdev.smpcore.gui.PagedMenu;
+import team.korscripterdev.smpcore.interactive.Button;
+import team.korscripterdev.smpcore.interactive.ButtonRole;
 import team.korscripterdev.smpcore.player.KnownPlayer;
 import team.korscripterdev.smpcore.util.Times;
 
@@ -27,6 +30,7 @@ import java.util.regex.Pattern;
 final class HomeCommands {
 
     static final String P = "smpcore.home.";
+    private static final String M = HomeModule.ID;
     private static final Pattern NAME = Pattern.compile("[\\p{L}\\p{N}_-]{1,24}");
 
     private final SMPCore core;
@@ -72,20 +76,50 @@ final class HomeCommands {
         return core.permissions().numericLimit(player, P + "limit", module.settings().defaultLimit());
     }
 
+    // follow-up buttons
+
+    private Button homeList(String ownerName) {
+        Button button = ownerName == null
+                ? Button.run(ButtonRole.INFO, "interactive.button.home-list", "homes")
+                : Button.run(ButtonRole.INFO, "interactive.button.home-list", "homes", ownerName).permission(P + "admin.others");
+        return button.hover("home.hover-list");
+    }
+
+    private Button newHome(String name) {
+        Button button = name != null && NAME.matcher(name).matches()
+                ? Button.suggest(ButtonRole.POSITIVE, "interactive.button.new-home", "sethome", name)
+                : Button.suggest(ButtonRole.POSITIVE, "interactive.button.new-home", "sethome");
+        return button.hover("home.hover-new");
+    }
+
+    /** No home by that name: offer the list, and for the player's own homes a /sethome with the name filled in. */
+    private void unknown(Player player, String name, String ownerName) {
+        core.messages().send(player, "home.unknown", Placeholder.unparsed("home", name));
+        if (ownerName == null) {
+            core.interactions().sendRow(player, M, homeList(null), newHome(name));
+        } else {
+            core.interactions().sendRow(player, M, homeList(ownerName));
+        }
+    }
+
     // commands
 
     void home(CommandCall call) throws CommandFailure {
         Player player = call.player();
         UUID owner = player.getUniqueId();
         String name;
+        String ownerName = null;
         if (call.size() >= 2) {
             call.require(P + "admin.others");
-            owner = call.known(0).uuid();
+            KnownPlayer known = call.known(0);
+            owner = known.uuid();
+            ownerName = known.name();
             name = call.arg(1);
         } else {
             name = call.size() == 1 ? call.arg(0) : null;
         }
         UUID target = owner;
+        String otherName = ownerName;
         homes(owner).thenAccept(map -> core.sync(() -> {
             if (name == null) {
                 if (map.size() == 1) {
@@ -94,6 +128,9 @@ final class HomeCommands {
                     teleport(player, map.get(module.settings().defaultName()));
                 } else if (map.isEmpty()) {
                     core.messages().send(player, "home.none");
+                    if (otherName == null) {
+                        core.interactions().sendRow(player, M, newHome(null));
+                    }
                 } else {
                     openList(player, target, 0);
                 }
@@ -101,7 +138,7 @@ final class HomeCommands {
             }
             HomeStore.Home home = map.get(name.toLowerCase(Locale.ROOT));
             if (home == null) {
-                core.messages().send(player, "home.unknown", Placeholder.unparsed("home", name));
+                unknown(player, name, otherName);
                 return;
             }
             teleport(player, home);
@@ -147,6 +184,7 @@ final class HomeCommands {
             int limit = limit(player);
             if (previous == null && map.size() >= limit) {
                 core.messages().send(player, "home.limit", Placeholder.unparsed("limit", String.valueOf(limit)));
+                core.interactions().sendRow(player, M, homeList(null));
                 return;
             }
             HomeStore.Home home = HomeStore.Home.at(player.getUniqueId(), previous == null ? name : previous.name(), player.getLocation(), previous);
@@ -163,24 +201,42 @@ final class HomeCommands {
         call.requireSize(1);
         UUID owner = player.getUniqueId();
         String name = call.arg(0);
+        String ownerName = null;
         if (call.size() >= 2) {
             call.require(P + "admin.others");
-            owner = call.known(0).uuid();
+            KnownPlayer known = call.known(0);
+            owner = known.uuid();
+            ownerName = known.name();
             name = call.arg(1);
         }
         String target = name;
         UUID ownerId = owner;
+        String otherName = ownerName;
         homes(owner).thenAccept(map -> core.sync(() -> {
-            HomeStore.Home removed = map.remove(target.toLowerCase(Locale.ROOT));
-            if (removed == null) {
-                core.messages().send(player, "home.unknown", Placeholder.unparsed("home", target));
+            HomeStore.Home found = map.get(target.toLowerCase(Locale.ROOT));
+            if (found == null) {
+                unknown(player, target, otherName);
                 return;
             }
-            module.store().delete(ownerId, removed.name());
-            if (!ownerId.equals(player.getUniqueId())) {
-                core.audit().log(LogCategory.ADMINISTRATION, player.getName(), "delete home " + removed.name(), ownerId.toString());
-            }
-            core.messages().send(player, "home.deleted", Placeholder.unparsed("home", removed.name()));
+            core.interactions().confirm(player, M, "home.confirm-delete",
+                    new TagResolver[]{Placeholder.unparsed("home", found.name())}, () -> {
+                        boolean allowed = core.permissions().has(player, P + "delete")
+                                && (otherName == null || core.permissions().has(player, P + "admin.others"));
+                        if (!allowed) {
+                            core.messages().send(player, "command.no-permission");
+                            return;
+                        }
+                        HomeStore.Home removed = map.remove(found.key());
+                        if (removed == null) {
+                            unknown(player, target, otherName);
+                            return;
+                        }
+                        module.store().delete(ownerId, removed.name());
+                        if (otherName != null) {
+                            core.audit().log(LogCategory.ADMINISTRATION, player.getName(), "delete home " + removed.name(), ownerId.toString());
+                        }
+                        core.messages().send(player, "home.deleted", Placeholder.unparsed("home", removed.name()));
+                    });
         }));
     }
 
@@ -198,7 +254,7 @@ final class HomeCommands {
         homes(player.getUniqueId()).thenAccept(map -> core.sync(() -> {
             HomeStore.Home home = map.get(from.toLowerCase(Locale.ROOT));
             if (home == null) {
-                core.messages().send(player, "home.unknown", Placeholder.unparsed("home", from));
+                unknown(player, from, null);
                 return;
             }
             if (!from.equalsIgnoreCase(to) && map.containsKey(to.toLowerCase(Locale.ROOT))) {
@@ -233,7 +289,7 @@ final class HomeCommands {
         homes(player.getUniqueId()).thenAccept(map -> core.sync(() -> {
             HomeStore.Home home = map.get(name.toLowerCase(Locale.ROOT));
             if (home == null) {
-                core.messages().send(player, "home.unknown", Placeholder.unparsed("home", name));
+                unknown(player, name, null);
                 return;
             }
             HomeStore.Home updated = change.apply(home);

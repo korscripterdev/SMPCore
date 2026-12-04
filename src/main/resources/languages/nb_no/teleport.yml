@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "Legg til en spiller i listen over tillatte"
   hover-toggle: "Velg om du tar imot teleportforespørsler"
   hover-requests: "Åpne forespørslene dine i en meny"
+  confirm-reset: "<warn>Tilbakestill teleportinnstillingene til <player>?"

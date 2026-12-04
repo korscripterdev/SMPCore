@@ -370,8 +370,16 @@ public final class Interactions {
         return false;
     }
 
-    /** Asks the player to confirm, then runs {@code action} at most once on the main thread. */
+    /**
+     * Asks the player to confirm, then runs {@code action} at most once on the main thread. With confirmations
+     * turned off in the config the action runs straight away. The action should check its target again, since
+     * things may have changed while the prompt was open.
+     */
     public void confirm(Player player, String module, String promptKey, TagResolver[] resolvers, Runnable action) {
+        if (!settings.confirmations()) {
+            action.run();
+            return;
+        }
         UUID uuid = player.getUniqueId();
         long token = pending.put(uuid, settings.actionLifetime().toMillis(), action);
         messages.send(player, promptKey, resolvers);

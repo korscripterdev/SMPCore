@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>تم ضبط رصيد <player> على <amount> (كان <balance>)."
   admin-insufficient: "<error>لدى <player> فقط <balance>."
   menu: "الرصيد"
+  confirm-give: "<warn>إعطاء <amount> إلى <player>؟"
+  confirm-take: "<warn>أخذ <amount> من <player>؟"
+  confirm-set: "<warn>تعيين رصيد <player> إلى <amount>؟"
+  confirm-reset: "<warn>إعادة رصيد <player> إلى المبلغ الابتدائي <amount>؟"

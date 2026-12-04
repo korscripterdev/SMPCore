@@ -33,3 +33,5 @@ home:
   option-delete: "Smazat"
   confirm-delete: "Smazat domov <home>? Nelze to vrátit."
   menu: "Domovy"
+  hover-list: "Zobrazit tvé domovy"
+  hover-new: "Nastavit tady domov s tímto jménem"

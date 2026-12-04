@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Bu postayı silmeden önce eşyaları al."
   cleared: "<success><count> okunmuş posta silindi."
   join-notice: "<info><unread> okunmamış postan ve eşya içeren <items> postan var. /mail ile aç."
+  confirm-clear: "<warn>Okunmuş tüm postalar silinsin mi? Bu geri alınamaz."

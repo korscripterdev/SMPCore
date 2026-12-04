@@ -33,3 +33,5 @@ home:
   option-delete: "Supprimer"
   confirm-delete: "Supprimer la maison <home> ? C'est irréversible."
   menu: "Maisons"
+  hover-list: "Afficher tes maisons"
+  hover-new: "Définir une maison ici avec ce nom"

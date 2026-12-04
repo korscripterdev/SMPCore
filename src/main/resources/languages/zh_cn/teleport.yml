@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "向允许列表添加玩家"
   hover-toggle: "切换是否接收传送请求"
   hover-requests: "在菜单中打开收到的请求"
+  confirm-reset: "<warn>重置 <player> 的传送设置？"

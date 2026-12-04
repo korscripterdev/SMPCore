@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Estas mudanças terão efeito após reiniciar: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... e mais <count>"
+    confirm-rollback: "<warn>Voltar para a configuração de antes do último recarregamento?"
+    hover-validate: "Verificar todos os arquivos de configuração e idioma sem aplicar nada"
+    hover-status: "Mostrar quando foi o último recarregamento e o que aguarda reinício"
+    hover-rollback: "Voltar para a configuração de antes do último recarregamento"
   module:
     unknown: "<error>Não existe nenhum módulo chamado <module>."
     not-enabled: "<error>O módulo <module> não está ativado."

@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>خذ العناصر قبل حذف هذا البريد."
   cleared: "<success>تم حذف <count> رسائل مقروءة."
   join-notice: "<info>لديك <unread> رسائل غير مقروءة و<items> رسائل بها عناصر. افتحها باستخدام /mail."
+  confirm-clear: "<warn>حذف كل الرسائل المقروءة؟ لا يمكن التراجع عن ذلك."

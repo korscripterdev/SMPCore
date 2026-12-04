@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Take the items out before deleting this mail."
   cleared: "<success>Deleted <count> read mails."
   join-notice: "<info>You have <unread> unread mails and <items> mails with items. Open them with /mail."
+  confirm-clear: "<warn>Delete all your read mails? This cannot be undone."

@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Ambil item-nya dulu sebelum menghapus surat ini."
   cleared: "<success><count> surat yang sudah dibaca dihapus."
   join-notice: "<info>Kamu punya <unread> surat belum dibaca dan <items> surat berisi item. Buka dengan /mail."
+  confirm-clear: "<warn>Hapus semua surat yang sudah dibaca? Ini tidak bisa dibatalkan."

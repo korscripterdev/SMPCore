@@ -23,6 +23,10 @@ admin:
     restart: "<warn>다음 변경 사항은 재시작 후 적용됩니다: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... 외 <count>개"
+    confirm-rollback: "<warn>마지막 리로드 이전 설정으로 되돌릴까요?"
+    hover-validate: "아무것도 적용하지 않고 모든 설정과 언어 파일을 검사합니다"
+    hover-status: "마지막 리로드 시각과 재시작이 필요한 항목을 봅니다"
+    hover-rollback: "마지막 리로드 이전 설정으로 되돌립니다"
   module:
     unknown: "<error><module>(이)라는 모듈이 없습니다."
     not-enabled: "<error><module> 모듈이 활성화되어 있지 않습니다."

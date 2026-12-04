@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>ตั้งยอดเงินของ <player> เป็น <amount> แล้ว (เดิม <balance>)"
   admin-insufficient: "<error><player> มีแค่ <balance>"
   menu: "ยอดเงิน"
+  confirm-give: "<warn>ให้ <amount> แก่ <player> ไหม?"
+  confirm-take: "<warn>หัก <amount> จาก <player> ไหม?"
+  confirm-set: "<warn>ตั้งยอดเงินของ <player> เป็น <amount> ไหม?"
+  confirm-reset: "<warn>รีเซ็ตยอดเงินของ <player> เป็นยอดเริ่มต้น <amount> ไหม?"

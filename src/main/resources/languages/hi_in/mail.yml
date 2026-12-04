@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>इस डाक को मिटाने से पहले आइटम निकालो।"
   cleared: "<success><count> पढ़ी हुई डाक मिटाई गई।"
   join-notice: "<info>तुम्हारे पास <unread> बिना पढ़ी डाक और आइटम वाली <items> डाक है। /mail से खोलो।"
+  confirm-clear: "<warn>सारी पढ़ी हुई डाक मिटा दें? यह वापस नहीं होगा।"

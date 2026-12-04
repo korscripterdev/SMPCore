@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Ota esineet ennen kuin poistat tämän kirjeen."
   cleared: "<success>Poistettiin luettuja kirjeitä: <count>."
   join-notice: "<info>Lukemattomia kirjeitä: <unread>, kirjeitä joissa esineitä: <items>. Avaa ne komennolla /mail."
+  confirm-clear: "<warn>Poistetaanko kaikki luetut kirjeet? Tätä ei voi perua."

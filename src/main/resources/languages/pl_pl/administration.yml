@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Te zmiany zadziałają po restarcie: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... i jeszcze <count>"
+    confirm-rollback: "<warn>Wrócić do konfiguracji sprzed ostatniego przeładowania?"
+    hover-validate: "Sprawdź wszystkie pliki konfiguracji i języków bez stosowania zmian"
+    hover-status: "Pokaż, kiedy było ostatnie przeładowanie i co czeka na restart"
+    hover-rollback: "Wróć do konfiguracji sprzed ostatniego przeładowania"
   module:
     unknown: "<error>Nie ma modułu o nazwie <module>."
     not-enabled: "<error>Moduł <module> nie jest włączony."

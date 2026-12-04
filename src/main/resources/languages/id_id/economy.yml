@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Saldo <player> diatur ke <amount> (sebelumnya <balance>)."
   admin-insufficient: "<error><player> hanya punya <balance>."
   menu: "Saldo"
+  confirm-give: "<warn>Beri <amount> kepada <player>?"
+  confirm-take: "<warn>Ambil <amount> dari <player>?"
+  confirm-set: "<warn>Atur saldo <player> menjadi <amount>?"
+  confirm-reset: "<warn>Kembalikan saldo <player> ke jumlah awal <amount>?"

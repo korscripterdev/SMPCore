@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>このメールを削除する前にアイテムを受け取ってください。"
   cleared: "<success>既読メールを <count> 通削除しました。"
   join-notice: "<info>未読メールが <unread> 通、アイテム付きメールが <items> 通あります。/mail で開いてください。"
+  confirm-clear: "<warn>既読メールをすべて削除しますか？元に戻せません。"

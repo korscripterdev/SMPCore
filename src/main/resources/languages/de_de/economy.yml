@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Kontostand von <player> auf <amount> gesetzt (vorher <balance>)."
   admin-insufficient: "<error><player> hat nur <balance>."
   menu: "Kontostand"
+  confirm-give: "<warn><amount> an <player> geben?"
+  confirm-take: "<warn><amount> von <player> abziehen?"
+  confirm-set: "<warn>Kontostand von <player> auf <amount> setzen?"
+  confirm-reset: "<warn>Kontostand von <player> auf den Startbetrag <amount> zurücksetzen?"

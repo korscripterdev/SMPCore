@@ -33,3 +33,5 @@ home:
   option-delete: "削除"
   confirm-delete: "ホーム <home> を削除しますか？ 元に戻せません。"
   menu: "ホーム"
+  hover-list: "自分のホームを表示します"
+  hover-new: "今いる場所にこの名前でホームを設定します"

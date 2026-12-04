@@ -23,6 +23,10 @@ admin:
     restart: "<warn>השינויים האלה ייכנסו לתוקף אחרי הפעלה מחדש: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... ועוד <count>"
+    confirm-rollback: "<warn>לחזור להגדרות שלפני הטעינה האחרונה?"
+    hover-validate: "בדיקת כל קובצי ההגדרות והשפות בלי להחיל דבר"
+    hover-status: "הצגת מועד הטעינה האחרונה ומה ממתין להפעלה מחדש"
+    hover-rollback: "חזרה להגדרות שלפני הטעינה האחרונה"
   module:
     unknown: "<error>אין מודול בשם: <module>"
     not-enabled: "<error>המודול אינו פעיל: <module>"

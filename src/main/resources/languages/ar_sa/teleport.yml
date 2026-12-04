@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "إضافة لاعب إلى قائمة المسموح لهم"
   hover-toggle: "تبديل قبول طلبات الانتقال"
   hover-requests: "فتح طلباتك في قائمة"
+  confirm-reset: "<warn>إعادة ضبط إعدادات الانتقال لـ <player>؟"

@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Soldul lui <player> a fost setat la <amount> (era <balance>)."
   admin-insufficient: "<error><player> are doar <balance>."
   menu: "Sold"
+  confirm-give: "<warn>Dai <amount> lui <player>?"
+  confirm-take: "<warn>Iei <amount> de la <player>?"
+  confirm-set: "<warn>Setezi soldul lui <player> la <amount>?"
+  confirm-reset: "<warn>Resetezi soldul lui <player> la suma inițială de <amount>?"

@@ -23,6 +23,10 @@ admin:
     restart: "<warn>ये बदलाव रीस्टार्ट के बाद लागू होंगे: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... और <count>"
+    confirm-rollback: "<warn>पिछले रीलोड से पहले वाली कॉन्फ़िग पर लौटें?"
+    hover-validate: "कुछ भी लागू किए बिना सभी कॉन्फ़िग और भाषा फ़ाइलें जाँचें"
+    hover-status: "पिछला रीलोड कब हुआ और क्या रीस्टार्ट का इंतज़ार कर रहा है, दिखाएँ"
+    hover-rollback: "पिछले रीलोड से पहले वाली कॉन्फ़िग पर लौटें"
   module:
     unknown: "<error><module> नाम का कोई मॉड्यूल नहीं है।"
     not-enabled: "<error>मॉड्यूल <module> चालू नहीं है।"

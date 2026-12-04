@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Bu değişiklikler yeniden başlatmadan sonra geçerli olur: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... ve <count> tane daha"
+    confirm-rollback: "<warn>Son yeniden yüklemeden önceki yapılandırmaya dönülsün mü?"
+    hover-validate: "Hiçbir şey uygulamadan tüm yapılandırma ve dil dosyalarını denetle"
+    hover-status: "Son yeniden yüklemenin zamanını ve yeniden başlatma bekleyenleri göster"
+    hover-rollback: "Son yeniden yüklemeden önceki yapılandırmaya dön"
   module:
     unknown: "<error>Böyle bir modül yok: <module>"
     not-enabled: "<error>Modül etkin değil: <module>"

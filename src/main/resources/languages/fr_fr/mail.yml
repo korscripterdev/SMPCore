@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Prends les objets avant de supprimer ce courrier."
   cleared: "<success><count> courriers lus supprimés."
   join-notice: "<info>Tu as <unread> courriers non lus et <items> courriers avec des objets. Ouvre-les avec /mail."
+  confirm-clear: "<warn>Supprimer tous tes courriers lus ? C’est irréversible."

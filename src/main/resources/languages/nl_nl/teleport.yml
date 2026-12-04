@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "Een speler aan je toegestane lijst toevoegen"
   hover-toggle: "Kiezen of je teleportverzoeken accepteert"
   hover-requests: "Je verzoeken in een menu openen"
+  confirm-reset: "<warn>Teleportinstellingen van <player> terugzetten?"

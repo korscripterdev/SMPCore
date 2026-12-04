@@ -33,3 +33,5 @@ home:
   option-delete: "מחיקה"
   confirm-delete: "למחוק את הבית <home>? לא ניתן לבטל זאת."
   menu: "בתים"
+  hover-list: "הצגת הבתים שלך"
+  hover-new: "הגדרת בית כאן בשם הזה"

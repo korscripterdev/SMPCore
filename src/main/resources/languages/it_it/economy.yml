@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Saldo di <player> impostato a <amount> (prima <balance>)."
   admin-insufficient: "<error><player> ha solo <balance>."
   menu: "Saldo"
+  confirm-give: "<warn>Dare <amount> a <player>?"
+  confirm-take: "<warn>Togliere <amount> a <player>?"
+  confirm-set: "<warn>Impostare il saldo di <player> a <amount>?"
+  confirm-reset: "<warn>Riportare il saldo di <player> all’importo iniziale di <amount>?"

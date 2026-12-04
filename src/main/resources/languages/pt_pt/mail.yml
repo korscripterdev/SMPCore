@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Recolhe os itens antes de apagar esta carta."
   cleared: "<success><count> cartas lidas apagadas."
   join-notice: "<info>Tens <unread> cartas não lidas e <items> cartas com itens. Abre com /mail."
+  confirm-clear: "<warn>Apagar todas as cartas lidas? Não é possível anular."

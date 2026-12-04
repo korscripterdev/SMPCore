@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>A levél törlése előtt vedd át a tárgyakat."
   cleared: "<success>Törölt olvasott levelek: <count>."
   join-notice: "<info><unread> olvasatlan leveled és <items> tárgyas leveled van. Nyisd meg őket: /mail."
+  confirm-clear: "<warn>Törlöd az összes olvasott levelet? Ez nem vonható vissza."

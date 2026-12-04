@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Disse endringene gjelder etter en omstart: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... og <count> til"
+    confirm-rollback: "<warn>Gå tilbake til konfigurasjonen fra før siste omlasting?"
+    hover-validate: "Sjekk alle konfigurasjons- og språkfiler uten å bruke noe"
+    hover-status: "Vis når siste omlasting var og hva som venter på omstart"
+    hover-rollback: "Gå tilbake til konfigurasjonen fra før siste omlasting"
   module:
     unknown: "<error>Det finnes ingen modul som heter <module>."
     not-enabled: "<error>Modulen <module> er ikke slått på."

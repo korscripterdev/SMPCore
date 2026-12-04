@@ -33,3 +33,5 @@ home:
   option-delete: "حذف"
   confirm-delete: "حذف المنزل <home>؟ لا يمكن التراجع عن ذلك."
   menu: "المنازل"
+  hover-list: "عرض منازلك"
+  hover-new: "تعيين منزل هنا بهذا الاسم"

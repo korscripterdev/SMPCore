@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Aceste modificări se aplică după repornire: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... și încă <count>"
+    confirm-rollback: "<warn>Revii la configurația de dinaintea ultimei reîncărcări?"
+    hover-validate: "Verifică toate fișierele de configurare și limbă fără să aplice nimic"
+    hover-status: "Arată când a fost ultima reîncărcare și ce așteaptă o repornire"
+    hover-rollback: "Revine la configurația de dinaintea ultimei reîncărcări"
   module:
     unknown: "<error>Nu există un modul numit <module>."
     not-enabled: "<error>Modulul <module> nu este activat."

@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Perubahan ini berlaku setelah restart: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... dan <count> lainnya"
+    confirm-rollback: "<warn>Kembali ke konfigurasi sebelum muat ulang terakhir?"
+    hover-validate: "Periksa semua file konfigurasi dan bahasa tanpa menerapkan apa pun"
+    hover-status: "Tampilkan kapan muat ulang terakhir dan apa yang menunggu restart"
+    hover-rollback: "Kembali ke konfigurasi sebelum muat ulang terakhir"
   module:
     unknown: "<error>Tidak ada modul bernama <module>."
     not-enabled: "<error>Modul <module> tidak aktif."

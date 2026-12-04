@@ -33,3 +33,5 @@ home:
   option-delete: "삭제"
   confirm-delete: "<home> 집을 삭제할까요? 되돌릴 수 없습니다."
   menu: "집"
+  hover-list: "내 집 목록을 봅니다"
+  hover-new: "지금 서 있는 곳에 이 이름으로 집을 만듭니다"

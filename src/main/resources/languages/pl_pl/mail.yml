@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Odbierz przedmioty, zanim usuniesz ten list."
   cleared: "<success>Usunięto przeczytane listy: <count>."
   join-notice: "<info>Nieprzeczytane listy: <unread>, listy z przedmiotami: <items>. Otwórz je komendą /mail."
+  confirm-clear: "<warn>Usunąć wszystkie przeczytane listy? Tego nie da się cofnąć."

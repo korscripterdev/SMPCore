@@ -23,6 +23,10 @@ admin:
     restart: "<warn>以下變更將在重新啟動後生效：<items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>…… 還有 <count> 個"
+    confirm-rollback: "<warn>還原到上次重新載入之前的設定？"
+    hover-validate: "檢查所有設定與語言檔案，不套用任何變更"
+    hover-status: "顯示上次重新載入的時間以及等待重新啟動的項目"
+    hover-rollback: "還原到上次重新載入之前的設定"
   module:
     unknown: "<error>沒有名為 <module> 的模組。"
     not-enabled: "<error>模組 <module> 未啟用。"

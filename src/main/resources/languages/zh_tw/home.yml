@@ -33,3 +33,5 @@ home:
   option-delete: "刪除"
   confirm-delete: "要刪除家 <home> 嗎？此動作無法復原。"
   menu: "家"
+  hover-list: "查看你的家"
+  hover-new: "用這個名稱在你所在的位置設定家"

@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Saldo van <player> ingesteld op <amount> (was <balance>)."
   admin-insufficient: "<error><player> heeft maar <balance>."
   menu: "Saldo"
+  confirm-give: "<warn><amount> aan <player> geven?"
+  confirm-take: "<warn><amount> van <player> afnemen?"
+  confirm-set: "<warn>Saldo van <player> op <amount> zetten?"
+  confirm-reset: "<warn>Saldo van <player> terugzetten naar het startbedrag <amount>?"

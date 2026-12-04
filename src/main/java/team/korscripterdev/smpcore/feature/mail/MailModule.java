@@ -344,6 +344,9 @@ public final class MailModule implements SmpModule, Listener {
 
     private void clear(CommandCall call) throws CommandFailure {
         Player player = call.player();
+        if (!core.interactions().confirmed(call, ID, "mail.confirm-clear")) {
+            return;
+        }
         store.clearRead(player.getUniqueId()).thenAccept(count -> core.sync(() ->
                 call.reply("mail.cleared", Placeholder.unparsed("count", String.valueOf(count)))));
     }

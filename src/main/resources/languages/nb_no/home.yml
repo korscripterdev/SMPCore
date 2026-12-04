@@ -33,3 +33,5 @@ home:
   option-delete: "Slett"
   confirm-delete: "Slette hjemmet <home>? Dette kan ikke angres."
   menu: "Hjem"
+  hover-list: "Vis hjemmene dine"
+  hover-new: "Sett et hjem her med dette navnet"

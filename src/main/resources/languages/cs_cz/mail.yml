@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Než tento dopis smažeš, vezmi si předměty."
   cleared: "<success>Smazáno přečtených dopisů: <count>."
   join-notice: "<info>Nepřečtené dopisy: <unread>, dopisy s předměty: <items>. Otevři je příkazem /mail."
+  confirm-clear: "<warn>Smazat všechny přečtené dopisy? Nelze to vrátit zpět."

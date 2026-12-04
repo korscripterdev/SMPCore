@@ -33,3 +33,5 @@ home:
   option-delete: "Delete"
   confirm-delete: "Delete the home <home>? This cannot be undone."
   menu: "Homes"
+  hover-list: "Show your homes"
+  hover-new: "Set a home where you stand, with this name"

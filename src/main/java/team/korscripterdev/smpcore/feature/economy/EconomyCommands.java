@@ -10,6 +10,9 @@ import team.korscripterdev.smpcore.api.economy.EconomyResult;
 import team.korscripterdev.smpcore.command.CommandCall;
 import team.korscripterdev.smpcore.command.CommandFailure;
 import team.korscripterdev.smpcore.core.SMPCore;
+import team.korscripterdev.smpcore.interactive.Button;
+import team.korscripterdev.smpcore.interactive.ButtonRole;
+import team.korscripterdev.smpcore.interactive.Interactions;
 import team.korscripterdev.smpcore.interactive.PageView;
 import team.korscripterdev.smpcore.player.KnownPlayer;
 import team.korscripterdev.smpcore.util.Times;
@@ -37,13 +40,18 @@ final class EconomyCommands {
         return module.service();
     }
 
+    private Interactions ui() {
+        return core.interactions();
+    }
+
     private EconomySettings settings() {
         return module.settings();
     }
 
     private Currency currency(String id) throws CommandFailure {
         return economy().currency(id)
-                .orElseThrow(() -> new CommandFailure("economy.unknown-currency", Placeholder.unparsed("currency", id)));
+                .orElseThrow(() -> new CommandFailure("economy.unknown-currency", Placeholder.unparsed("currency", id))
+                        .followUp(Button.run(ButtonRole.INFO, "interactive.button.currencies", "currencies")));
     }
 
     private long amount(CommandCall call, int index, Currency currency) throws CommandFailure {
@@ -134,7 +142,12 @@ final class EconomyCommands {
                         }
                     });
                 }
-                case INSUFFICIENT_FUNDS -> reply(sender, "economy.insufficient", values);
+                case INSUFFICIENT_FUNDS -> core.sync(() -> {
+                    core.messages().send(sender, "economy.insufficient", values);
+                    ui().sendRow(sender, M,
+                            Button.run(ButtonRole.INFO, "interactive.button.balance", "balance", currency.id()),
+                            Button.run(ButtonRole.INFO, "interactive.button.transactions", "transactions").optional());
+                });
                 case LIMIT_EXCEEDED -> reply(sender, "economy.limit", values);
                 default -> reply(sender, "economy.invalid-amount", Placeholder.unparsed("amount", currency.format(amount)));
             }
@@ -238,6 +251,9 @@ final class EconomyCommands {
             case "give", "add" -> {
                 call.require(P + "admin.give");
                 long amount = amount(call, 2, currency);
+                if (!ui().confirmed(call, M, "economy.confirm-give", player, Placeholder.unparsed("amount", currency.format(amount)))) {
+                    return;
+                }
                 economy().deposit(target.uuid(), currency, amount, actor, "admin give").thenAccept(r -> adminResult(call.sender(), r,
                         "economy.admin-given", player, Placeholder.unparsed("amount", currency.format(amount)),
                         Placeholder.unparsed("balance", currency.format(r.balance()))));
@@ -245,6 +261,9 @@ final class EconomyCommands {
             case "take", "remove" -> {
                 call.require(P + "admin.take");
                 long amount = amount(call, 2, currency);
+                if (!ui().confirmed(call, M, "economy.confirm-take", player, Placeholder.unparsed("amount", currency.format(amount)))) {
+                    return;
+                }
                 economy().withdraw(target.uuid(), currency, amount, actor, "admin take").thenAccept(r -> adminResult(call.sender(), r,
                         "economy.admin-taken", player, Placeholder.unparsed("amount", currency.format(amount)),
                         Placeholder.unparsed("balance", currency.format(r.balance()))));
@@ -253,12 +272,19 @@ final class EconomyCommands {
                 call.require(P + "admin.set");
                 call.requireSize(3);
                 long amount = call.arg(2).equals("0") ? 0 : amount(call, 2, currency);
+                if (!ui().confirmed(call, M, "economy.confirm-set", player, Placeholder.unparsed("amount", currency.format(amount)))) {
+                    return;
+                }
                 economy().set(target.uuid(), currency, amount, actor).thenAccept(r -> adminResult(call.sender(), r,
                         "economy.admin-set", player, Placeholder.unparsed("amount", currency.format(amount)),
                         Placeholder.unparsed("balance", currency.format(r.otherBalance()))));
             }
             case "reset" -> {
                 call.require(P + "admin.set");
+                if (!ui().confirmed(call, M, "economy.confirm-reset", player,
+                        Placeholder.unparsed("amount", currency.format(currency.startingBalance())))) {
+                    return;
+                }
                 economy().set(target.uuid(), currency, currency.startingBalance(), actor).thenAccept(r -> adminResult(call.sender(), r,
                         "economy.admin-set", player, Placeholder.unparsed("amount", currency.format(currency.startingBalance())),
                         Placeholder.unparsed("balance", currency.format(r.otherBalance()))));

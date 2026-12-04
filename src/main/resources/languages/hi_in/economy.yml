@@ -25,3 +25,7 @@ economy:
   admin-set: "<success><player> का बैलेंस <amount> पर सेट किया गया (पहले <balance> था)।"
   admin-insufficient: "<error><player> के पास केवल <balance> है।"
   menu: "बैलेंस"
+  confirm-give: "<warn><player> को <amount> दें?"
+  confirm-take: "<warn><player> से <amount> लें?"
+  confirm-set: "<warn><player> का बैलेंस <amount> करें?"
+  confirm-reset: "<warn><player> का बैलेंस शुरुआती <amount> पर रीसेट करें?"

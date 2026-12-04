@@ -582,6 +582,9 @@ final class TpaCommands {
         boolean reset = call.arg(0).equalsIgnoreCase("reset");
         KnownPlayer target = call.known(reset ? 1 : 0);
         if (reset) {
+            if (!ui().confirmed(call, M, "tpa.confirm-reset", Placeholder.unparsed("player", target.name()))) {
+                return;
+            }
             tpa().resetSettings(target.uuid());
             call.reply("tpa.admin-reset", Placeholder.unparsed("player", target.name()));
             return;

@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Hãy lấy vật phẩm ra trước khi xóa thư này."
   cleared: "<success>Đã xóa <count> thư đã đọc."
   join-notice: "<info>Bạn có <unread> thư chưa đọc và <items> thư có vật phẩm. Mở bằng /mail."
+  confirm-clear: "<warn>Xóa tất cả thư đã đọc? Không thể hoàn tác."

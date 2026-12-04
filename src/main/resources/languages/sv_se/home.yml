@@ -33,3 +33,5 @@ home:
   option-delete: "Ta bort"
   confirm-delete: "Ta bort hemmet <home>? Det kan inte ångras."
   menu: "Hem"
+  hover-list: "Visa dina hem"
+  hover-new: "Sätt ett hem här med det här namnet"

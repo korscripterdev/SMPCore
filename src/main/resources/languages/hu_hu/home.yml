@@ -33,3 +33,5 @@ home:
   option-delete: "Törlés"
   confirm-delete: "Törlöd a(z) <home> otthont? Ez nem vonható vissza."
   menu: "Otthonok"
+  hover-list: "Otthonaid megjelenítése"
+  hover-new: "Otthon beállítása itt ezzel a névvel"

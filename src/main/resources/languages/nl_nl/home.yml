@@ -33,3 +33,5 @@ home:
   option-delete: "Verwijderen"
   confirm-delete: "Thuis <home> verwijderen? Dit kan niet ongedaan worden gemaakt."
   menu: "Thuizen"
+  hover-list: "Je thuizen bekijken"
+  hover-new: "Hier een thuis met deze naam instellen"

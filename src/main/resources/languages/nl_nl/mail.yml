@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Pak de voorwerpen voordat je deze brief verwijdert."
   cleared: "<success><count> gelezen brieven verwijderd."
   join-notice: "<info>Je hebt <unread> ongelezen brieven en <items> brieven met voorwerpen. Open ze met /mail."
+  confirm-clear: "<warn>Alle gelezen brieven verwijderen? Dit kan niet ongedaan worden gemaakt."

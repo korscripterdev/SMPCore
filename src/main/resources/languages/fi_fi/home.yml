@@ -33,3 +33,5 @@ home:
   option-delete: "Poista"
   confirm-delete: "Poistetaanko koti <home>? Tätä ei voi perua."
   menu: "Kodit"
+  hover-list: "Näytä kotisi"
+  hover-new: "Aseta tähän koti tällä nimellä"

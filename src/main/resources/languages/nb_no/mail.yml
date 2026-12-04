@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Ta gjenstandene før du sletter dette brevet."
   cleared: "<success>Slettet <count> leste brev."
   join-notice: "<info>Du har <unread> uleste brev og <items> brev med gjenstander. Åpne dem med /mail."
+  confirm-clear: "<warn>Slette alle leste brev? Dette kan ikke angres."

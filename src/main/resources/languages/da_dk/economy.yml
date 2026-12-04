@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Satte saldoen for <player> til <amount> (var <balance>)."
   admin-insufficient: "<error><player> har kun <balance>."
   menu: "Saldo"
+  confirm-give: "<warn>Giv <amount> til <player>?"
+  confirm-take: "<warn>Tag <amount> fra <player>?"
+  confirm-set: "<warn>Sæt saldoen for <player> til <amount>?"
+  confirm-reset: "<warn>Nulstil saldoen for <player> til startbeløbet <amount>?"

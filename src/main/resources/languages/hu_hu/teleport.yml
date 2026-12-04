@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "Játékos hozzáadása az engedélyezett listához"
   hover-toggle: "Annak váltása, hogy fogadsz-e teleportkéréseket"
   hover-requests: "A kéréseid megnyitása menüben"
+  confirm-reset: "<warn>Visszaállítod <player> teleportbeállításait?"

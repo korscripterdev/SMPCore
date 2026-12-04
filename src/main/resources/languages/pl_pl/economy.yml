@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Ustawiono saldo gracza <player> na <amount> (było <balance>)."
   admin-insufficient: "<error>Gracz <player> ma tylko <balance>."
   menu: "Saldo"
+  confirm-give: "<warn>Dać <amount> graczowi <player>?"
+  confirm-take: "<warn>Zabrać <amount> graczowi <player>?"
+  confirm-set: "<warn>Ustawić saldo gracza <player> na <amount>?"
+  confirm-reset: "<warn>Zresetować saldo gracza <player> do początkowych <amount>?"

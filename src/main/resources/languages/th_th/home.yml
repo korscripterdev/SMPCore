@@ -33,3 +33,5 @@ home:
   option-delete: "ลบ"
   confirm-delete: "ลบบ้าน <home> ไหม? ย้อนกลับไม่ได้"
   menu: "บ้าน"
+  hover-list: "ดูบ้านของคุณ"
+  hover-new: "ตั้งบ้านตรงนี้ด้วยชื่อนี้"

@@ -25,3 +25,7 @@ economy:
   admin-set: "<success><player> bakiyesi <amount> olarak ayarlandı (önceki: <balance>)."
   admin-insufficient: "<error><player> oyuncusunun yalnızca <balance> parası var."
   menu: "Bakiye"
+  confirm-give: "<warn><player> oyuncusuna <amount> verilsin mi?"
+  confirm-take: "<warn><player> oyuncusundan <amount> alınsın mı?"
+  confirm-set: "<warn><player> bakiyesi <amount> olarak ayarlansın mı?"
+  confirm-reset: "<warn><player> bakiyesi başlangıç tutarı <amount> değerine sıfırlansın mı?"

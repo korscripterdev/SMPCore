@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "Lisää pelaaja sallittujen listalle"
   hover-toggle: "Valitse, otatko teleporttipyyntöjä vastaan"
   hover-requests: "Avaa pyyntösi valikossa"
+  confirm-reset: "<warn>Palautetaanko pelaajan <player> teleporttiasetukset?"

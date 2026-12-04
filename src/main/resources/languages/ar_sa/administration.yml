@@ -23,6 +23,10 @@ admin:
     restart: "<warn>تسري هذه التغييرات بعد إعادة التشغيل: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... و<count> أخرى"
+    confirm-rollback: "<warn>العودة إلى الإعدادات التي سبقت آخر إعادة تحميل؟"
+    hover-validate: "فحص كل ملفات الإعدادات واللغات دون تطبيق أي شيء"
+    hover-status: "عرض وقت آخر إعادة تحميل وما ينتظر إعادة التشغيل"
+    hover-rollback: "العودة إلى الإعدادات التي سبقت آخر إعادة تحميل"
   module:
     unknown: "<error>لا توجد وحدة بهذا الاسم: <module>"
     not-enabled: "<error>الوحدة غير مفعّلة: <module>"

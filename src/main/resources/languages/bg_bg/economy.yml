@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Балансът на <player> е зададен на <amount> (беше <balance>)."
   admin-insufficient: "<error><player> има само <balance>."
   menu: "Баланс"
+  confirm-give: "<warn>Да се дадат <amount> на <player>?"
+  confirm-take: "<warn>Да се вземат <amount> от <player>?"
+  confirm-set: "<warn>Да се зададе балансът на <player> на <amount>?"
+  confirm-reset: "<warn>Да се нулира балансът на <player> до началните <amount>?"

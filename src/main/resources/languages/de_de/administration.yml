@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Diese Änderungen werden nach einem Neustart wirksam: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... und <count> weitere"
+    confirm-rollback: "<warn>Zur Konfiguration vor dem letzten Neuladen zurückkehren?"
+    hover-validate: "Alle Konfigurations- und Sprachdateien prüfen, ohne etwas anzuwenden"
+    hover-status: "Zeigen, wann zuletzt neu geladen wurde und was auf einen Neustart wartet"
+    hover-rollback: "Zur Konfiguration vor dem letzten Neuladen zurückkehren"
   module:
     unknown: "<error>Es gibt kein Modul namens <module>."
     not-enabled: "<error>Das Modul <module> ist nicht aktiviert."

@@ -33,3 +33,5 @@ home:
   option-delete: "Elimina"
   confirm-delete: "Eliminare la casa <home>? Non si può annullare."
   menu: "Case"
+  hover-list: "Mostra le tue case"
+  hover-new: "Imposta qui una casa con questo nome"

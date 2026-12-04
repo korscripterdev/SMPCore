@@ -33,3 +33,5 @@ home:
   option-delete: "Hapus"
   confirm-delete: "Hapus rumah <home>? Ini tidak bisa dibatalkan."
   menu: "Rumah"
+  hover-list: "Lihat rumahmu"
+  hover-new: "Tetapkan rumah di sini dengan nama ini"

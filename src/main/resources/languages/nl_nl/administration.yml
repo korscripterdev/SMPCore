@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Deze wijzigingen werken pas na een herstart: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... en nog <count>"
+    confirm-rollback: "<warn>Terug naar de configuratie van vóór de laatste herlaadbeurt?"
+    hover-validate: "Alle configuratie- en taalbestanden controleren zonder iets toe te passen"
+    hover-status: "Tonen wanneer er het laatst herladen is en wat op een herstart wacht"
+    hover-rollback: "Terug naar de configuratie van vóór de laatste herlaadbeurt"
   module:
     unknown: "<error>Er is geen module met de naam <module>."
     not-enabled: "<error>Module <module> is niet ingeschakeld."

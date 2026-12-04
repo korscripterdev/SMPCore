@@ -25,3 +25,7 @@ economy:
   admin-set: "<success><player> 님의 잔액을 <amount>(으)로 설정했습니다 (이전 <balance>)."
   admin-insufficient: "<error><player> 님은 <balance>만 가지고 있습니다."
   menu: "잔액"
+  confirm-give: "<warn><player> 님에게 <amount>을(를) 지급할까요?"
+  confirm-take: "<warn><player> 님에게서 <amount>을(를) 회수할까요?"
+  confirm-set: "<warn><player> 님의 잔액을 <amount>(으)로 설정할까요?"
+  confirm-reset: "<warn><player> 님의 잔액을 시작 금액 <amount>(으)로 초기화할까요?"

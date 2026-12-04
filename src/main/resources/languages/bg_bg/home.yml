@@ -33,3 +33,5 @@ home:
   option-delete: "Изтрий"
   confirm-delete: "Да изтриеш дома <home>? Това не може да се отмени."
   menu: "Домове"
+  hover-list: "Покажи домовете си"
+  hover-new: "Задай дом тук с това име"

@@ -33,3 +33,5 @@ home:
   option-delete: "Șterge"
   confirm-delete: "Ștergi casa <home>? Acțiunea nu poate fi anulată."
   menu: "Case"
+  hover-list: "Vezi casele tale"
+  hover-new: "Setează aici o casă cu acest nume"

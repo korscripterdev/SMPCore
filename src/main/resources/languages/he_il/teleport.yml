@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "להוסיף שחקן לרשימת המורשים"
   hover-toggle: "להחליף אם לקבל בקשות שיגור"
   hover-requests: "לפתוח את הבקשות בתפריט"
+  confirm-reset: "<warn>לאפס את הגדרות השיגור של <player>?"

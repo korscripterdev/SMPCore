@@ -132,3 +132,4 @@ tpa:
   hover-allow-add: "Pridať hráča do zoznamu povolených"
   hover-toggle: "Prepnúť, či prijímaš žiadosti o teleport"
   hover-requests: "Otvoriť žiadosti v menu"
+  confirm-reset: "<warn>Obnoviť nastavenia teleportácie hráča <player>?"

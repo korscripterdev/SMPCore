@@ -23,6 +23,10 @@ admin:
     restart: "<warn>Nämä muutokset tulevat voimaan uudelleenkäynnistyksen jälkeen: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... ja <count> muuta"
+    confirm-rollback: "<warn>Palataanko viimeistä uudelleenlatausta edeltäviin asetuksiin?"
+    hover-validate: "Tarkista kaikki asetus- ja kielitiedostot ottamatta mitään käyttöön"
+    hover-status: "Näytä viimeisimmän uudelleenlatauksen aika ja mikä odottaa uudelleenkäynnistystä"
+    hover-rollback: "Palaa viimeistä uudelleenlatausta edeltäviin asetuksiin"
   module:
     unknown: "<error>Moduulia nimeltä <module> ei ole."
     not-enabled: "<error>Moduuli <module> ei ole käytössä."

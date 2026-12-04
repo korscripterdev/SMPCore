@@ -20,3 +20,4 @@ mail:
   delete-has-items: "<error>Prendi gli oggetti prima di eliminare questa lettera."
   cleared: "<success><count> lettere lette eliminate."
   join-notice: "<info>Hai <unread> lettere non lette e <items> lettere con oggetti. Aprile con /mail."
+  confirm-clear: "<warn>Eliminare tutte le lettere lette? Non si può annullare."

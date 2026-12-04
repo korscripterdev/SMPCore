@@ -25,3 +25,7 @@ economy:
   admin-set: "<success>Đã đặt số dư của <player> thành <amount> (trước đó <balance>)."
   admin-insufficient: "<error><player> chỉ có <balance>."
   menu: "Số dư"
+  confirm-give: "<warn>Cho <player> <amount>?"
+  confirm-take: "<warn>Lấy <amount> của <player>?"
+  confirm-set: "<warn>Đặt số dư của <player> thành <amount>?"
+  confirm-reset: "<warn>Đặt lại số dư của <player> về mức ban đầu <amount>?"

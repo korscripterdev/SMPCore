@@ -33,3 +33,5 @@ home:
   option-delete: "Sil"
   confirm-delete: "<home> evi silinsin mi? Bu geri alınamaz."
   menu: "Evler"
+  hover-list: "Evlerini göster"
+  hover-new: "Burada bu adla bir ev belirle"

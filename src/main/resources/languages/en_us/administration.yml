@@ -23,6 +23,10 @@ admin:
     restart: "<warn>These changes take effect after a restart: <items>"
     problem: "<muted>- <info><problem>"
     more: "<muted>... and <count> more"
+    confirm-rollback: "<warn>Go back to the configuration from before the last reload?"
+    hover-validate: "Check every config and language file without applying anything"
+    hover-status: "Show when the last reload ran and what waits for a restart"
+    hover-rollback: "Go back to the configuration from before the last reload"
   module:
     unknown: "<error>There is no module called <module>."
     not-enabled: "<error>Module <module> is not enabled."

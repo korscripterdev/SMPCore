@@ -33,3 +33,5 @@ home:
   option-delete: "Löschen"
   confirm-delete: "Das Zuhause <home> löschen? Das kann nicht rückgängig gemacht werden."
   menu: "Zuhause"
+  hover-list: "Deine Zuhause anzeigen"
+  hover-new: "Hier ein Zuhause mit diesem Namen setzen"

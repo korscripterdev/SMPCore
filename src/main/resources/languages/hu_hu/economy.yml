@@ -25,3 +25,7 @@ economy:
   admin-set: "<success><player> egyenlege beállítva: <amount> (korábban <balance>)."
   admin-insufficient: "<error><player> egyenlege csak <balance>."
   menu: "Egyenleg"
+  confirm-give: "<warn>Adsz <amount> összeget <player> játékosnak?"
+  confirm-take: "<warn>Elveszel <amount> összeget <player> játékostól?"
+  confirm-set: "<warn><player> egyenlegét <amount> összegre állítod?"
+  confirm-reset: "<warn><player> egyenlegét visszaállítod a kezdő <amount> összegre?"
