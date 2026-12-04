@@ -4,6 +4,7 @@ import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.feature.administration.AdministrationModule;
 import team.korscripterdev.smpcore.feature.chat.ChatModule;
 import team.korscripterdev.smpcore.feature.economy.EconomyModule;
+import team.korscripterdev.smpcore.feature.friends.FriendModule;
 import team.korscripterdev.smpcore.feature.teleport.TeleportModule;
 import team.korscripterdev.smpcore.feature.home.HomeModule;
 import team.korscripterdev.smpcore.lifecycle.ReloadService;
@@ -25,6 +26,7 @@ final class Modules {
                 new EconomyModule(core),
                 new TeleportModule(core),
                 new HomeModule(core),
-                new ChatModule(core));
+                new ChatModule(core),
+                new FriendModule(core));
     }
 }

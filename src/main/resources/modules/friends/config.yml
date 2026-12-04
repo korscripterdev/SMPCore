@@ -1,0 +1,10 @@
+# Friends settings.
+
+# Friends a player may have without a smpcore.friends.limit.<n> permission. Range 0 to 10000.
+default-limit: 50
+# Open requests one player may have sent at the same time.
+max-outgoing-requests: 20
+# Tell friends when a player joins or leaves (each player can turn this off with /friend notify).
+join-notices: true
+# Show "x of y friends online" when joining.
+login-summary: true
