@@ -1,0 +1,13 @@
+feature:
+  welcome:
+    join-message: "Pesan masuk yang diterjemahkan"
+    quit-message: "Pesan keluar yang diterjemahkan"
+    localized-messages: "Setiap pemain membaca pesan masuk dan keluar dalam bahasanya sendiri"
+    first-join-broadcast: "Umumkan pemain yang masuk untuk pertama kali"
+    first-join-number: "Tampilkan nomor pemain baru"
+    starter-kit: "Beri pemain baru kit pemula yang bisa diatur"
+    starter-kit-once: "Kit pemula hanya diberikan sekali per pemain"
+    starter-money: "Beri pemain baru uang awal"
+    motd: "Pesan hari ini saat masuk dan dengan /motd"
+    welcome-back: "Sapa pemain yang kembali setelah lama absen"
+    silent: "Masuk dan keluar tanpa pesan"

@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "Pesan kematian kustom"
+    localized: "Setiap pemain membaca pesan kematian dalam bahasanya sendiri"
+    player-kill: "Pesan untuk pemain yang dibunuh pemain"
+    projectile-kill: "Pesan untuk pemain yang ditembak pemain"
+    mob-kill: "Pesan untuk pemain yang dibunuh mob"
+    cause-messages: "Pesan untuk jatuh, lava, tenggelam, dan penyebab lain"
+    weapon: "Tampilkan senjata pembunuh beserta deskripsinya"
+    killer-health: "Tampilkan sisa hati pembunuh"
+    radius: "Tampilkan pesan kematian hanya di dekat"
+    stats: "Pembunuhan, kematian, dan rasio K/D per pemain"
+    log: "Daftar pembunuhan dan kematian terbaru seorang pemain"
+    top: "Daftar pemain dengan pembunuhan terbanyak"
+    streaks: "Umumkan rentetan pembunuhan"
+    best-streak: "Ingat rentetan pembunuhan terbaik setiap pemain"
+    anti-farm: "Membunuh pemain yang sama berulang dalam waktu singkat tidak dihitung"

@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "Menu suratmu"
+    send: "Kirim surat tertulis"
+    offline: "Surat sampai ke pemain yang offline"
+    items: "Lampirkan item lewat layar peti"
+    items-returned: "Item kembali jika surat tidak bisa dikirim"
+    claim: "Ambil item yang terlampir di surat"
+    claim-partial: "Item yang tidak muat tetap di surat"
+    delete: "Hapus surat tanpa item"
+    clear: "Hapus semua surat yang sudah dibaca tanpa item"
+    sendall: "Kirim surat ke setiap pemain"
+    join-notice: "Beri tahu pemain tentang surat baru saat masuk"
+    inbox-limit: "Batasi jumlah surat yang bisa disimpan satu pemain"
+    length-limit: "Batasi panjang surat"
+    menu-entry: "Tombol surat di menu"

@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>Selamat datang di server, <player>! <muted>(pemain #<number>)"
+  kit: "<success>Kamu menerima kit pemula."
+  money: "<success>Kamu menerima <amount> untuk memulai."
+  back: "<info>Selamat datang kembali! Kamu pergi selama <time>."
+  motd: "<accent>Selamat datang, <player>!\n<info><online>/<max> pemain online.\n<muted>Tekan ESC untuk menu, atau ketik /sc menu."
