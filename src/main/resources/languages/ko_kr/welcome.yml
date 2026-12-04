@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent><player> 님, 서버에 오신 것을 환영합니다! <muted>(<number>번째 플레이어)"
+  kit: "<success>시작 아이템을 받았습니다."
+  money: "<success>시작 자금으로 <amount>을(를) 받았습니다."
+  back: "<info>다시 오신 것을 환영합니다! <time> 동안 자리를 비우셨습니다."
+  motd: "<accent><player> 님, 환영합니다!\n<info>접속 중: <online>/<max>명\n<muted>ESC를 누르거나 /sc menu를 입력하면 메뉴가 열립니다."

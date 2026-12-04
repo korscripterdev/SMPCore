@@ -1,0 +1,17 @@
+feature:
+  killlog:
+    messages: "사용자 지정 사망 메시지"
+    localized: "각 플레이어가 자기 언어로 사망 메시지를 읽음"
+    player-kill: "플레이어에게 처치당했을 때의 메시지"
+    projectile-kill: "플레이어에게 저격당했을 때의 메시지"
+    mob-kill: "몹에게 죽었을 때의 메시지"
+    cause-messages: "낙하, 용암, 익사 등 원인별 메시지"
+    weapon: "처치한 사람의 무기를 툴팁과 함께 표시"
+    killer-health: "처치한 사람의 남은 체력 표시"
+    radius: "가까운 곳에만 사망 메시지 표시"
+    stats: "플레이어별 처치, 사망, K/D"
+    log: "플레이어의 최근 처치와 사망 기록"
+    top: "처치가 가장 많은 플레이어 순위"
+    streaks: "연속 처치 공지"
+    best-streak: "플레이어별 최고 연속 처치 기록"
+    anti-farm: "정해진 시간 안에 같은 플레이어를 다시 처치하면 집계하지 않음"

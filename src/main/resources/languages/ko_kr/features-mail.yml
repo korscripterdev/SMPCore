@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "내 우편 메뉴"
+    send: "글 우편 보내기"
+    offline: "오프라인 플레이어에게도 우편 전달"
+    items: "상자 화면으로 아이템 첨부"
+    items-returned: "우편을 보낼 수 없으면 아이템을 돌려줌"
+    claim: "우편에 첨부된 아이템 받기"
+    claim-partial: "인벤토리에 들어가지 않은 아이템은 우편에 남음"
+    delete: "아이템이 없는 우편 삭제"
+    clear: "아이템이 없는 읽은 우편 모두 삭제"
+    sendall: "모든 플레이어에게 우편 보내기"
+    join-notice: "접속할 때 새 우편 알림"
+    inbox-limit: "플레이어별 우편 보관 개수 제한"
+    length-limit: "우편 길이 제한"
+    menu-entry: "메뉴의 우편 버튼"
