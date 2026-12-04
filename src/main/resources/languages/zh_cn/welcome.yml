@@ -1,0 +1,8 @@
+welcome:
+  join: "<muted>+ <player>"
+  quit: "<muted>- <player>"
+  first-join: "<accent>欢迎 <player> 来到服务器！<muted>(第 <number> 位玩家)"
+  kit: "<success>你获得了新手礼包。"
+  money: "<success>你获得了 <amount> 作为启动资金。"
+  back: "<info>欢迎回来！你离开了 <time>。"
+  motd: "<accent>欢迎，<player>！\n<info>在线玩家 <online>/<max>。\n<muted>按 ESC 打开菜单，或输入 /sc menu。"

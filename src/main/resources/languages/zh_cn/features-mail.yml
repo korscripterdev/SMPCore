@@ -1,0 +1,16 @@
+feature:
+  mail:
+    inbox: "你的邮件菜单"
+    send: "发送文字邮件"
+    offline: "离线玩家也能收到邮件"
+    items: "通过箱子界面附加物品"
+    items-returned: "邮件无法发送时物品会退还"
+    claim: "从邮件中领取附带的物品"
+    claim-partial: "放不下的物品留在邮件中"
+    delete: "删除不带物品的邮件"
+    clear: "删除所有不带物品的已读邮件"
+    sendall: "向所有玩家发送邮件"
+    join-notice: "玩家加入时提醒新邮件"
+    inbox-limit: "限制每位玩家可保存的邮件数量"
+    length-limit: "限制邮件长度"
+    menu-entry: "菜单中的邮件按钮"
