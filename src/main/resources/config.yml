@@ -27,13 +27,15 @@ esc-menu:
   enabled: true
   # Also list the menu under the client's quick actions key. Requires a restart.
   quick-actions: true
-  # button: one button that opens the full personal menu, in each player's language with only what they may use.
-  # list: the menu entries straight away (homes, friends, chat, ...), in the server language and the same for
-  # every player, plus a button for the full menu. Requires a restart.
-  style: button
+  # menu: the pause screen entry is the menu itself (homes, friends, chat, ...), labelled in the server language.
+  # Every player sees the same buttons; one a player cannot use says so when clicked.
+  # button: one button that opens the personal menu in each player's language. Requires a restart.
+  style: menu
+  # Show the Administration button in the menu style. Only staff can open it. Requires a restart.
+  admin-button: true
   # Title of the pause screen entry (MiniMessage). Requires a restart.
   title: "Server Menu"
-  # Text of the full menu button (MiniMessage). Empty uses "Full menu" from the server language. Requires a restart.
+  # Text of the single button in the button style (MiniMessage). Empty uses "Full menu" from the server language.
   button: ""
 
 dialogs:

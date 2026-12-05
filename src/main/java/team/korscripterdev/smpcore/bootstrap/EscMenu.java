@@ -16,9 +16,9 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 /**
- * The entries listed straight in the pause-screen dialog. That dialog is registered once at startup and is the
- * same for every player, so it lists the player menu entries known in advance; clicking one asks the server,
- * which checks the feature and the player's permission again before opening it.
+ * The menu shown straight in the pause-screen dialog: the entries of the personal menu and the administration
+ * button. That dialog is registered once at startup and is the same for every player, so the entries are known in
+ * advance; clicking one asks the server, which checks the feature and the player's permission before opening it.
  */
 public final class EscMenu {
 
@@ -41,6 +41,9 @@ public final class EscMenu {
             new Item("language", "administration", "administration.language-select", "admin.menu.language"),
             new Item("buttons", "administration", "administration.chat-buttons", "interactive.dialog-title"));
 
+    /** Opens the administration section of the personal menu; only staff get past the server's check. */
+    public static final Item ADMIN = new Item("admin", "administration", "administration.admin-menu", "menu.admin");
+
     private static final String OPEN_PREFIX = "open/";
 
     private EscMenu() {
@@ -56,7 +59,8 @@ public final class EscMenu {
             return Optional.empty();
         }
         String id = key.value().substring(OPEN_PREFIX.length());
-        return ITEMS.stream().anyMatch(item -> item.id().equals(id)) ? Optional.of(id) : Optional.empty();
+        boolean known = id.equals(ADMIN.id()) || ITEMS.stream().anyMatch(item -> item.id().equals(id));
+        return known ? Optional.of(id) : Optional.empty();
     }
 
     /**

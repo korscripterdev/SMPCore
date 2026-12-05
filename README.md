@@ -38,15 +38,15 @@ Command reference: [docs/commands.md](docs/commands.md). Configuration: [docs/co
 
 ## The ESC menu
 
-**Server Menu** on the pause screen (or the quick actions key) shows one **Full menu** button that opens the
-personal menu, also reachable with `/sc menu`. The personal menu is in the player's own language and only shows
-what they have permission for; staff see an extra administration section. Minecraft opens pause screen entries
-on the client without telling the server, so this one click cannot be skipped.
+**Server Menu** on the pause screen (or the quick actions key) is the menu itself: homes, friends, chat channels,
+mail, balance, teleport requests, warps, teleport settings, language, chat buttons and Administration open with
+one click. The pause screen dialog is built when the server starts, so its labels are in the server language and
+every player sees the same buttons; the server checks each click, so a button a player cannot use says so, and
+Administration only opens for staff. Entries of modules or features switched off at startup are left out.
 
-With `esc-menu.style: list` the pause screen entry lists the menu entries straight away instead (homes,
-friends, chat channels, mail, balance, teleport requests, warps, teleport settings, language, chat buttons and
-Full menu). That list is fixed at startup: it is in the server language, the same for every player, and an
-entry a player cannot use says so when clicked.
+`/sc menu` opens the same menu in the player's own language with only what they may use. Set
+`esc-menu.admin-button: false` to hide Administration from the pause screen, or `esc-menu.style: button` for a
+single button that opens `/sc menu` instead.
 
 ## Chat buttons
 

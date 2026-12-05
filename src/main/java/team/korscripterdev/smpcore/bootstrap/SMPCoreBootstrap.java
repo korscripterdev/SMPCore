@@ -29,11 +29,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Registers the static pause-screen dialog. Registry dialogs are the same for every player and the client opens
- * them without asking the server, so the server can only act once a button in the dialog is clicked. With
- * {@code esc-menu.style: button} (the default) the dialog holds one button that opens the full personal menu
- * ({@link #OPEN_MENU}); with {@code list} it lists the player menu entries known at startup (see {@link EscMenu})
- * in the server language. Each click asks the server, which checks the player's access again.
+ * Registers the static pause-screen dialog. With {@code esc-menu.style: menu} (the default) the dialog is the menu
+ * itself: the personal menu entries (see {@link EscMenu}) and the administration button, labelled in the server
+ * language. Registry dialogs are the same for every player, so each click asks the server, which checks the
+ * player's access before opening anything. With {@code button} the dialog holds one button that opens the
+ * personal menu ({@link #OPEN_MENU}).
  */
 public final class SMPCoreBootstrap implements PluginBootstrap {
 
@@ -51,9 +51,9 @@ public final class SMPCoreBootstrap implements PluginBootstrap {
         boolean quickActions = config.getBoolean("esc-menu.quick-actions", true);
         TypedKey<Dialog> key = TypedKey.create(RegistryKey.DIALOG, MENU_DIALOG);
         Map<String, String> messages = messages(context, config);
-        DialogType type = "list".equalsIgnoreCase(config.getString("esc-menu.style", "button"))
-                ? list(context, messages)
-                : DialogType.notice(fullMenuButton(config, messages, 200));
+        DialogType type = "button".equalsIgnoreCase(config.getString("esc-menu.style", "menu"))
+                ? DialogType.notice(fullMenuButton(config, messages, 200))
+                : menu(context, messages, config.getBoolean("esc-menu.admin-button", true));
 
         context.getLifecycleManager().registerEventHandler(RegistryEvents.DIALOG.compose().newHandler(event ->
                 event.registry().register(key, builder -> builder
@@ -98,17 +98,20 @@ public final class SMPCoreBootstrap implements PluginBootstrap {
         return ActionButton.builder(LABELS.deserialize(text)).width(width).action(DialogAction.customClick(OPEN_MENU, null)).build();
     }
 
-    /** One button per menu entry of an enabled module, then the full personal menu. */
-    private static DialogType list(BootstrapContext context, Map<String, String> messages) {
+    /** The menu itself: one button per entry of an enabled module, then Administration. */
+    private static DialogType menu(BootstrapContext context, Map<String, String> messages, boolean adminButton) {
         Path data = context.getDataDirectory();
+        List<EscMenu.Item> items = new ArrayList<>(EscMenu.visible(readConfig(data.resolve("modules.yml")),
+                readConfig(data.resolve("features.yml"))));
+        if (adminButton) {
+            items.add(EscMenu.ADMIN);
+        }
         List<ActionButton> buttons = new ArrayList<>();
-        for (EscMenu.Item item : EscMenu.visible(readConfig(data.resolve("modules.yml")), readConfig(data.resolve("features.yml")))) {
+        for (EscMenu.Item item : items) {
             String label = messages.getOrDefault(item.labelKey(), item.id());
             buttons.add(ActionButton.builder(LABELS.deserialize(label)).width(150)
                     .action(DialogAction.customClick(EscMenu.clickKey(item), null)).build());
         }
-        buttons.add(ActionButton.builder(LABELS.deserialize(messages.getOrDefault("menu.open-full", "Full menu"))).width(150)
-                .action(DialogAction.customClick(OPEN_MENU, null)).build());
         return DialogType.multiAction(buttons).columns(2).build();
     }
 

@@ -69,6 +69,14 @@ public final class MainMenu {
      * feature and the permission are checked here.
      */
     public void openEntry(Player player, String id) {
+        if (id.equals("admin")) {
+            if (visible(player, Section.ADMIN).isEmpty()) {
+                messages.send(player, "menu.unavailable");
+            } else {
+                open(player, Section.ADMIN);
+            }
+            return;
+        }
         Entry entry = entries.get(id);
         if (entry == null || !features.isActive(entry.feature()) || !permissions.has(player, entry.permission())) {
             messages.send(player, "menu.unavailable");

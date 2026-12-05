@@ -56,6 +56,18 @@ class EscMenuTest {
             assertNotNull(english.get(item.labelKey()), "no English label " + item.labelKey());
         }
         assertNotNull(english.get("menu.open-full"));
+        assertTrue(features.contains(EscMenu.ADMIN.feature()), "no feature " + EscMenu.ADMIN.feature());
+        assertNotNull(english.get(EscMenu.ADMIN.labelKey()));
+        // The pause screen is the menu itself, so a new personal menu entry must be added to EscMenu as well.
+        java.util.regex.Matcher player = java.util.regex.Pattern
+                .compile("new MainMenu\\.Entry\\(\"([a-z0-9-]+)\", MainMenu\\.Section\\.PLAYER").matcher(sources);
+        Set<String> listed = EscMenu.ITEMS.stream().map(EscMenu.Item::id).collect(Collectors.toSet());
+        int found = 0;
+        while (player.find()) {
+            found++;
+            assertTrue(listed.contains(player.group(1)), "personal menu entry missing from the pause screen: " + player.group(1));
+        }
+        assertEquals(EscMenu.ITEMS.size(), found);
     }
 
     @Test
@@ -78,6 +90,7 @@ class EscMenuTest {
         assertTrue(EscMenu.entryOf(Key.key("smpcore", "open/unknown")).isEmpty());
         assertTrue(EscMenu.entryOf(Key.key("other", "open/homes")).isEmpty());
         assertTrue(EscMenu.entryOf(SMPCoreBootstrap.OPEN_MENU).isEmpty());
+        assertEquals(Optional.of("admin"), EscMenu.entryOf(EscMenu.clickKey(EscMenu.ADMIN)));
     }
 
     @Test
