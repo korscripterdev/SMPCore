@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Tag <amount> fra <player>?"
   confirm-set: "<warn>Sæt saldoen for <player> til <amount>?"
   confirm-reset: "<warn>Nulstil saldoen for <player> til startbeløbet <amount>?"
+  vault:
+    policy: "<info>Vault-politik: <accent><policy></accent>, valuta: <accent><currency></accent>."
+    missing: "<muted>Vault er ikke installeret; økonomien kører selvstændigt."
+    none: "<warn>Vault er installeret, men ingen økonomi er registreret."
+    provider: "<info>Andre plugins bruger <accent><name></accent> fra <accent><plugin></accent> (prioritet <priority>)."

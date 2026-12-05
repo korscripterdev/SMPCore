@@ -50,7 +50,24 @@ YAML and JSON storage from the project brief are not written yet.
 
 ## Module settings at a glance
 
-- `modules/economy/config.yml`: currencies, starting and maximum balance, transfer fee, confirmation threshold
+- `modules/economy/config.yml`: currencies, starting and maximum balance, transfer fee, confirmation threshold,
+  and the `vault` section: `policy` (below), the `currency` other plugins see and its singular and plural names
+
+## Other plugins offering the same service
+
+Where SMPCore and another plugin can both provide something, a `policy` setting decides who does:
+
+| Policy | Effect |
+|---|---|
+| `AUTO` | SMPCore offers its service, behind any other plugin that offers one (Vault priority Low) |
+| `INTERNAL` | SMPCore's service, in front of every other one (Highest) |
+| `PREFER_INTERNAL` | SMPCore's service in front of plugins using the normal priority (High) |
+| `PREFER_EXTERNAL` | SMPCore's service only as a fallback (Lowest) |
+| `EXTERNAL` | Left to other plugins; SMPCore offers nothing |
+| `DISABLED` | No contact with the other plugin at all |
+
+Case and dashes do not matter (`prefer-internal` works). An unknown value is reported on reload and `AUTO` is
+used. The economy is offered through Vault this way; `/eco vault` shows which economy Vault hands out.
 - `modules/teleport/config.yml`: warmups, cooldowns and prices per teleport type, request timeout and limits,
   safe landing radius, random teleport worlds and range
 - `modules/home/config.yml`: default limit and name, default icon, blocked worlds

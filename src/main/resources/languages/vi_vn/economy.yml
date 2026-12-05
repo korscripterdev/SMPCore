@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Lấy <amount> của <player>?"
   confirm-set: "<warn>Đặt số dư của <player> thành <amount>?"
   confirm-reset: "<warn>Đặt lại số dư của <player> về mức ban đầu <amount>?"
+  vault:
+    policy: "<info>Chính sách Vault: <accent><policy></accent>, tiền tệ: <accent><currency></accent>."
+    missing: "<muted>Chưa cài Vault; hệ thống kinh tế tự hoạt động."
+    none: "<warn>Đã cài Vault nhưng chưa có hệ thống kinh tế nào được đăng ký."
+    provider: "<info>Các plugin khác dùng <accent><name></accent> của <accent><plugin></accent> (độ ưu tiên <priority>)."

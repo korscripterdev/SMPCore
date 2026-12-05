@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Да се вземат <amount> от <player>?"
   confirm-set: "<warn>Да се зададе балансът на <player> на <amount>?"
   confirm-reset: "<warn>Да се нулира балансът на <player> до началните <amount>?"
+  vault:
+    policy: "<info>Политика на Vault: <accent><policy></accent>, валута: <accent><currency></accent>."
+    missing: "<muted>Vault не е инсталиран; икономиката работи самостоятелно."
+    none: "<warn>Vault е инсталиран, но няма регистрирана икономика."
+    provider: "<info>Другите плъгини използват <accent><name></accent> от <accent><plugin></accent> (приоритет <priority>)."

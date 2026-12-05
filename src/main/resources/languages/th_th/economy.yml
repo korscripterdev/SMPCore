@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>หัก <amount> จาก <player> ไหม?"
   confirm-set: "<warn>ตั้งยอดเงินของ <player> เป็น <amount> ไหม?"
   confirm-reset: "<warn>รีเซ็ตยอดเงินของ <player> เป็นยอดเริ่มต้น <amount> ไหม?"
+  vault:
+    policy: "<info>นโยบาย Vault: <accent><policy></accent> สกุลเงิน: <accent><currency></accent>"
+    missing: "<muted>ไม่ได้ติดตั้ง Vault ระบบเศรษฐกิจทำงานด้วยตัวเอง"
+    none: "<warn>ติดตั้ง Vault แล้ว แต่ยังไม่มีระบบเศรษฐกิจที่ลงทะเบียนไว้"
+    provider: "<info>ปลั๊กอินอื่นใช้ <accent><name></accent> จาก <accent><plugin></accent> (ลำดับความสำคัญ <priority>)"

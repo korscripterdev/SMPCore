@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn><player> oyuncusundan <amount> alınsın mı?"
   confirm-set: "<warn><player> bakiyesi <amount> olarak ayarlansın mı?"
   confirm-reset: "<warn><player> bakiyesi başlangıç tutarı <amount> değerine sıfırlansın mı?"
+  vault:
+    policy: "<info>Vault politikası: <accent><policy></accent>, para birimi: <accent><currency></accent>."
+    missing: "<muted>Vault kurulu değil; ekonomi kendi başına çalışıyor."
+    none: "<warn>Vault kurulu, ancak kayıtlı bir ekonomi yok."
+    provider: "<info>Diğer eklentiler <accent><plugin></accent> tarafından sağlanan <accent><name></accent> ekonomisini kullanıyor (öncelik <priority>)."

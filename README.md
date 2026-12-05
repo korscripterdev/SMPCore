@@ -16,12 +16,16 @@ vanilla dialogs and chest screens, chat heads use the native player head text co
 
 SQLite is used for storage and is downloaded by Paper's library loader on first start.
 
+Vault is optional. When it is installed, other plugins (shops, jobs, ...) can use SMPCore's economy through it;
+`vault.policy` in `modules/economy/config.yml` decides whether SMPCore's economy or another economy plugin's
+comes first. Without Vault nothing changes.
+
 ## Modules
 
 | Module | What it does |
 |---|---|
 | administration | `/smpcore` (`/sc`): menu, help, version, player info, reload with validation and rollback, module and feature switches, languages, console-only super administrators |
-| economy | Balances with exact amounts, payments with fees and confirmation, rankings, transaction history, several currencies |
+| economy | Balances with exact amounts, payments with fees and confirmation, rankings, transaction history, several currencies, offered to other plugins through Vault when it is installed |
 | teleport | 38 teleport-request commands, spawn, warps, back, death back, random teleport, warmups, cooldowns, prices, safe landing |
 | home | Named homes with icons, public homes, visit counts, per-permission limits |
 | chat | Channels (global, local with range, trade, help, staff, player-made with passwords), player heads in chat, private messages, mentions, `[item]` and `[pos]`, filter, anti-spam, mutes, chat lock |

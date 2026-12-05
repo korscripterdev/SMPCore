@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Забрать <amount> у игрока <player>?"
   confirm-set: "<warn>Установить баланс игрока <player> на <amount>?"
   confirm-reset: "<warn>Сбросить баланс игрока <player> до начальных <amount>?"
+  vault:
+    policy: "<info>Политика Vault: <accent><policy></accent>, валюта: <accent><currency></accent>."
+    missing: "<muted>Vault не установлен; экономика работает самостоятельно."
+    none: "<warn>Vault установлен, но экономика в нём не зарегистрирована."
+    provider: "<info>Другие плагины используют <accent><name></accent> из <accent><plugin></accent> (приоритет <priority>)."

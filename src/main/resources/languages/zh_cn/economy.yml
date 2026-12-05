@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>从 <player> 扣除 <amount>？"
   confirm-set: "<warn>将 <player> 的余额设为 <amount>？"
   confirm-reset: "<warn>将 <player> 的余额重置为初始金额 <amount>？"
+  vault:
+    policy: "<info>Vault 策略：<accent><policy></accent>，货币：<accent><currency></accent>。"
+    missing: "<muted>未安装 Vault；经济系统独立运行。"
+    none: "<warn>已安装 Vault，但没有注册任何经济系统。"
+    provider: "<info>其他插件正在使用 <accent><plugin></accent> 提供的 <accent><name></accent>（优先级 <priority>）。"

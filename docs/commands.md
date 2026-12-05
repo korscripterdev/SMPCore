@@ -33,7 +33,8 @@ commands a player can use, and `/sc features export` writes the full feature ref
 | `/balancetop [currency] [page]` | `/baltop` | `smpcore.economy.top` |
 | `/transactions [player] [page]` | `/txs` | `smpcore.economy.history` |
 | `/currencies` | `/curs` | `smpcore.economy.currencies` |
-| `/economy <give\|take\|set\|reset> <player> [amount]` | `/eco` | `smpcore.economy.admin` |
+| `/economy <give\|take\|set\|reset> <player> [amount] [currency]` | `/eco` | `smpcore.economy.admin` |
+| `/economy vault` | `/eco v` | `smpcore.economy.admin.vault` |
 
 ## Teleport
 

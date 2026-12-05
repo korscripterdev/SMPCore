@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Να αφαιρεθούν <amount> από τον <player>;"
   confirm-set: "<warn>Να οριστεί το υπόλοιπο του <player> σε <amount>;"
   confirm-reset: "<warn>Να επανέλθει το υπόλοιπο του <player> στο αρχικό ποσό <amount>;"
+  vault:
+    policy: "<info>Πολιτική Vault: <accent><policy></accent>, νόμισμα: <accent><currency></accent>."
+    missing: "<muted>Το Vault δεν είναι εγκατεστημένο· η οικονομία λειτουργεί αυτόνομα."
+    none: "<warn>Το Vault είναι εγκατεστημένο, αλλά δεν έχει καταχωριστεί οικονομία."
+    provider: "<info>Τα άλλα plugins χρησιμοποιούν το <accent><name></accent> από το <accent><plugin></accent> (προτεραιότητα <priority>)."

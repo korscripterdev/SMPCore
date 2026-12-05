@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Ta <amount> från <player>?"
   confirm-set: "<warn>Sätt saldot för <player> till <amount>?"
   confirm-reset: "<warn>Återställ saldot för <player> till startbeloppet <amount>?"
+  vault:
+    policy: "<info>Vault-policy: <accent><policy></accent>, valuta: <accent><currency></accent>."
+    missing: "<muted>Vault är inte installerat; ekonomin fungerar på egen hand."
+    none: "<warn>Vault är installerat, men ingen ekonomi är registrerad."
+    provider: "<info>Andra plugins använder <accent><name></accent> från <accent><plugin></accent> (prioritet <priority>)."

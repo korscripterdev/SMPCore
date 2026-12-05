@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn><player> 님에게서 <amount>을(를) 회수할까요?"
   confirm-set: "<warn><player> 님의 잔액을 <amount>(으)로 설정할까요?"
   confirm-reset: "<warn><player> 님의 잔액을 시작 금액 <amount>(으)로 초기화할까요?"
+  vault:
+    policy: "<info>Vault 정책: <accent><policy></accent>, 재화: <accent><currency></accent>."
+    missing: "<muted>Vault가 설치되어 있지 않습니다. 경제는 자체적으로 작동합니다."
+    none: "<warn>Vault는 설치되어 있지만 등록된 경제가 없습니다."
+    provider: "<info>다른 플러그인은 <accent><plugin></accent>의 <accent><name></accent> 경제를 사용합니다 (우선순위 <priority>)."

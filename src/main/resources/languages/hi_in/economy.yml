@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn><player> से <amount> लें?"
   confirm-set: "<warn><player> का बैलेंस <amount> करें?"
   confirm-reset: "<warn><player> का बैलेंस शुरुआती <amount> पर रीसेट करें?"
+  vault:
+    policy: "<info>Vault नीति: <accent><policy></accent>, मुद्रा: <accent><currency></accent>।"
+    missing: "<muted>Vault इंस्टॉल नहीं है; अर्थव्यवस्था अपने आप चलती है।"
+    none: "<warn>Vault इंस्टॉल है, लेकिन उसमें कोई अर्थव्यवस्था दर्ज नहीं है।"
+    provider: "<info>दूसरे प्लगइन <accent><plugin></accent> की <accent><name></accent> अर्थव्यवस्था इस्तेमाल करते हैं (प्राथमिकता <priority>)।"

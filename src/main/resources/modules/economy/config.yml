@@ -27,3 +27,17 @@ transfer:
 balance-top:
   # Players per page, 3 to 20.
   page-size: 10
+
+vault:
+  # How SMPCore's economy is offered to other plugins through Vault, when Vault is installed. Applies on reload.
+  # AUTO: offered, but another economy plugin registered with Vault (EssentialsX, ...) stays in front.
+  # INTERNAL: offered in front of every other economy plugin.
+  # PREFER_INTERNAL: offered in front of economy plugins that use the normal priority.
+  # PREFER_EXTERNAL: only used when no other economy plugin is registered.
+  # EXTERNAL, DISABLED: not offered; SMPCore's own commands keep using SMPCore's economy.
+  policy: AUTO
+  # Currency other plugins see. Empty uses default-currency. Applies on reload.
+  currency: ""
+  # Names other plugins may show for the currency. Empty uses the currency id.
+  name-singular: ""
+  name-plural: ""

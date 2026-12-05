@@ -1,5 +1,6 @@
 package team.korscripterdev.smpcore.feature.economy;
 
+import team.korscripterdev.smpcore.integration.IntegrationPolicy;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -99,9 +100,9 @@ class EconomyTest {
 
     @Test
     void feeRoundsUp() {
-        EconomySettings settings = new EconomySettings(Map.of("coins", COINS), COINS, 1, 250, 0, 10, true);
+        EconomySettings settings = new EconomySettings(Map.of("coins", COINS), COINS, 1, 250, 0, 10, true, IntegrationPolicy.AUTO, COINS, "coin", "coins");
         assertEquals(25, settings.fee(1_000));
         assertEquals(1, settings.fee(1));
-        assertEquals(0, new EconomySettings(Map.of(), COINS, 1, 0, 0, 10, true).fee(1_000));
+        assertEquals(0, new EconomySettings(Map.of(), COINS, 1, 0, 0, 10, true, IntegrationPolicy.AUTO, COINS, "coin", "coins").fee(1_000));
     }
 }

@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Ambil <amount> dari <player>?"
   confirm-set: "<warn>Atur saldo <player> menjadi <amount>?"
   confirm-reset: "<warn>Kembalikan saldo <player> ke jumlah awal <amount>?"
+  vault:
+    policy: "<info>Kebijakan Vault: <accent><policy></accent>, mata uang: <accent><currency></accent>."
+    missing: "<muted>Vault tidak terpasang; ekonomi berjalan sendiri."
+    none: "<warn>Vault terpasang, tetapi tidak ada ekonomi yang terdaftar."
+    provider: "<info>Plugin lain memakai <accent><name></accent> dari <accent><plugin></accent> (prioritas <priority>)."

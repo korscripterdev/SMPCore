@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn><amount> van <player> afnemen?"
   confirm-set: "<warn>Saldo van <player> op <amount> zetten?"
   confirm-reset: "<warn>Saldo van <player> terugzetten naar het startbedrag <amount>?"
+  vault:
+    policy: "<info>Vault-beleid: <accent><policy></accent>, valuta: <accent><currency></accent>."
+    missing: "<muted>Vault is niet geïnstalleerd; de economie werkt zelfstandig."
+    none: "<warn>Vault is geïnstalleerd, maar er is geen economie geregistreerd."
+    provider: "<info>Andere plugins gebruiken <accent><name></accent> van <accent><plugin></accent> (prioriteit <priority>)."

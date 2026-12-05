@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Vzít <amount> hráči <player>?"
   confirm-set: "<warn>Nastavit zůstatek hráče <player> na <amount>?"
   confirm-reset: "<warn>Obnovit zůstatek hráče <player> na počáteční <amount>?"
+  vault:
+    policy: "<info>Zásada Vault: <accent><policy></accent>, měna: <accent><currency></accent>."
+    missing: "<muted>Vault není nainstalován; ekonomika funguje samostatně."
+    none: "<warn>Vault je nainstalován, ale není v něm registrována žádná ekonomika."
+    provider: "<info>Ostatní pluginy používají <accent><name></accent> z <accent><plugin></accent> (priorita <priority>)."

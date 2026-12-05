@@ -3,13 +3,15 @@ package team.korscripterdev.smpcore.feature.economy;
 import org.bukkit.configuration.ConfigurationSection;
 import team.korscripterdev.smpcore.api.economy.Currency;
 import team.korscripterdev.smpcore.configuration.SettingsReader;
+import team.korscripterdev.smpcore.integration.IntegrationPolicy;
 
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
 record EconomySettings(Map<String, Currency> currencies, Currency defaultCurrency, long minimumTransfer,
-                       int feeBasisPoints, long confirmAbove, int topPageSize, boolean offlineTransfers) {
+                       int feeBasisPoints, long confirmAbove, int topPageSize, boolean offlineTransfers,
+                       IntegrationPolicy vaultPolicy, Currency vaultCurrency, String vaultSingular, String vaultPlural) {
 
     private static final long DEFAULT_MAX = 1_000_000_000_000L;
 
@@ -38,12 +40,29 @@ record EconomySettings(Map<String, Currency> currencies, Currency defaultCurrenc
             def = currencies.values().iterator().next();
         }
         double feePercent = reader.decimal("transfer.fee-percent", 0, 0, 50);
+        String policyText = reader.string("vault.policy", "AUTO");
+        IntegrationPolicy policy = IntegrationPolicy.parse(policyText).orElseGet(() -> {
+            reader.problems().add("economy: vault.policy '" + policyText + "' is not one of AUTO, INTERNAL, EXTERNAL, "
+                    + "PREFER_INTERNAL, PREFER_EXTERNAL, DISABLED");
+            return IntegrationPolicy.AUTO;
+        });
+        String vaultId = reader.string("vault.currency", "").toLowerCase(Locale.ROOT);
+        Currency vaultCurrency = vaultId.isBlank() ? def : currencies.get(vaultId);
+        if (vaultCurrency == null) {
+            reader.problems().add("economy: vault.currency '" + vaultId + "' does not exist");
+            vaultCurrency = def;
+        }
+        String singular = reader.string("vault.name-singular", "");
+        String plural = reader.string("vault.name-plural", "");
         return new EconomySettings(currencies, def,
                 amount(reader, def, "transfer.minimum", 1),
                 (int) Math.round(feePercent * 100),
                 amount(reader, def, "transfer.confirm-above", 0),
                 reader.integer("balance-top.page-size", 10, 3, 20),
-                reader.bool("transfer.allow-offline-targets", true));
+                reader.bool("transfer.allow-offline-targets", true),
+                policy, vaultCurrency,
+                singular.isBlank() ? vaultCurrency.id() : singular,
+                plural.isBlank() ? vaultCurrency.id() : plural);
     }
 
     /** Reads an amount written in major units (e.g. "12.50") and converts it to minor units. 0 is allowed. */

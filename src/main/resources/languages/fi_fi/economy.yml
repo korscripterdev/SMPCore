@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Otetaanko <amount> pelaajalta <player>?"
   confirm-set: "<warn>Asetetaanko pelaajan <player> saldoksi <amount>?"
   confirm-reset: "<warn>Palautetaanko pelaajan <player> saldo aloitussummaan <amount>?"
+  vault:
+    policy: "<info>Vault-käytäntö: <accent><policy></accent>, valuutta: <accent><currency></accent>."
+    missing: "<muted>Vaultia ei ole asennettu; talous toimii itsenäisesti."
+    none: "<warn>Vault on asennettu, mutta siihen ei ole rekisteröity taloutta."
+    provider: "<info>Muut lisäosat käyttävät taloutta <accent><name></accent> (<accent><plugin></accent>, prioriteetti <priority>)."

@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Iei <amount> de la <player>?"
   confirm-set: "<warn>Setezi soldul lui <player> la <amount>?"
   confirm-reset: "<warn>Resetezi soldul lui <player> la suma inițială de <amount>?"
+  vault:
+    policy: "<info>Politica Vault: <accent><policy></accent>, monedă: <accent><currency></accent>."
+    missing: "<muted>Vault nu este instalat; economia funcționează singură."
+    none: "<warn>Vault este instalat, dar nu este înregistrată nicio economie."
+    provider: "<info>Celelalte pluginuri folosesc <accent><name></accent> de la <accent><plugin></accent> (prioritate <priority>)."

@@ -35,6 +35,10 @@ Not yet tested on a running server.
   leaves a player's pause screen out of date, they are told once to reconnect
 - `/sc interactive`: a dialog and commands for staff to change the chat button settings in game, with
   validation before saving, comments in `config.yml` kept and undo through `/sc reload rollback`
+- The economy is offered to other plugins through Vault when Vault is installed, also when Vault starts after
+  SMPCore. `vault.policy` (AUTO, INTERNAL, PREFER_INTERNAL, PREFER_EXTERNAL, EXTERNAL, DISABLED) decides whether
+  SMPCore's economy or another plugin's comes first; amounts finer than the currency are rounded so that rounding
+  never creates money. `/eco vault` shows which economy Vault hands out
 - Confirmation in chat (`/sc confirm`, `/sc cancel`) before deleting homes, clearing mail, admin balance
   changes, resetting teleport settings, config rollback and turning off modules or features
 

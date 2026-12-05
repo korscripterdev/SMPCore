@@ -2,7 +2,13 @@ package team.korscripterdev.smpcore.feature.economy;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import org.bukkit.Bukkit;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.server.PluginDisableEvent;
+import org.bukkit.event.server.PluginEnableEvent;
 import org.bukkit.permissions.PermissionDefault;
+import org.bukkit.plugin.ServicePriority;
 import team.korscripterdev.smpcore.api.economy.Currency;
 import team.korscripterdev.smpcore.api.economy.Economy;
 import team.korscripterdev.smpcore.command.SubcommandRouter;
@@ -14,6 +20,7 @@ import team.korscripterdev.smpcore.module.SmpModule;
 import team.korscripterdev.smpcore.storage.Migration;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * SMPCore's built-in economy: multiple currencies, balances, transfers with optional fees, rankings and a
@@ -27,6 +34,7 @@ public final class EconomyModule implements SmpModule {
     private final SMPCore core;
     private volatile EconomyService service;
     private volatile EconomySettings settings;
+    private Runnable vaultDisconnect;
 
     public EconomyModule(SMPCore core) {
         this.core = core;
@@ -67,6 +75,7 @@ public final class EconomyModule implements SmpModule {
                         ? List.copyOf(core.players().names()) : List.of());
         d.command("currencies", "curs").feature("currencies").permission(P + "currencies").handler(commands::currencies);
         SubcommandRouter admin = new SubcommandRouter()
+                .route("vault", List.of("v"), P + "admin.vault", "", call -> vaultStatus(call), call -> List.of())
                 .route("give", List.of("add"), P + "admin.give", "{player} {amount} [{currency}]", call -> commands.admin("give", call), call -> List.of())
                 .route("take", List.of("remove"), P + "admin.take", "{player} {amount} [{currency}]", call -> commands.admin("take", call), call -> List.of())
                 .route("set", List.of(), P + "admin.set", "{player} {amount} [{currency}]", call -> commands.admin("set", call), call -> List.of())
@@ -106,6 +115,12 @@ public final class EconomyModule implements SmpModule {
         d.feature("admin-reset").permission(P + "admin.set").command("economy");
         d.feature("menu-entry").permission(P + "balance").gui("dialog:menu");
         d.feature("api").integration("team.korscripterdev.smpcore.api.economy.Economy");
+        d.feature("vault-provider").integration("Vault").setting("vault.policy");
+        d.feature("vault-policy").integration("Vault").setting("vault.policy").unitTested();
+        d.feature("vault-currency").integration("Vault").setting("vault.currency");
+        d.feature("vault-safe-rounding").integration("Vault").unitTested();
+        d.feature("vault-late-start").integration("Vault");
+        d.feature("vault-status").permission(P + "admin.vault").command("economy").integration("Vault");
 
         d.permission(P + "balance", PermissionDefault.TRUE, "balance");
         d.permission(P + "balance.others", PermissionDefault.OP, "balance-others");
@@ -118,6 +133,7 @@ public final class EconomyModule implements SmpModule {
         d.permission(P + "admin.give", PermissionDefault.OP, "admin-give");
         d.permission(P + "admin.take", PermissionDefault.OP, "admin-take");
         d.permission(P + "admin.set", PermissionDefault.OP, "admin-set");
+        d.permission(P + "admin.vault", PermissionDefault.OP, "vault-status");
     }
 
     @Override
@@ -135,6 +151,67 @@ public final class EconomyModule implements SmpModule {
                                     Placeholder.unparsed("currency", currency.id()))))));
                 }));
         context.onClose(() -> core.mainMenu().remove("balance"));
+        connectVault();
+        context.listen(new Listener() {
+            // Vault started or stopped after SMPCore, for example by a plugin manager
+            @EventHandler
+            public void onEnable(PluginEnableEvent event) {
+                if (event.getPlugin().getName().equals("Vault")) {
+                    connectVault();
+                }
+            }
+
+            @EventHandler
+            public void onDisable(PluginDisableEvent event) {
+                if (event.getPlugin().getName().equals("Vault")) {
+                    disconnectVault();
+                }
+            }
+        });
+        context.onClose(this::disconnectVault);
+    }
+
+    /** Offers SMPCore's economy through Vault as the policy says, replacing an earlier registration. */
+    private synchronized void connectVault() {
+        disconnectVault();
+        Optional<ServicePriority> priority = settings.vaultPolicy().providerPriority();
+        if (priority.isEmpty() || !Bukkit.getPluginManager().isPluginEnabled("Vault")) {
+            return;
+        }
+        try {
+            vaultDisconnect = VaultHook.register(core.plugin(), service, core.database(), core.players(),
+                    () -> settings.vaultCurrency(), () -> new String[]{settings.vaultSingular(), settings.vaultPlural()},
+                    priority.get());
+        } catch (LinkageError | RuntimeException e) {
+            core.logger().warning("Could not offer the economy to Vault: " + e);
+        }
+    }
+
+    private synchronized void disconnectVault() {
+        if (vaultDisconnect != null) {
+            try {
+                vaultDisconnect.run();
+            } catch (LinkageError | RuntimeException ignored) {
+                // Vault is already gone
+            }
+            vaultDisconnect = null;
+        }
+    }
+
+    private void vaultStatus(team.korscripterdev.smpcore.command.CommandCall call) {
+        call.reply("economy.vault.policy", Placeholder.unparsed("policy", settings.vaultPolicy().name()),
+                Placeholder.unparsed("currency", settings.vaultCurrency().id()));
+        if (!Bukkit.getPluginManager().isPluginEnabled("Vault")) {
+            call.reply("economy.vault.missing");
+            return;
+        }
+        String[] active = VaultHook.activeProvider();
+        if (active == null) {
+            call.reply("economy.vault.none");
+        } else {
+            call.reply("economy.vault.provider", Placeholder.unparsed("name", active[0]),
+                    Placeholder.unparsed("plugin", active[1]), Placeholder.unparsed("priority", active[2]));
+        }
     }
 
     @Override
@@ -147,7 +224,11 @@ public final class EconomyModule implements SmpModule {
                         + " would change every stored balance; create a new currency instead");
             }
         }
+        boolean policyChanged = updated.vaultPolicy() != settings.vaultPolicy();
         settings = updated;
         service.configure(updated.currencies(), updated.defaultCurrency());
+        if (policyChanged) {
+            connectVault();
+        }
     }
 }

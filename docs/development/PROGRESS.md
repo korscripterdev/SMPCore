@@ -1,12 +1,12 @@
 # Progress record
 
-Last updated 2026-12-04. This file is the hand-off point between work sessions. It separates what exists from
+Last updated 2026-12-05. This file is the hand-off point between work sessions. It separates what exists from
 what the project brief asks for, and says how each part was checked.
 
 ## How things were checked
 
 - **Compiles** against `paper-api 26.2.build.135-stable` with Java 25.
-- **Unit tests** (`./gradlew test`, 98 tests) cover: locales, translation validation, style parsing, durations,
+- **Unit tests** (`./gradlew test`, 105 tests) cover: locales, translation validation, style parsing, durations,
   YAML merging, the database layer, command settings, module declarations (unique ids, short forms, feature
   descriptions), economy (parsing, formatting, transfers, overdraft, max balance, 400 concurrent transfers,
   fees), chat (filter, caps, duplicates, mentions, highlight, line format colours, config parsing, range,
@@ -19,10 +19,21 @@ what the project brief asks for, and says how each part was checked.
   every key back, comments of the bundled config.yml kept after a change, colours and click/hover tags in the
   format refused), the pause screen menu (registry slot keys, one slot per bundled language, the player's own
   language never left without a slot, tags pointed at one slot, a player's language before they have joined,
-  stored permission results surviving a database upgrade), and that every message key written in the code
+  stored permission results surviving a database upgrade), Vault amounts (deposits round down, withdrawals
+  round up, unusable amounts refused) and integration policies, and that every message key written in the code
   exists in English.
-- **Not tested on a server.** No Paper server has been run with this plugin yet. Every in-game behaviour
-  (events, dialogs, chest menus, teleports, chat rendering, boss bars, fake blocks) is unverified until then.
+- **Mostly not tested on a server.** A Paper 26.2 test server has been used for the pause screen menu (see
+  assumption 2) and the Vault bridge (below), with RCON and a protocol-level test client, never a real game
+  client. Every other in-game behaviour (events, dialogs, chest menus, teleports, chat rendering, boss bars, fake
+  blocks) is unverified.
+- **Vault bridge**, checked on the test server with a stand-in plugin named Vault built from VaultAPI 1.7.1 that
+  calls the registered economy: provider name, digits and currency names; balance by player and by name; a
+  deposit of 12.349 credited 12.34; a withdrawal of 0.001 charged 0.01; insufficient funds, negative and NaN
+  amounts and unknown names refused; banks reported as not implemented; `AUTO`, `EXTERNAL` and
+  `prefer-internal` applied by `/sc reload` (priority Low, unregistered, High); an unknown policy reported on
+  reload. Not checked: Vault starting after SMPCore (the plugin enable listener), and a second economy plugin
+  registered at the same time. The same test found `/eco give|take|set|reset` broken since the economy was
+  added (fixed; give, take, set and reset then worked over RCON).
   `/sc features stats` reports this honestly: 0 features are marked server tested.
 
 `TranslationFilesTest` checks all 32 bundled languages against `en_us`: same keys, same placeholders, valid
@@ -32,8 +43,8 @@ MiniMessage. It does not check wording. No translation has been reviewed by a na
 
 | | Count |
 |---|---|
-| Registered features | 313 (target in the brief: 10,000+) |
-| Marked unit tested | 28 |
+| Registered features | 319 (target in the brief: 10,000+) |
+| Marked unit tested | 30 |
 | Marked server tested | 0 |
 | Commands | 90 (each with full name and short form) |
 | Languages complete | 32 of 32 (keys and placeholders checked by test; wording not reviewed) |
@@ -77,9 +88,10 @@ See the README for what each does and `docs/commands.md` for commands.
 
 ## Not started (from the brief)
 
-Party/team/guild, TAB list, shops, auction house, orders, bounties, Vault bridge, Advanced InvSee, ShulkerZone,
+Party/team/guild, TAB list, shops, auction house, orders, bounties, Advanced InvSee, ShulkerZone,
 crates, lobby, Space dimension, protection/claims, quests, jobs, integrations with LuckPerms, PlaceholderAPI and
-WorldGuard (soft dependencies are declared, no code yet), MySQL/MariaDB/PostgreSQL storage, YAML/JSON storage,
+WorldGuard (soft dependencies are declared, no code yet), Vault permission and chat providers (only the economy is
+offered), MySQL/MariaDB/PostgreSQL storage, YAML/JSON storage,
 public developer API beyond the four service interfaces (`Economy`, `Teleports`, `CombatStatus`, `Friends`),
 generated docs for permissions.
 
@@ -87,6 +99,6 @@ generated docs for permissions.
 
 1. Run a Paper 26.2 test server and go through the assumptions above; mark features server tested only after
    checking them in game.
-2. Continue with the modules above, starting with Vault (other plugins expect it) and LuckPerms/PlaceholderAPI.
+2. Continue with the modules above, next LuckPerms and PlaceholderAPI (Vault economy is done).
 3. Have native speakers review the translations. Every new message key must be added to all 32 languages, or
    `TranslationFilesTest` fails.

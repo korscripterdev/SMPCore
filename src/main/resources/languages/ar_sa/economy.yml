@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>أخذ <amount> من <player>؟"
   confirm-set: "<warn>تعيين رصيد <player> إلى <amount>؟"
   confirm-reset: "<warn>إعادة رصيد <player> إلى المبلغ الابتدائي <amount>؟"
+  vault:
+    policy: "<info>سياسة Vault: <accent><policy></accent>، العملة: <accent><currency></accent>."
+    missing: "<muted>Vault غير مثبت؛ يعمل الاقتصاد بمفرده."
+    none: "<warn>Vault مثبت، لكن لا يوجد اقتصاد مسجّل فيه."
+    provider: "<info>تستخدم الإضافات الأخرى <accent><name></accent> من <accent><plugin></accent> (الأولوية <priority>)."

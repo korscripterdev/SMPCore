@@ -29,3 +29,8 @@ economy:
   confirm-take: "<warn>Elveszel <amount> összeget <player> játékostól?"
   confirm-set: "<warn><player> egyenlegét <amount> összegre állítod?"
   confirm-reset: "<warn><player> egyenlegét visszaállítod a kezdő <amount> összegre?"
+  vault:
+    policy: "<info>Vault-szabály: <accent><policy></accent>, pénznem: <accent><currency></accent>."
+    missing: "<muted>A Vault nincs telepítve; a gazdaság önállóan működik."
+    none: "<warn>A Vault telepítve van, de nincs regisztrált gazdaság."
+    provider: "<info>A többi plugin ezt használja: <accent><name></accent> (<accent><plugin></accent>, prioritás <priority>)."
