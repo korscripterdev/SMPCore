@@ -57,6 +57,8 @@ arg:
   setting: "הגדרה"
   value: "ערך"
   text: "טקסט"
+  guild: "גילדה"
+  tag: "תג"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

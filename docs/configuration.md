@@ -68,7 +68,7 @@ Where SMPCore and another plugin can both provide something, a `policy` setting 
 
 Case and dashes do not matter (`prefer-internal` works). An unknown value is reported on reload and `AUTO` is
 used. The economy is offered through Vault this way; `/eco vault` shows which economy Vault hands out.
-- `modules/teleport/config.yml`: warmups, cooldowns and prices per teleport type (also `party`), request timeout and limits,
+- `modules/teleport/config.yml`: warmups, cooldowns and prices per teleport type (also `party` and `guild`), request timeout and limits,
   safe landing radius, random teleport worlds and range
 - `modules/home/config.yml`: default limit and name, default icon, blocked worlds
 - `modules/chat/config.yml`: line format, channels (letter, colour, range, world, permission, auto-join,
@@ -78,6 +78,9 @@ used. The economy is offered through Vault this way; `/eco vault` shows which ec
 - `modules/party/config.yml`: default party size, invitation lifetime, how long members may stay offline before
   they leave, friendly fire in new parties, whether members may invite, creating a party on the first invitation,
   the summary when a member returns. Parties are kept in memory and end when the server stops
+- `modules/guild/config.yml`: name and tag length, description length, default guild size, price of founding a
+  guild, invitation lifetime, most allies, friendly fire in new guilds, protection between allies, join notices,
+  and `roles`: what officers and members may do. Guilds are kept in the database
 - `modules/combat/config.yml`: tag time, display, command policy, logout action, restrictions, safe zones and
   escape wall, PvP switch
 - `modules/mail/config.yml`: inbox size, message length, join notice

@@ -57,6 +57,8 @@ arg:
   setting: "การตั้งค่า"
   value: "ค่า"
   text: "ข้อความ"
+  guild: "กิลด์"
+  tag: "แท็ก"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

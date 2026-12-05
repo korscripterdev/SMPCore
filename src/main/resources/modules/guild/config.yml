@@ -1,0 +1,34 @@
+# Guild settings. Guilds are stored in the database and loaded when the module starts.
+
+# Length of guild names (letters, digits, underscores and spaces) and tags (letters and digits).
+name-length:
+  min: 3
+  max: 24
+tag-length:
+  min: 2
+  max: 6
+# Longest guild description. Range 0 to 500.
+description-length: 120
+
+# Members a guild may have when its owner has no smpcore.guild.members.<n> permission. Range 1 to 10000.
+default-members: 20
+# Price of creating a guild in the default currency of the economy module. "0" makes it free.
+create-cost: "0"
+# How long an invitation or an alliance request can be accepted. Range 10s to 1d.
+invite-expiry: 2m
+# Alliances one guild may have. Range 0 to 100; 0 turns alliances off.
+max-allies: 5
+
+# Whether members can hurt each other in new guilds. Owners can change it with /guild pvp.
+friendly-fire: false
+# Members of allied guilds cannot hurt each other.
+protect-allies: true
+# Tell online members when someone of the guild joins or leaves the server.
+join-notices: true
+
+# What officers and members may do. The owner may do everything.
+# Actions: invite, kick, promote, set-home, withdraw, description, ally, settings
+# (settings covers the name, tag, open and friendly fire switches).
+roles:
+  officer: [invite, kick, set-home, description]
+  member: []

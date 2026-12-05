@@ -57,6 +57,8 @@ arg:
   setting: "ustawienie"
   value: "wartość"
   text: "tekst"
+  guild: "gildia"
+  tag: "tag"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

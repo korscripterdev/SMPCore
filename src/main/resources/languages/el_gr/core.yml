@@ -57,6 +57,8 @@ arg:
   setting: "ρύθμιση"
   value: "τιμή"
   text: "κείμενο"
+  guild: "συντεχνία"
+  tag: "ετικέτα"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

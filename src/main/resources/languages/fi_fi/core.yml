@@ -57,6 +57,8 @@ arg:
   setting: "asetus"
   value: "arvo"
   text: "teksti"
+  guild: "kilta"
+  tag: "tunnus"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

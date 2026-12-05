@@ -57,6 +57,8 @@ arg:
   setting: "pengaturan"
   value: "nilai"
   text: "teks"
+  guild: "guild"
+  tag: "tag"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

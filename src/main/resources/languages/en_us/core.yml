@@ -57,6 +57,8 @@ arg:
   setting: "setting"
   value: "value"
   text: "text"
+  guild: "guild"
+  tag: "tag"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

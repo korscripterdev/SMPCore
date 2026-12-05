@@ -57,6 +57,8 @@ arg:
   setting: "настройка"
   value: "стойност"
   text: "текст"
+  guild: "гилдия"
+  tag: "етикет"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

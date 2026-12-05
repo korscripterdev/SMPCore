@@ -57,6 +57,8 @@ arg:
   setting: "cài đặt"
   value: "giá trị"
   text: "văn bản"
+  guild: "bang hội"
+  tag: "thẻ"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

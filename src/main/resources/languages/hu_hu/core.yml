@@ -57,6 +57,8 @@ arg:
   setting: "beállítás"
   value: "érték"
   text: "szöveg"
+  guild: "céh"
+  tag: "címke"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

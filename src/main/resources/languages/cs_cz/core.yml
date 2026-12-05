@@ -57,6 +57,8 @@ arg:
   setting: "nastavení"
   value: "hodnota"
   text: "text"
+  guild: "cech"
+  tag: "značka"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

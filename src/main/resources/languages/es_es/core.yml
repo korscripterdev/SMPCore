@@ -57,6 +57,8 @@ arg:
   setting: "ajuste"
   value: "valor"
   text: "texto"
+  guild: "gremio"
+  tag: "etiqueta"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

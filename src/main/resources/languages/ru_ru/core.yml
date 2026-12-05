@@ -57,6 +57,8 @@ arg:
   setting: "настройка"
   value: "значение"
   text: "текст"
+  guild: "гильдия"
+  tag: "тег"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

@@ -57,6 +57,8 @@ arg:
   setting: "ayar"
   value: "değer"
   text: "metin"
+  guild: "lonca"
+  tag: "etiket"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

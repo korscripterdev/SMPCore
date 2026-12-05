@@ -21,6 +21,11 @@ Not yet tested on a running server.
   removing members, friendly fire switch, party chat, teleporting to members through the shared teleport rules,
   a member menu, removal of members offline longer than `offline-grace`, party size per permission and a
   `Parties` API for other plugins
+- Guilds, kept in the database: a name and a tag, an owner, officers and members whose rights are set in the
+  configuration, invitations with buttons or open joining, a shared home through the teleport rules, a bank in the
+  default currency paid out to the owner on disbanding, alliances formed by both sides, guild and ally chat,
+  friendly fire and ally protection, rankings by members or bank, a member menu, guild size per permission and a
+  `Guilds` API for other plugins
 - Combat tagging with six command policies, logout punishment, movement restrictions, safe zones, escape wall
   and a personal PvP switch
 - Mail with attached items
@@ -43,7 +48,7 @@ Not yet tested on a running server.
   SMPCore. `vault.policy` (AUTO, INTERNAL, PREFER_INTERNAL, PREFER_EXTERNAL, EXTERNAL, DISABLED) decides whether
   SMPCore's economy or another plugin's comes first; amounts finer than the currency are rounded so that rounding
   never creates money. `/eco vault` shows which economy Vault hands out
-- Placeholders: 43 values from the economy, combat, chat, friends, party, kill log, mail, home and teleport modules,
+- Placeholders: 49 values from the economy, combat, chat, friends, party, guild, kill log, mail, home and teleport modules,
   offered to PlaceholderAPI as `%smpcore_<name>%` (also when it starts after SMPCore), with arguments such as a
   currency or a rank. Database values are kept for a short time so placeholders answer at once.
   `/placeholders` (`/phs`) lists them with your own values, fills them in for any player and shows whether

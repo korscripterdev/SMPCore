@@ -57,6 +57,8 @@ arg:
   setting: "設定"
   value: "値"
   text: "テキスト"
+  guild: "ギルド"
+  tag: "タグ"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

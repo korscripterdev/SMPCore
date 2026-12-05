@@ -47,6 +47,12 @@ Arguments follow the name after an underscore: `%smpcore_economy_balance_gems%` 
 | `party_size` | Members of the party | | |
 | `party_online` | Members of the party who are online | | |
 | `party_members` | Names of the members, comma separated, leader first | | |
+| `guild_name` | The guild's name | | |
+| `guild_tag` | The guild's tag | | |
+| `guild_role` | The player's rank in the guild, in their language while online (`owner`, `officer`, `member` otherwise) | | |
+| `guild_members` | Members of the guild | | |
+| `guild_online` | Members of the guild who are online | | |
+| `guild_bank` | Money in the guild bank | | |
 | `killlog_kills` | Kills | | db |
 | `killlog_deaths` | Deaths | | db |
 | `killlog_best_streak` | Best kill streak | | db |

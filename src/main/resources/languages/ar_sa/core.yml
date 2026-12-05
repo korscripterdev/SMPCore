@@ -57,6 +57,8 @@ arg:
   setting: "إعداد"
   value: "قيمة"
   text: "نص"
+  guild: "نقابة"
+  tag: "وسم"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

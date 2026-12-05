@@ -57,6 +57,8 @@ arg:
   setting: "instelling"
   value: "waarde"
   text: "tekst"
+  guild: "gilde"
+  tag: "tag"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

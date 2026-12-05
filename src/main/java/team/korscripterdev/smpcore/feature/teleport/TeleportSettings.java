@@ -31,7 +31,7 @@ record TeleportSettings(
         Set<String> disabledWorlds,
         int historyLimit) {
 
-    static final List<String> CATEGORIES = List.of("tpa", "home", "warp", "spawn", "back", "rtp", "friend", "party");
+    static final List<String> CATEGORIES = List.of("tpa", "home", "warp", "spawn", "back", "rtp", "friend", "party", "guild");
 
     static TeleportSettings read(SettingsReader r) {
         Map<String, Duration> cooldowns = new HashMap<>();

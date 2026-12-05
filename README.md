@@ -33,11 +33,12 @@ chat prefixes, and `prefixes.policy` in `modules/chat/config.yml` decides betwee
 | chat | Channels (global, local with range, trade, help, staff, player-made with passwords), player heads in chat, prefixes and suffixes from LuckPerms, Vault or SMPCore's own list, private messages, mentions, `[item]` and `[pos]`, filter, anti-spam, mutes, chat lock |
 | friends | Friend requests, favourites, join notices, friend chat, friends menu |
 | party | Parties with invitations, open parties, a leader who can remove members and hand over, friendly fire switch, party chat, teleporting to members, member menu |
+| guild | Guilds kept in the database: name and tag, owner, officers and members with configurable rights, invitations or open joining, a shared home, a bank in the default currency, alliances, guild and ally chat, friendly fire and ally protection, rankings, member menu |
 | combat | Combat tag, command rules (blacklist, whitelist, block all, allow all, permission, custom), logout punishment, safe zones with an escape wall that fades red → orange → yellow → clear, personal PvP switch |
 | mail | Mail to online and offline players with items attached; items are never deleted by the mail system |
 | welcome | Join and leave messages in each reader's language, one-time starter kit, MOTD, welcome back |
 | killlog | Death messages in each reader's language, weapon and health, kill stats, streaks, anti-farming |
-| placeholders | 43 placeholders from the other modules (balance, kill stats, combat, mail, ...) for PlaceholderAPI as `%smpcore_<name>%`, and `/placeholders` to list and try them |
+| placeholders | 49 placeholders from the other modules (balance, kill stats, combat, mail, ...) for PlaceholderAPI as `%smpcore_<name>%`, and `/placeholders` to list and try them |
 
 Every module can be switched off in `modules.yml` or with `/sc modules disable <module>`, and every feature in
 `features.yml` or with `/sc features disable <feature>`.
@@ -47,8 +48,8 @@ Placeholders: [docs/placeholders.md](docs/placeholders.md).
 
 ## The ESC menu
 
-**Server Menu** on the pause screen (or the quick actions key) is the menu itself: homes, friends, party, chat
-channels, mail, balance, teleport requests, warps, teleport settings, language, chat buttons and Administration open with
+**Server Menu** on the pause screen (or the quick actions key) is the menu itself: homes, friends, party, guild,
+chat channels, mail, balance, teleport requests, warps, teleport settings, language, chat buttons and Administration open with
 one click. Each player sees it in their own language (the one chosen with `/sc language`, else their game
 language) with only the entries their permissions and the enabled modules allow. Changing language, with
 `/sc language` or in the game options, shows on the next ESC without reconnecting.

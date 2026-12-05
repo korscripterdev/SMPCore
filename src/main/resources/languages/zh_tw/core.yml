@@ -57,6 +57,8 @@ arg:
   setting: "設定"
   value: "值"
   text: "文字"
+  guild: "公會"
+  tag: "標籤"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

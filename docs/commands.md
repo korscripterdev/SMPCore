@@ -142,6 +142,28 @@ Home limits: `smpcore.home.limit.<n>` or `smpcore.home.limit.unlimited`.
 `/party` alone opens the member menu, `/party <player>` invites. Party size comes from `smpcore.party.size.<n>` of the
 leader (`smpcore.party.size.unlimited` for no limit), otherwise `default-size`.
 
+## Guild
+
+| Command | Short | Permission |
+|---|---|---|
+| `/guild create <tag> <name>` | `/gd cr` | `smpcore.guild.create` |
+| `/guild [invite\|accept\|deny\|leave\|kick\|promote\|demote\|transfer\|info\|members] [player\|guild]` | `/gd` | `smpcore.guild.use` |
+| `/guild join <guild>` | `/gd jn` | `smpcore.guild.join` |
+| `/guild disband [guild]` | `/gd db` | `smpcore.guild.use` (`smpcore.guild.admin.disband` for another guild) |
+| `/guild list [members\|bank] [page]` | `/gd ls` | `smpcore.guild.use` |
+| `/guild home` | `/gd hm` | `smpcore.guild.home` |
+| `/guild [sethome\|description\|rename\|tag\|open\|pvp]` | `/gd sh`, `ds`, `rn`, `tg`, `op`, `pv` | `smpcore.guild.use` and the rank's rights |
+| `/guild [bank\|deposit\|withdraw] [amount]` | `/gd bk`, `dp`, `wd` | `smpcore.guild.bank` |
+| `/guild [ally\|unally] <guild>` | `/gd al`, `ual` | `smpcore.guild.use` and the rank's rights |
+| `/guildchat <message>` | `/gc` | `smpcore.guild.chat` |
+| `/allychat <message>` | `/alc` | `smpcore.guild.allychat` |
+
+`/guild` alone opens the member menu. A guild is found by its name or tag. The owner may do everything; what
+officers and members may do (invite, kick, promote, set-home, withdraw, description, ally, settings) is set under
+`roles` in `modules/guild/config.yml`. Guild size comes from `smpcore.guild.members.<n>` of the owner
+(`smpcore.guild.members.unlimited` for no limit), otherwise `default-members`. An alliance forms when both guilds
+ask for it; disbanding pays the bank out to the owner.
+
 ## Combat
 
 | Command | Short | Permission |

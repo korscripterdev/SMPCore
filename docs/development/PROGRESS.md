@@ -6,7 +6,7 @@ what the project brief asks for, and says how each part was checked.
 ## How things were checked
 
 - **Compiles** against `paper-api 26.2.build.135-stable` with Java 25.
-- **Unit tests** (`./gradlew test`, 127 tests) cover: locales, translation validation, style parsing, durations,
+- **Unit tests** (`./gradlew test`, 135 tests) cover: locales, translation validation, style parsing, durations,
   YAML merging, the database layer, command settings, module declarations (unique ids, short forms, feature
   descriptions), economy (parsing, formatting, transfers, overdraft, max balance, 400 concurrent transfers,
   fees), chat (filter, caps, duplicates, mentions, highlight, line format colours, config parsing, range,
@@ -23,7 +23,9 @@ what the project brief asks for, and says how each part was checked.
   round up, unusable amounts refused), integration policies, placeholders (names with arguments, the longest
   name winning, switched-off features, failing sources, filling in text, cached database values read once and
   again after the refresh time, a failed read keeping the old value, short and plain number forms), chat prefixes (all six policies, the first own entry
-  the player has a permission for, settings, `&`, `&#rrggbb`, `§` and MiniMessage prefixes), and that every message key written in the code
+  the player has a permission for, settings, `&`, `&#rrggbb`, `§` and MiniMessage prefixes), guilds (name and tag
+  rules, invitations and the size limit, ranks, an owner leaving, rank rights from the settings, the bank never
+  going below zero, alliances, everything kept after a restart), and that every message key written in the code
   exists in English.
 - **Mostly not tested on a server.** A Paper 26.2 test server has been used for the pause screen menu (see
   assumption 2) and the Vault bridge (below), with RCON and a protocol-level test client, never a real game
@@ -59,6 +61,16 @@ what the project brief asks for, and says how each part was checked.
   arriving at the leader through the teleport module, and the five PlaceholderAPI values. Not checked: the
   member menu and its options dialog (the test client cannot click inventories), and a leader handover caused by
   the leader going offline.
+- **Guilds**, checked on the test server with two test clients: founding with a price taken through the economy,
+  invitation with buttons, accept, an invitation already open, promote and demote, guild chat to both members,
+  friendly fire (a `/damage ... by` hit cancelled between members, let through after `/guild pvp`), an officer
+  refused a withdrawal by the default rank rights, leaving, `/guild open` and joining an open guild, deposit and
+  withdrawal, `/guild home` starting the teleport warmup, a second guild, an alliance asked by one side and formed
+  by the other, ally chat to both guilds, ally protection cancelling a hit and `/guild unally` lifting it, the
+  ranking by bank, the six PlaceholderAPI values, and both guilds, the bank, the open setting and the members
+  read back after a server restart, also in Korean. Not checked: the member menu and its options dialog, the
+  confirmations for disband, kick and transfer (the test client cannot click dialogs), and the bank payout on
+  disbanding.
   `/sc features stats` reports this honestly: 0 features are marked server tested.
 
 `TranslationFilesTest` checks all 32 bundled languages against `en_us`: same keys, same placeholders, valid
@@ -68,16 +80,16 @@ MiniMessage. It does not check wording. No translation has been reviewed by a na
 
 | | Count |
 |---|---|
-| Registered features | 407 (target in the brief: 10,000+) |
-| Marked unit tested | 38 |
+| Registered features | 454 (target in the brief: 10,000+) |
+| Marked unit tested | 43 |
 | Marked server tested | 0 |
-| Commands | 94 (each with full name and short form) |
+| Commands | 97 (each with full name and short form) |
 | Languages complete | 32 of 32 (keys and placeholders checked by test; wording not reviewed) |
 
 ## Implemented modules
 
-administration, economy, teleport (incl. 38 TPA commands), home, chat, friends, party, combat, mail, welcome,
-killlog, placeholders.
+administration, economy, teleport (incl. 38 TPA commands), home, chat, friends, party, guild, combat, mail,
+welcome, killlog, placeholders.
 See the README for what each does and `docs/commands.md` for commands.
 
 ## Assumptions to verify on a server first
@@ -114,20 +126,20 @@ See the README for what each does and `docs/commands.md` for commands.
 
 ## Not started (from the brief)
 
-Teams, guilds and alliances (parties are done), TAB list, shops, auction house, orders, bounties, Advanced InvSee, ShulkerZone,
+Teams (parties and guilds with alliances are done), TAB list, shops, auction house, orders, bounties, Advanced InvSee, ShulkerZone,
 crates, lobby, Space dimension, protection/claims, quests, jobs, integrations with WorldGuard (soft dependency declared, no
 code yet), LuckPerms beyond chat prefixes (contexts, offline permission checks), MiniPlaceholders, reading other plugins' PlaceholderAPI placeholders in
 SMPCore's own messages, Vault permission and chat providers (only the economy is
 offered), MySQL/MariaDB/PostgreSQL storage, YAML/JSON storage,
-public developer API beyond the five service interfaces (`Economy`, `Teleports`, `CombatStatus`, `Friends`, `Parties`),
+public developer API beyond the six service interfaces (`Economy`, `Teleports`, `CombatStatus`, `Friends`, `Parties`, `Guilds`),
 generated docs for permissions.
 
 ## Next steps
 
 1. Run a Paper 26.2 test server and go through the assumptions above; mark features server tested only after
    checking them in game.
-2. Continue with the modules above, next guilds (stored in the database, with roles, a shared home and bank),
-   then teams and alliances. Parties, Vault economy, PlaceholderAPI placeholders and LuckPerms chat prefixes are
-   done.
+2. Continue with the modules above, next the TAB list (header, footer, sorting by group, guild tags), then
+   shops and the auction house. Parties, guilds with alliances, Vault economy, PlaceholderAPI placeholders and
+   LuckPerms chat prefixes are done.
 3. Have native speakers review the translations. Every new message key must be added to all 32 languages, or
    `TranslationFilesTest` fails.

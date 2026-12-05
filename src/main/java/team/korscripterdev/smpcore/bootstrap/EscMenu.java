@@ -38,6 +38,7 @@ public final class EscMenu {
             new Item("homes", "home", "home.menu-entry", "home.menu"),
             new Item("friends", "friends", "friends.menu-entry", "friends.menu"),
             new Item("party", "party", "party.menu-entry", "party.menu"),
+            new Item("guild", "guild", "guild.menu-entry", "guild.menu"),
             new Item("chat", "chat", "chat.menu-entry", "chat.menu"),
             new Item("mail", "mail", "mail.menu-entry", "mail.menu"),
             new Item("balance", "economy", "economy.menu-entry", "economy.menu"),

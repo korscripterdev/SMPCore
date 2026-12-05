@@ -57,6 +57,8 @@ arg:
   setting: "setare"
   value: "valoare"
   text: "text"
+  guild: "breaslă"
+  tag: "etichetă"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:

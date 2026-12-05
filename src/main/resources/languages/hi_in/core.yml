@@ -57,6 +57,8 @@ arg:
   setting: "सेटिंग"
   value: "मान"
   text: "टेक्स्ट"
+  guild: "गिल्ड"
+  tag: "टैग"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
