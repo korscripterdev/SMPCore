@@ -240,17 +240,22 @@ final class EconomyCommands {
         }
     }
 
-    void admin(CommandCall call) throws CommandFailure {
-        call.requireSize(2);
-        String action = call.arg(0).toLowerCase(Locale.ROOT);
-        KnownPlayer target = call.known(1);
-        Currency currency = call.size() > 3 ? currency(call.arg(3)) : economy().defaultCurrency();
+    /**
+     * One of the {@code /economy} admin actions. The router has already taken the action word off, so the
+     * player comes first, then the amount (except for reset), then the optional currency.
+     */
+    void admin(String action, CommandCall call) throws CommandFailure {
+        call.requireSize(1);
+        KnownPlayer target = call.known(0);
+        int currencyAt = action.equals("reset") ? 1 : 2;
+        Currency currency = call.size() > currencyAt ? currency(call.arg(currencyAt)) : economy().defaultCurrency();
         String actor = call.sender().getName();
         TagResolver player = Placeholder.unparsed("player", target.name());
         switch (action) {
-            case "give", "add" -> {
+            case "give" -> {
                 call.require(P + "admin.give");
-                long amount = amount(call, 2, currency);
+                call.requireSize(2);
+                long amount = amount(call, 1, currency);
                 if (!ui().confirmed(call, M, "economy.confirm-give", player, Placeholder.unparsed("amount", currency.format(amount)))) {
                     return;
                 }
@@ -258,9 +263,10 @@ final class EconomyCommands {
                         "economy.admin-given", player, Placeholder.unparsed("amount", currency.format(amount)),
                         Placeholder.unparsed("balance", currency.format(r.balance()))));
             }
-            case "take", "remove" -> {
+            case "take" -> {
                 call.require(P + "admin.take");
-                long amount = amount(call, 2, currency);
+                call.requireSize(2);
+                long amount = amount(call, 1, currency);
                 if (!ui().confirmed(call, M, "economy.confirm-take", player, Placeholder.unparsed("amount", currency.format(amount)))) {
                     return;
                 }
@@ -270,8 +276,8 @@ final class EconomyCommands {
             }
             case "set" -> {
                 call.require(P + "admin.set");
-                call.requireSize(3);
-                long amount = call.arg(2).equals("0") ? 0 : amount(call, 2, currency);
+                call.requireSize(2);
+                long amount = call.arg(1).equals("0") ? 0 : amount(call, 1, currency);
                 if (!ui().confirmed(call, M, "economy.confirm-set", player, Placeholder.unparsed("amount", currency.format(amount)))) {
                     return;
                 }

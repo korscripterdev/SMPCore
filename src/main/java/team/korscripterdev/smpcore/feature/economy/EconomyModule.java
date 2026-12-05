@@ -67,10 +67,10 @@ public final class EconomyModule implements SmpModule {
                         ? List.copyOf(core.players().names()) : List.of());
         d.command("currencies", "curs").feature("currencies").permission(P + "currencies").handler(commands::currencies);
         SubcommandRouter admin = new SubcommandRouter()
-                .route("give", List.of("add"), P + "admin.give", "{player} {amount} [{currency}]", commands::admin, call -> List.of())
-                .route("take", List.of("remove"), P + "admin.take", "{player} {amount} [{currency}]", commands::admin, call -> List.of())
-                .route("set", List.of(), P + "admin.set", "{player} {amount} [{currency}]", commands::admin, call -> List.of())
-                .route("reset", List.of(), P + "admin.set", "{player} [{currency}]", commands::admin, call -> List.of());
+                .route("give", List.of("add"), P + "admin.give", "{player} {amount} [{currency}]", call -> commands.admin("give", call), call -> List.of())
+                .route("take", List.of("remove"), P + "admin.take", "{player} {amount} [{currency}]", call -> commands.admin("take", call), call -> List.of())
+                .route("set", List.of(), P + "admin.set", "{player} {amount} [{currency}]", call -> commands.admin("set", call), call -> List.of())
+                .route("reset", List.of(), P + "admin.set", "{player} [{currency}]", call -> commands.admin("reset", call), call -> List.of());
         d.command("economy", "eco").feature("admin-give").permission(P + "admin").usage("give|take|set|reset {player} {amount}")
                 .handler(call -> {
                     call.requireSize(1);
@@ -78,7 +78,8 @@ public final class EconomyModule implements SmpModule {
                 })
                 .suggest(call -> call.size() <= 1 ? admin.suggest(call)
                         : call.size() == 2 ? List.copyOf(core.players().names())
-                        : call.size() == 4 ? commands.suggestCurrencies() : List.of());
+                        : call.size() == 4 || call.size() == 3 && call.arg(0).equalsIgnoreCase("reset")
+                        ? commands.suggestCurrencies() : List.of());
 
         d.feature("balance").permission(P + "balance").command("balance");
         d.feature("balance-others").permission(P + "balance.others").command("balance");

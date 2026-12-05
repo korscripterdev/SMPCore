@@ -40,6 +40,7 @@ Not yet tested on a running server.
 
 ### Fixed
 
+- `/eco give`, `take`, `set` and `reset` read the player name as the action and always failed
 - `/tpstatus` showed `tpa.on` and `tpa.off` instead of on and off, because YAML reads bare `on:` and `off:`
   keys as booleans
 - A dialog confirmation can no longer run twice from a double click
