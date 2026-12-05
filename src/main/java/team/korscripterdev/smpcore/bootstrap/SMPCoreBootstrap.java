@@ -29,11 +29,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Registers the static pause-screen dialog. Registry dialogs are the same for every player and are opened by
- * the client without asking the server, so the dialog lists the player menu entries known at startup (see
- * {@link EscMenu}) in the server language, plus a button for the full personal menu ({@link #OPEN_MENU}). Each
- * click asks the server, which checks the player's access again. With {@code esc-menu.direct-list: false} the
- * dialog only holds the button for the personal menu.
+ * Registers the static pause-screen dialog. Registry dialogs are the same for every player and the client opens
+ * them without asking the server, so the server can only act once a button in the dialog is clicked. With
+ * {@code esc-menu.style: button} (the default) the dialog holds one button that opens the full personal menu
+ * ({@link #OPEN_MENU}); with {@code list} it lists the player menu entries known at startup (see {@link EscMenu})
+ * in the server language. Each click asks the server, which checks the player's access again.
  */
 public final class SMPCoreBootstrap implements PluginBootstrap {
 
@@ -48,12 +48,12 @@ public final class SMPCoreBootstrap implements PluginBootstrap {
         }
         MiniMessage mini = MiniMessage.miniMessage();
         Component title = mini.deserialize(config.getString("esc-menu.title", "Server Menu"));
-        Component button = mini.deserialize(config.getString("esc-menu.button", "Open"));
         boolean quickActions = config.getBoolean("esc-menu.quick-actions", true);
         TypedKey<Dialog> key = TypedKey.create(RegistryKey.DIALOG, MENU_DIALOG);
-        DialogType type = config.getBoolean("esc-menu.direct-list", true)
-                ? list(context, config)
-                : DialogType.notice(ActionButton.builder(button).width(200).action(DialogAction.customClick(OPEN_MENU, null)).build());
+        Map<String, String> messages = messages(context, config);
+        DialogType type = "list".equalsIgnoreCase(config.getString("esc-menu.style", "button"))
+                ? list(context, messages)
+                : DialogType.notice(fullMenuButton(config, messages, 200));
 
         context.getLifecycleManager().registerEventHandler(RegistryEvents.DIALOG.compose().newHandler(event ->
                 event.registry().register(key, builder -> builder
@@ -69,28 +69,45 @@ public final class SMPCoreBootstrap implements PluginBootstrap {
         });
     }
 
-    /** One button per menu entry of an enabled module, then the full personal menu. */
-    private static DialogType list(BootstrapContext context, YamlConfiguration config) {
-        Path data = context.getDataDirectory();
+    /** Message text in the server language, read before the plugin's language system exists. */
+    private static Map<String, String> messages(BootstrapContext context, YamlConfiguration config) {
         String forced = config.getString("language.forced", "");
         String locale = forced == null || forced.isBlank() ? config.getString("language.default", "en_us") : forced;
-        Map<String, String> messages = Map.of();
         try (FileSystem jar = FileSystems.newFileSystem(context.getPluginSource())) {
-            messages = EscMenu.messages(data.resolve("languages"), jar.getPath("languages"), locale);
+            return EscMenu.messages(context.getDataDirectory().resolve("languages"), jar.getPath("languages"), locale);
         } catch (Exception e) {
             context.getLogger().warn("Could not read the language files for the pause screen menu: {}", e.getMessage());
+            return Map.of();
         }
-        // Menu labels are plain text; the colour tags of the language files have no meaning before the plugin starts.
-        MiniMessage mini = MiniMessage.builder().tags(TagResolver.resolver(TagResolver.standard(),
-                TagResolver.resolver(Set.of("success", "error", "warn", "info", "accent", "muted", "highlight"),
-                        (arguments, ctx) -> Tag.styling(style -> { })))).build();
+    }
+
+    // Labels are plain text; the colour tags of the language files have no meaning before the plugin starts.
+    private static final MiniMessage LABELS = MiniMessage.builder().tags(TagResolver.resolver(TagResolver.standard(),
+            TagResolver.resolver(Set.of("success", "error", "warn", "info", "accent", "muted", "highlight"),
+                    (arguments, ctx) -> Tag.styling(style -> { })))).build();
+
+    /**
+     * The button that opens the full personal menu. "Open" was the bundled text before the full menu button got
+     * its own translated name, so it is treated like an empty value.
+     */
+    private static ActionButton fullMenuButton(YamlConfiguration config, Map<String, String> messages, int width) {
+        String text = config.getString("esc-menu.button", "");
+        if (text == null || text.isBlank() || text.equals("Open")) {
+            text = messages.getOrDefault("menu.open-full", "Full menu");
+        }
+        return ActionButton.builder(LABELS.deserialize(text)).width(width).action(DialogAction.customClick(OPEN_MENU, null)).build();
+    }
+
+    /** One button per menu entry of an enabled module, then the full personal menu. */
+    private static DialogType list(BootstrapContext context, Map<String, String> messages) {
+        Path data = context.getDataDirectory();
         List<ActionButton> buttons = new ArrayList<>();
         for (EscMenu.Item item : EscMenu.visible(readConfig(data.resolve("modules.yml")), readConfig(data.resolve("features.yml")))) {
             String label = messages.getOrDefault(item.labelKey(), item.id());
-            buttons.add(ActionButton.builder(mini.deserialize(label)).width(150)
+            buttons.add(ActionButton.builder(LABELS.deserialize(label)).width(150)
                     .action(DialogAction.customClick(EscMenu.clickKey(item), null)).build());
         }
-        buttons.add(ActionButton.builder(mini.deserialize(messages.getOrDefault("menu.open-full", "Full menu"))).width(150)
+        buttons.add(ActionButton.builder(LABELS.deserialize(messages.getOrDefault("menu.open-full", "Full menu"))).width(150)
                 .action(DialogAction.customClick(OPEN_MENU, null)).build());
         return DialogType.multiAction(buttons).columns(2).build();
     }

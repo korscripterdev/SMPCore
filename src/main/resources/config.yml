@@ -27,13 +27,14 @@ esc-menu:
   enabled: true
   # Also list the menu under the client's quick actions key. Requires a restart.
   quick-actions: true
-  # true: the pause screen entry lists the menu entries straight away (homes, friends, chat, ...) in the server
-  # language, plus a button for the full personal menu. Entries a player cannot use say so when clicked.
-  # false: it holds one button that opens the personal menu. Requires a restart.
-  direct-list: true
-  # Title of the pause screen entry, and the button text when direct-list is false (MiniMessage). Requires a restart.
+  # button: one button that opens the full personal menu, in each player's language with only what they may use.
+  # list: the menu entries straight away (homes, friends, chat, ...), in the server language and the same for
+  # every player, plus a button for the full menu. Requires a restart.
+  style: button
+  # Title of the pause screen entry (MiniMessage). Requires a restart.
   title: "Server Menu"
-  button: "Open"
+  # Text of the full menu button (MiniMessage). Empty uses "Full menu" from the server language. Requires a restart.
+  button: ""
 
 dialogs:
   # How long buttons in an open dialog keep working. Range 30s to 6h.

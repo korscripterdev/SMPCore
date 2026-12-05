@@ -44,8 +44,8 @@ See the README for what each does and `docs/commands.md` for commands.
 
 1. `api-version: '26.2'` in `paper-plugin.yml` is accepted by Paper 26.2.
 2. The registry dialog `smpcore:menu` appears on the pause screen and in quick actions with the entry list
-   (`esc-menu.direct-list`), and each custom click opens the right entry or the per-player menu. Check that
-   reading the language files from the plugin jar during bootstrap works.
+   (`esc-menu.style: list`), and each custom click opens the right entry or the per-player menu. The list
+   style was seen working on a test server; the default button style is not checked yet.
 3. Player head text components (`Component.object(ObjectContents.playerHead()...)`) render in chat for vanilla
    clients, with the textures passed from the server.
 4. Registering `/message` with aliases `tell`, `w`, `whisper` takes over the vanilla commands.
