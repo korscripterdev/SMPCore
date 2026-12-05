@@ -53,8 +53,9 @@ version changes them, the log says so and everyone gets the menu in the server l
 
 Permissions cannot be asked before a player has joined, so the entries follow the permissions seen in the
 player's last session (granted ones also from Vault's permission plugin, such as LuckPerms), or the permission
-defaults on a first visit. A permission change during play shows from the player's next connection; until then a
-click on an entry they lost says it is unavailable, because the server checks every click.
+defaults on a first visit. A permission change during play shows from the player's next connection: when the entries a
+player may use no longer match their pause screen (a permission, module or feature change), they are told once to
+reconnect. Until then a click on an entry they lost says it is unavailable, because the server checks every click.
 
 `/sc menu` opens the same menu as a chat-command dialog. Set `esc-menu.admin-button: false` to hide
 Administration from the pause screen, or `esc-menu.style: button` for a single button that opens `/sc menu`

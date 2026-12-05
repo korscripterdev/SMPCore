@@ -30,6 +30,7 @@ menu:
   open-full: "Koko valikko"
   unavailable: "<error>Tämä ei ole sinulle käytettävissä juuri nyt."
   server-menu: "Palvelinvalikko"
+  esc-reconnect: "<info>ESC-valikkosi on muuttunut. Yhdistä palvelimeen uudelleen nähdäksesi uuden valikon."
 arg:
   player: "pelaaja"
   query: "haku"

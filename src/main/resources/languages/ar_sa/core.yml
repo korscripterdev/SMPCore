@@ -30,6 +30,7 @@ menu:
   open-full: "القائمة الكاملة"
   unavailable: "<error>هذا غير متاح لك الآن."
   server-menu: "قائمة الخادم"
+  esc-reconnect: "<info>تغيّرت قائمة ESC الخاصة بك. أعد الاتصال بالخادم لرؤية القائمة الجديدة."
 arg:
   player: "لاعب"
   query: "بحث"

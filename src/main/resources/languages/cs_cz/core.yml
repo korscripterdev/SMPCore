@@ -30,6 +30,7 @@ menu:
   open-full: "Celé menu"
   unavailable: "<error>Tohle teď nemáš k dispozici."
   server-menu: "Menu serveru"
+  esc-reconnect: "<info>Tvoje menu ESC se změnilo. Připoj se znovu k serveru, abys viděl nové menu."
 arg:
   player: "hráč"
   query: "hledat"

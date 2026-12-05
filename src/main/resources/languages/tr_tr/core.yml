@@ -30,6 +30,7 @@ menu:
   open-full: "Tüm menü"
   unavailable: "<error>Bu şu anda senin için kullanılabilir değil."
   server-menu: "Sunucu Menüsü"
+  esc-reconnect: "<info>ESC menün değişti. Yeni menüyü görmek için sunucuya yeniden bağlan."
 arg:
   player: "oyuncu"
   query: "arama"

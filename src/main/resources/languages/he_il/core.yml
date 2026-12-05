@@ -30,6 +30,7 @@ menu:
   open-full: "התפריט המלא"
   unavailable: "<error>זה לא זמין לך כרגע."
   server-menu: "תפריט השרת"
+  esc-reconnect: "<info>תפריט ה-ESC שלך השתנה. התחבר מחדש לשרת כדי לראות את התפריט החדש."
 arg:
   player: "שחקן"
   query: "חיפוש"

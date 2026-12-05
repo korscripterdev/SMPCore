@@ -22,6 +22,7 @@ dependencies {
 
     testImplementation("io.papermc.paper:paper-api:$paperVersion")
     testImplementation("org.xerial:sqlite-jdbc:$sqliteVersion")
+    testImplementation("io.netty:netty-transport:4.2.15.Final")
     testImplementation(platform("org.junit:junit-bom:5.13.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

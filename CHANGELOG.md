@@ -31,7 +31,8 @@ Not yet tested on a running server.
   (`esc-menu.style: menu`, the default; `button` keeps a single button)
 - The pause screen menu is in each player's own language and shows only the entries they may use. A language
   change, by `/sc language` or in the game options, applies on the next ESC without reconnecting; the title is
-  translated (`menu.server-menu`) unless `esc-menu.title` is set
+  translated (`menu.server-menu`) unless `esc-menu.title` is set. When a permission, module or feature change
+  leaves a player's pause screen out of date, they are told once to reconnect
 - `/sc interactive`: a dialog and commands for staff to change the chat button settings in game, with
   validation before saving, comments in `config.yml` kept and undo through `/sc reload rollback`
 - Confirmation in chat (`/sc confirm`, `/sc cancel`) before deleting homes, clearing mail, admin balance

@@ -66,6 +66,10 @@ public final class PauseMenus implements Listener {
         volatile int[] slotIds = new int[0];
         /** Network id the pause-screen tag points at now, -1 before the tags were sent. */
         volatile int target = -1;
+        /** Set once the player is in the world and their permissions can be asked. */
+        volatile boolean joined;
+        /** The entries the player was last told to reconnect for, so the notice is not repeated. */
+        volatile Set<String> noticeFor = Set.of();
 
         Session(UUID player, Map<String, Object> menus, Set<String> shown, PlayerCommonConnection connection) {
             this.player = player;
@@ -365,7 +369,11 @@ public final class PauseMenus implements Listener {
         // permissions plugins finish setting up the player during join, so look one tick later
         Bukkit.getScheduler().runTask(core.plugin(), () -> {
             if (player.isOnline()) {
-                observe(player);
+                Session joined = sessions.get(player.getUniqueId());
+                if (joined != null) {
+                    joined.joined = true;
+                }
+                observe(player, true);
                 refresh(player);
             }
         });
@@ -377,7 +385,7 @@ public final class PauseMenus implements Listener {
         Player player = event.getPlayer();
         core.sync(() -> {
             if (player.isOnline()) {
-                observe(player);
+                observe(player, true);
             }
         });
     }
@@ -391,16 +399,20 @@ public final class PauseMenus implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onQuit(PlayerQuitEvent event) {
-        observe(event.getPlayer());
+        observe(event.getPlayer(), false);
         sessions.remove(event.getPlayer().getUniqueId());
     }
 
     /**
-     * Stores the player's real permissions for the menu entries, which the next connection starts from. When they
-     * differ from the guess this connection used, the pause screen shows the old entries until the player
-     * reconnects; the client cannot be sent new registry entries during play.
+     * Stores the player's real permissions for the menu entries, which the next connection starts from. When the
+     * entries they allow differ from the ones this connection's pause screen shows, the player is told to
+     * reconnect: the client cannot be sent new registry entries during play. This runs after joining and whenever
+     * the server resends the command list, which permission changes, module and feature switches, super
+     * administrator changes and reloads all do.
+     *
+     * @param notify whether to tell the player, false when they are leaving
      */
-    private void observe(Player player) {
+    private void observe(Player player, boolean notify) {
         Map<String, Boolean> results = new HashMap<>();
         for (MainMenu.Section section : MainMenu.Section.values()) {
             for (MainMenu.Entry entry : core.mainMenu().visible(section, node -> true)) {
@@ -412,6 +424,24 @@ public final class PauseMenus implements Listener {
         }
         results.put(OPERATOR, player.isOp());
         core.players().setMenuPermissions(player.getUniqueId(), results);
+        Session session = sessions.get(player.getUniqueId());
+        if (!notify || session == null || !session.joined) {
+            return;
+        }
+        Set<String> actual = new HashSet<>();
+        items(node -> core.permissions().has(player, node)).forEach(item -> actual.add(item.id()));
+        if (staleNotice(session.shown, actual, session.noticeFor)) {
+            session.noticeFor = Set.copyOf(actual);
+            core.messages().send(player, "menu.esc-reconnect");
+        }
+    }
+
+    /**
+     * Whether to tell a player to reconnect: the entries they may use differ from the ones their pause screen
+     * shows, and they have not been told about these entries already.
+     */
+    static boolean staleNotice(Set<String> shown, Set<String> actual, Set<String> alreadyToldFor) {
+        return !actual.equals(shown) && !actual.equals(alreadyToldFor);
     }
 
     /** Which entries a player's pause screen shows, for the status command and tests. */

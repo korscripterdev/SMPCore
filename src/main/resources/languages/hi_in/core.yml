@@ -30,6 +30,7 @@ menu:
   open-full: "पूरा मेनू"
   unavailable: "<error>यह अभी तुम्हारे लिए उपलब्ध नहीं है।"
   server-menu: "सर्वर मेनू"
+  esc-reconnect: "<info>तुम्हारा ESC मेनू बदल गया है। नया मेनू देखने के लिए सर्वर से फिर से जुड़ो।"
 arg:
   player: "खिलाड़ी"
   query: "खोज"

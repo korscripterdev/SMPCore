@@ -30,6 +30,7 @@ menu:
   open-full: "完整選單"
   unavailable: "<error>你現在無法使用此功能。"
   server-menu: "伺服器選單"
+  esc-reconnect: "<info>你的 ESC 選單已變更。請重新連線到伺服器以查看新選單。"
 arg:
   player: "玩家"
   query: "搜尋"

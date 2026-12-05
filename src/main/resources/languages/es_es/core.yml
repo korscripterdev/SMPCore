@@ -30,6 +30,7 @@ menu:
   open-full: "Menú completo"
   unavailable: "<error>Eso no está disponible para ti ahora mismo."
   server-menu: "Menú del servidor"
+  esc-reconnect: "<info>Tu menú ESC ha cambiado. Vuelve a conectarte al servidor para ver el nuevo menú."
 arg:
   player: "jugador"
   query: "búsqueda"

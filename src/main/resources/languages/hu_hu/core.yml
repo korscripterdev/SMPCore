@@ -30,6 +30,7 @@ menu:
   open-full: "Teljes menü"
   unavailable: "<error>Ez most nem érhető el számodra."
   server-menu: "Szervermenü"
+  esc-reconnect: "<info>Az ESC menüd megváltozott. Csatlakozz újra a szerverhez az új menü megtekintéséhez."
 arg:
   player: "játékos"
   query: "keresés"

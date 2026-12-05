@@ -30,6 +30,7 @@ menu:
   open-full: "Meniul complet"
   unavailable: "<error>Asta nu îți este disponibil acum."
   server-menu: "Meniul serverului"
+  esc-reconnect: "<info>Meniul tău ESC s-a schimbat. Reconectează-te la server pentru a vedea noul meniu."
 arg:
   player: "jucător"
   query: "căutare"

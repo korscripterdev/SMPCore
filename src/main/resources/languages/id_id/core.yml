@@ -30,6 +30,7 @@ menu:
   open-full: "Menu lengkap"
   unavailable: "<error>Itu sedang tidak tersedia untukmu."
   server-menu: "Menu Server"
+  esc-reconnect: "<info>Menu ESC-mu telah berubah. Sambungkan ulang ke server untuk melihat menu baru."
 arg:
   player: "pemain"
   query: "pencarian"

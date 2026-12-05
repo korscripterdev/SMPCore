@@ -30,6 +30,7 @@ menu:
   open-full: "すべてのメニュー"
   unavailable: "<error>今は利用できません。"
   server-menu: "サーバーメニュー"
+  esc-reconnect: "<info>ESCメニューが変わりました。新しいメニューを表示するにはサーバーに再接続してください。"
 arg:
   player: "プレイヤー"
   query: "検索語"

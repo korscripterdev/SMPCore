@@ -30,6 +30,7 @@ menu:
   open-full: "Hele menuen"
   unavailable: "<error>Det er ikke tilgængeligt for dig lige nu."
   server-menu: "Servermenu"
+  esc-reconnect: "<info>Din ESC-menu er ændret. Forbind igen til serveren for at se den nye menu."
 arg:
   player: "spiller"
   query: "søg"

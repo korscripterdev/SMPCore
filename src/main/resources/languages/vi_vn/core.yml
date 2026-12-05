@@ -30,6 +30,7 @@ menu:
   open-full: "Toàn bộ menu"
   unavailable: "<error>Hiện bạn không dùng được mục này."
   server-menu: "Menu máy chủ"
+  esc-reconnect: "<info>Menu ESC của bạn đã thay đổi. Hãy kết nối lại máy chủ để xem menu mới."
 arg:
   player: "người chơi"
   query: "tìm kiếm"

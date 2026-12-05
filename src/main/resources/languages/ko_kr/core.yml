@@ -30,6 +30,7 @@ menu:
   open-full: "전체 메뉴"
   unavailable: "<error>지금은 이 기능을 사용할 수 없습니다."
   server-menu: "서버 메뉴"
+  esc-reconnect: "<info>ESC 메뉴가 바뀌었습니다. 새 메뉴를 보려면 서버에 다시 접속하세요."
 arg:
   player: "플레이어"
   query: "검색어"
