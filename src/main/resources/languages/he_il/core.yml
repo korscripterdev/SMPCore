@@ -27,6 +27,8 @@ menu:
   confirm: "אישור"
   cancel: "ביטול"
   save: "שמירה"
+  open-full: "התפריט המלא"
+  unavailable: "<error>זה לא זמין לך כרגע."
 arg:
   player: "שחקן"
   query: "חיפוש"

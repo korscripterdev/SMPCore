@@ -27,6 +27,8 @@ menu:
   confirm: "Potvrdiť"
   cancel: "Zrušiť"
   save: "Uložiť"
+  open-full: "Celé menu"
+  unavailable: "<error>Toto teraz nemáš k dispozícii."
 arg:
   player: "hráč"
   query: "hľadať"

@@ -27,6 +27,8 @@ menu:
   confirm: "Xác nhận"
   cancel: "Hủy"
   save: "Lưu"
+  open-full: "Toàn bộ menu"
+  unavailable: "<error>Hiện bạn không dùng được mục này."
 arg:
   player: "người chơi"
   query: "tìm kiếm"

@@ -27,6 +27,8 @@ menu:
   confirm: "Konfirmasi"
   cancel: "Batal"
   save: "Simpan"
+  open-full: "Menu lengkap"
+  unavailable: "<error>Itu sedang tidak tersedia untukmu."
 arg:
   player: "pemain"
   query: "pencarian"

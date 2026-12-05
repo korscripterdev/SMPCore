@@ -27,6 +27,8 @@ menu:
   confirm: "确认"
   cancel: "取消"
   save: "保存"
+  open-full: "完整菜单"
+  unavailable: "<error>你现在无法使用此功能。"
 arg:
   player: "玩家"
   query: "搜索"

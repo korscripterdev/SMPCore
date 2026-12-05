@@ -27,6 +27,8 @@ menu:
   confirm: "Підтвердити"
   cancel: "Скасувати"
   save: "Зберегти"
+  open-full: "Повне меню"
+  unavailable: "<error>Зараз це вам недоступно."
 arg:
   player: "гравець"
   query: "пошук"

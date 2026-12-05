@@ -27,6 +27,8 @@ menu:
   confirm: "Confirmar"
   cancel: "Cancelar"
   save: "Guardar"
+  open-full: "Menú completo"
+  unavailable: "<error>Eso no está disponible para ti ahora mismo."
 arg:
   player: "jugador"
   query: "búsqueda"

@@ -24,12 +24,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Checks the declarations of every module without a running server: unique ids and labels, valid
  * references between commands, permissions and features, and an English description for every feature.
  */
-class DeclarationsTest {
+public class DeclarationsTest {
 
-    record Declared(List<FeatureDefinition> features, List<CommandSpec> commands, List<Declarations.PermissionDeclaration> permissions) {
+    public record Declared(List<FeatureDefinition> features, List<CommandSpec> commands, List<Declarations.PermissionDeclaration> permissions) {
     }
 
-    static Declared declareAll() {
+    public static Declared declareAll() {
         List<FeatureDefinition> features = new ArrayList<>();
         List<CommandSpec> commands = new ArrayList<>();
         List<Declarations.PermissionDeclaration> permissions = new ArrayList<>();

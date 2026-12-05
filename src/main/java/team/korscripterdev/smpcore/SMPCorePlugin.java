@@ -12,6 +12,7 @@ import org.bukkit.permissions.PermissionDefault;
 import org.bukkit.plugin.java.JavaPlugin;
 import team.korscripterdev.smpcore.audit.AuditLog;
 import team.korscripterdev.smpcore.audit.LogCategory;
+import team.korscripterdev.smpcore.bootstrap.EscMenu;
 import team.korscripterdev.smpcore.bootstrap.SMPCoreBootstrap;
 import team.korscripterdev.smpcore.command.CommandRegistry;
 import team.korscripterdev.smpcore.configuration.YamlFile;
@@ -183,13 +184,20 @@ public final class SMPCorePlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onCustomClick(PlayerCustomClickEvent event) {
-        if (!event.getIdentifier().equals(SMPCoreBootstrap.OPEN_MENU)) {
+        boolean fullMenu = event.getIdentifier().equals(SMPCoreBootstrap.OPEN_MENU);
+        String entry = EscMenu.entryOf(event.getIdentifier()).orElse(null);
+        if (!fullMenu && entry == null) {
             return;
         }
         if (event.getCommonConnection() instanceof PlayerGameConnection connection) {
             core.sync(() -> {
-                if (connection.getPlayer().isOnline()) {
+                if (!connection.getPlayer().isOnline()) {
+                    return;
+                }
+                if (fullMenu) {
                     core.mainMenu().open(connection.getPlayer());
+                } else {
+                    core.mainMenu().openEntry(connection.getPlayer(), entry);
                 }
             });
         }

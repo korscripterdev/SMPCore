@@ -27,6 +27,8 @@ menu:
   confirm: "Vahvista"
   cancel: "Peruuta"
   save: "Tallenna"
+  open-full: "Koko valikko"
+  unavailable: "<error>Tämä ei ole sinulle käytettävissä juuri nyt."
 arg:
   player: "pelaaja"
   query: "haku"

@@ -27,6 +27,8 @@ menu:
   confirm: "تأكيد"
   cancel: "إلغاء"
   save: "حفظ"
+  open-full: "القائمة الكاملة"
+  unavailable: "<error>هذا غير متاح لك الآن."
 arg:
   player: "لاعب"
   query: "بحث"

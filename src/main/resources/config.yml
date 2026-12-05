@@ -27,7 +27,11 @@ esc-menu:
   enabled: true
   # Also list the menu under the client's quick actions key. Requires a restart.
   quick-actions: true
-  # Title and button text of the pause screen entry (MiniMessage). Requires a restart.
+  # true: the pause screen entry lists the menu entries straight away (homes, friends, chat, ...) in the server
+  # language, plus a button for the full personal menu. Entries a player cannot use say so when clicked.
+  # false: it holds one button that opens the personal menu. Requires a restart.
+  direct-list: true
+  # Title of the pause screen entry, and the button text when direct-list is false (MiniMessage). Requires a restart.
   title: "Server Menu"
   button: "Open"
 

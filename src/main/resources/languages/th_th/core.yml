@@ -27,6 +27,8 @@ menu:
   confirm: "ยืนยัน"
   cancel: "ยกเลิก"
   save: "บันทึก"
+  open-full: "เมนูทั้งหมด"
+  unavailable: "<error>ตอนนี้คุณใช้สิ่งนี้ไม่ได้"
 arg:
   player: "ผู้เล่น"
   query: "คำค้น"

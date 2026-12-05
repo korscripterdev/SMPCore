@@ -27,6 +27,8 @@ menu:
   confirm: "Megerősítés"
   cancel: "Mégse"
   save: "Mentés"
+  open-full: "Teljes menü"
+  unavailable: "<error>Ez most nem érhető el számodra."
 arg:
   player: "játékos"
   query: "keresés"

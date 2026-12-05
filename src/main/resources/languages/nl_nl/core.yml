@@ -27,6 +27,8 @@ menu:
   confirm: "Bevestigen"
   cancel: "Annuleren"
   save: "Opslaan"
+  open-full: "Volledig menu"
+  unavailable: "<error>Dat is nu niet beschikbaar voor jou."
 arg:
   player: "speler"
   query: "zoekterm"

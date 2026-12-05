@@ -27,6 +27,8 @@ menu:
   confirm: "Потвърди"
   cancel: "Отказ"
   save: "Запази"
+  open-full: "Цялото меню"
+  unavailable: "<error>Това не е достъпно за теб в момента."
 arg:
   player: "играч"
   query: "търсене"

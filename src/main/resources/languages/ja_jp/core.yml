@@ -27,6 +27,8 @@ menu:
   confirm: "確認"
   cancel: "キャンセル"
   save: "保存"
+  open-full: "すべてのメニュー"
+  unavailable: "<error>今は利用できません。"
 arg:
   player: "プレイヤー"
   query: "検索語"

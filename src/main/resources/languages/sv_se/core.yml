@@ -27,6 +27,8 @@ menu:
   confirm: "Bekräfta"
   cancel: "Avbryt"
   save: "Spara"
+  open-full: "Hela menyn"
+  unavailable: "<error>Det är inte tillgängligt för dig just nu."
 arg:
   player: "spelare"
   query: "sök"

@@ -27,6 +27,8 @@ menu:
   confirm: "Confirmă"
   cancel: "Anulează"
   save: "Salvează"
+  open-full: "Meniul complet"
+  unavailable: "<error>Asta nu îți este disponibil acum."
 arg:
   player: "jucător"
   query: "căutare"

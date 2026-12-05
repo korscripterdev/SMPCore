@@ -27,6 +27,8 @@ menu:
   confirm: "Onayla"
   cancel: "İptal"
   save: "Kaydet"
+  open-full: "Tüm menü"
+  unavailable: "<error>Bu şu anda senin için kullanılabilir değil."
 arg:
   player: "oyuncu"
   query: "arama"

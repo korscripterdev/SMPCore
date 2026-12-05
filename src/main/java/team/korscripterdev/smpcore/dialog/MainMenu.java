@@ -64,6 +64,19 @@ public final class MainMenu {
         open(player, Section.PLAYER);
     }
 
+    /**
+     * Opens one entry directly, as the pause-screen list does. The list is the same for everyone, so the
+     * feature and the permission are checked here.
+     */
+    public void openEntry(Player player, String id) {
+        Entry entry = entries.get(id);
+        if (entry == null || !features.isActive(entry.feature()) || !permissions.has(player, entry.permission())) {
+            messages.send(player, "menu.unavailable");
+            return;
+        }
+        entry.action().accept(player);
+    }
+
     public void open(Player player, Section section) {
         List<ActionButton> buttons = new ArrayList<>();
         for (Entry entry : visible(player, section)) {

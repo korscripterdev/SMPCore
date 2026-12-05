@@ -32,11 +32,13 @@ class SourceKeysTest {
     @Test
     void everyKeyUsedInCodeExists() throws Exception {
         LanguageStore store = TranslationFilesTest.bundled(new ArrayList<>());
+        Set<String> features = new java.util.HashSet<>();
+        team.korscripterdev.smpcore.DeclarationsTest.declareAll().features().forEach(f -> features.add(f.id()));
         Set<String> missing = new TreeSet<>();
         Path sources = Path.of(System.getProperty("smpcore.sources", "src/main/java"));
         try (Stream<Path> files = Files.walk(sources)) {
             for (Path file : files.filter(p -> p.toString().endsWith(".java")).toList()) {
-                check(file, store, missing);
+                check(file, store, features, missing);
             }
         }
         assertTrue(missing.isEmpty(), () -> "Keys used in code but missing from en_us:\n" + String.join("\n", missing));
@@ -66,13 +68,13 @@ class SourceKeysTest {
         assertTrue(missing.isEmpty(), () -> "Missing dialog labels:\n" + String.join("\n", missing));
     }
 
-    private static void check(Path file, LanguageStore store, Set<String> missing) throws IOException {
+    private static void check(Path file, LanguageStore store, Set<String> features, Set<String> missing) throws IOException {
         String source = Files.readString(file, StandardCharsets.UTF_8);
         Matcher matcher = LITERAL.matcher(source);
         while (matcher.find()) {
             String before = source.substring(Math.max(0, matcher.start() - 20), matcher.start());
             String key = matcher.group(1);
-            if (NOT_A_MESSAGE.matcher(before).find() || PERMISSION_SUFFIXES.contains(key) || store.find(Locales.FALLBACK, key) != null || isSection(store, key)) {
+            if (NOT_A_MESSAGE.matcher(before).find() || PERMISSION_SUFFIXES.contains(key) || features.contains(key) || store.find(Locales.FALLBACK, key) != null || isSection(store, key)) {
                 continue;
             }
             missing.add(key + "  (" + file.getFileName() + ")");

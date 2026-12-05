@@ -27,6 +27,8 @@ menu:
   confirm: "Bekreft"
   cancel: "Avbryt"
   save: "Lagre"
+  open-full: "Hele menyen"
+  unavailable: "<error>Det er ikke tilgjengelig for deg akkurat nå."
 arg:
   player: "spiller"
   query: "søk"

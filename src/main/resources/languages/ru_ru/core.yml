@@ -27,6 +27,8 @@ menu:
   confirm: "Подтвердить"
   cancel: "Отмена"
   save: "Сохранить"
+  open-full: "Полное меню"
+  unavailable: "<error>Сейчас это вам недоступно."
 arg:
   player: "игрок"
   query: "поиск"
