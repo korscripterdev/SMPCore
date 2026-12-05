@@ -17,6 +17,8 @@ repositories {
 dependencies {
     compileOnly("io.papermc.paper:paper-api:$paperVersion")
     compileOnly("org.xerial:sqlite-jdbc:$sqliteVersion")
+    // provided by the server; used for the per-player pause screen menu
+    compileOnly("io.netty:netty-transport:4.2.15.Final")
 
     testImplementation("io.papermc.paper:paper-api:$paperVersion")
     testImplementation("org.xerial:sqlite-jdbc:$sqliteVersion")

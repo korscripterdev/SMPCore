@@ -29,6 +29,7 @@ menu:
   save: "Mentés"
   open-full: "Teljes menü"
   unavailable: "<error>Ez most nem érhető el számodra."
+  server-menu: "Szervermenü"
 arg:
   player: "játékos"
   query: "keresés"

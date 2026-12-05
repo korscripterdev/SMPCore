@@ -6,7 +6,7 @@ what the project brief asks for, and says how each part was checked.
 ## How things were checked
 
 - **Compiles** against `paper-api 26.2.build.135-stable` with Java 25.
-- **Unit tests** (`./gradlew test`, 85 tests) cover: locales, translation validation, style parsing, durations,
+- **Unit tests** (`./gradlew test`, 98 tests) cover: locales, translation validation, style parsing, durations,
   YAML merging, the database layer, command settings, module declarations (unique ids, short forms, feature
   descriptions), economy (parsing, formatting, transfers, overdraft, max balance, 400 concurrent transfers,
   fees), chat (filter, caps, duplicates, mentions, highlight, line format colours, config parsing, range,
@@ -17,7 +17,10 @@ what the project brief asks for, and says how each part was checked.
   Bedrock detection), teleport requests (unique ids, an old button cannot answer a newer request, expiry,
   eight threads answering one request at once), the button settings keys (typed values, writing and reading
   every key back, comments of the bundled config.yml kept after a change, colours and click/hover tags in the
-  format refused), and that every message key written in the code exists in English.
+  format refused), the pause screen menu (registry slot keys, one slot per bundled language, the player's own
+  language never left without a slot, tags pointed at one slot, a player's language before they have joined,
+  stored permission results surviving a database upgrade), and that every message key written in the code
+  exists in English.
 - **Not tested on a server.** No Paper server has been run with this plugin yet. Every in-game behaviour
   (events, dialogs, chest menus, teleports, chat rendering, boss bars, fake blocks) is unverified until then.
   `/sc features stats` reports this honestly: 0 features are marked server tested.
@@ -45,7 +48,13 @@ See the README for what each does and `docs/commands.md` for commands.
 1. `api-version: '26.2'` in `paper-plugin.yml` is accepted by Paper 26.2.
 2. The registry dialog `smpcore:menu` appears on the pause screen and in quick actions with the entry list
    (`esc-menu.style: menu`), and each custom click opens the right entry. The entry list was seen on a test
-   server; the Administration button and the single-button style are not checked yet.
+   server; the single-button style is not checked yet.
+   Per-player pause screen menus were checked on a Paper 26.2 test server with a protocol-level test client
+   (not a real game client): each of the 40 dialog slots arrived holding the menu in one language; the pause
+   screen and quick actions tags pointed at the client's language; `/sc language set`, `reset` and a game
+   language change during play each sent one dialog tag update pointing at the new language; `/minecraft:reload`
+   kept the player's slot; an operator's first visit showed Administration, and deop and op applied from the next
+   connection. Still to see in a real client: that the pause screen picks up the new tag on the next ESC.
 3. Player head text components (`Component.object(ObjectContents.playerHead()...)`) render in chat for vanilla
    clients, with the textures passed from the server.
 4. Registering `/message` with aliases `tell`, `w`, `whisper` takes over the vanilla commands.

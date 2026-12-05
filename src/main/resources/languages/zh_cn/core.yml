@@ -29,6 +29,7 @@ menu:
   save: "保存"
   open-full: "完整菜单"
   unavailable: "<error>你现在无法使用此功能。"
+  server-menu: "服务器菜单"
 arg:
   player: "玩家"
   query: "搜索"

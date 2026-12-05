@@ -40,13 +40,25 @@ Command reference: [docs/commands.md](docs/commands.md). Configuration: [docs/co
 
 **Server Menu** on the pause screen (or the quick actions key) is the menu itself: homes, friends, chat channels,
 mail, balance, teleport requests, warps, teleport settings, language, chat buttons and Administration open with
-one click. The pause screen dialog is built when the server starts, so its labels are in the server language and
-every player sees the same buttons; the server checks each click, so a button a player cannot use says so, and
-Administration only opens for staff. Entries of modules or features switched off at startup are left out.
+one click. Each player sees it in their own language (the one chosen with `/sc language`, else their game
+language) with only the entries their permissions and the enabled modules allow. Changing language, with
+`/sc language` or in the game options, shows on the next ESC without reconnecting.
 
-`/sc menu` opens the same menu in the player's own language with only what they may use. Set
-`esc-menu.admin-button: false` to hide Administration from the pause screen, or `esc-menu.style: button` for a
-single button that opens `/sc menu` instead.
+How it works: the pause screen shows a dialog from the client's copy of the dialog registry, which the server
+sends to each connection separately while the player connects. SMPCore registers one dialog slot per language,
+fills every slot with that player's menu in one language as the registry is sent, and points the pause screen tag
+at the slot of their language. A later language change resends only that tag, which clients accept during play.
+This works with unmodified clients. It uses server internals that Paper has no API for; if a future server
+version changes them, the log says so and everyone gets the menu in the server language instead.
+
+Permissions cannot be asked before a player has joined, so the entries follow the permissions seen in the
+player's last session (granted ones also from Vault's permission plugin, such as LuckPerms), or the permission
+defaults on a first visit. A permission change during play shows from the player's next connection; until then a
+click on an entry they lost says it is unavailable, because the server checks every click.
+
+`/sc menu` opens the same menu as a chat-command dialog. Set `esc-menu.admin-button: false` to hide
+Administration from the pause screen, or `esc-menu.style: button` for a single button that opens `/sc menu`
+instead.
 
 ## Chat buttons
 

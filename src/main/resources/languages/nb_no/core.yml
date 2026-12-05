@@ -29,6 +29,7 @@ menu:
   save: "Lagre"
   open-full: "Hele menyen"
   unavailable: "<error>Det er ikke tilgjengelig for deg akkurat nå."
+  server-menu: "Servermeny"
 arg:
   player: "spiller"
   query: "søk"

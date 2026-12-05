@@ -29,6 +29,7 @@ menu:
   save: "Tallenna"
   open-full: "Koko valikko"
   unavailable: "<error>Tämä ei ole sinulle käytettävissä juuri nyt."
+  server-menu: "Palvelinvalikko"
 arg:
   player: "pelaaja"
   query: "haku"

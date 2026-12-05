@@ -29,6 +29,7 @@ menu:
   save: "Lưu"
   open-full: "Toàn bộ menu"
   unavailable: "<error>Hiện bạn không dùng được mục này."
+  server-menu: "Menu máy chủ"
 arg:
   player: "người chơi"
   query: "tìm kiếm"

@@ -29,6 +29,7 @@ menu:
   save: "Gem"
   open-full: "Hele menuen"
   unavailable: "<error>Det er ikke tilgængeligt for dig lige nu."
+  server-menu: "Servermenu"
 arg:
   player: "spiller"
   query: "søg"

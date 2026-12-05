@@ -29,6 +29,7 @@ menu:
   save: "सहेजें"
   open-full: "पूरा मेनू"
   unavailable: "<error>यह अभी तुम्हारे लिए उपलब्ध नहीं है।"
+  server-menu: "सर्वर मेनू"
 arg:
   player: "खिलाड़ी"
   query: "खोज"

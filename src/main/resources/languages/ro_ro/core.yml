@@ -29,6 +29,7 @@ menu:
   save: "Salvează"
   open-full: "Meniul complet"
   unavailable: "<error>Asta nu îți este disponibil acum."
+  server-menu: "Meniul serverului"
 arg:
   player: "jucător"
   query: "căutare"

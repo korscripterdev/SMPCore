@@ -29,6 +29,7 @@ menu:
   save: "저장"
   open-full: "전체 메뉴"
   unavailable: "<error>지금은 이 기능을 사용할 수 없습니다."
+  server-menu: "서버 메뉴"
 arg:
   player: "플레이어"
   query: "검색어"

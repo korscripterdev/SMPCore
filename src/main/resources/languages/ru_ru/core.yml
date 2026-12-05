@@ -29,6 +29,7 @@ menu:
   save: "Сохранить"
   open-full: "Полное меню"
   unavailable: "<error>Сейчас это вам недоступно."
+  server-menu: "Меню сервера"
 arg:
   player: "игрок"
   query: "поиск"

@@ -94,6 +94,61 @@ class EscMenuTest {
     }
 
     @Test
+    void slotKeysRoundTrip() {
+        assertEquals(SMPCoreBootstrap.MENU_DIALOG, EscMenu.slotKey(0));
+        for (int slot = 0; slot < 40; slot++) {
+            Key key = EscMenu.slotKey(slot);
+            assertEquals(slot, EscMenu.slotIndex(key.namespace(), key.value()));
+        }
+        assertEquals(-1, EscMenu.slotIndex("minecraft", "menu"));
+        assertEquals(-1, EscMenu.slotIndex("smpcore", "menu/0"));
+        assertEquals(-1, EscMenu.slotIndex("smpcore", "menu/x"));
+        assertEquals(-1, EscMenu.slotIndex("smpcore", "menus"));
+        assertEquals(-1, EscMenu.slotIndex("smpcore", "open_menu"));
+        assertEquals(32 + EscMenu.SPARE_SLOTS, EscMenu.slotCount(32));
+        assertEquals(1 + EscMenu.SPARE_SLOTS, EscMenu.slotCount(0));
+    }
+
+    @Test
+    void everyBundledLanguageGetsASlot() {
+        Set<String> languages = EscMenu.languages(Path.of("missing"), BUNDLED);
+        assertEquals(team.korscripterdev.smpcore.localization.Locales.SUPPORTED.size(), languages.size());
+        assertTrue(languages.containsAll(team.korscripterdev.smpcore.localization.Locales.SUPPORTED));
+    }
+
+    @Test
+    void ownLanguageIsNeverLeftWithoutASlot() {
+        List<String> languages = List.of("de_de", "en_us", "ja_jp", "ko_kr");
+        assertEquals(languages, EscMenu.assignSlots(languages, 12, "ko_kr"));
+        assertEquals(List.of("de_de", "ko_kr"), EscMenu.assignSlots(languages, 2, "ko_kr"));
+        assertEquals(List.of("de_de", "en_us"), EscMenu.assignSlots(languages, 2, "en_us"));
+        assertEquals(List.of("de_de", "en_us"), EscMenu.assignSlots(languages, 2, "xx_xx"));
+    }
+
+    @Test
+    void tagsPointAtOneSlotAndKeepOtherDialogs() {
+        Set<Integer> slots = Set.of(40, 41, 42);
+        assertEquals(List.of(7, 42), toList(EscMenu.retarget(new int[]{7, 40}, slots, 42)));
+        assertEquals(List.of(41), toList(EscMenu.retarget(new int[]{40, 41, 42}, slots, 41)));
+        assertEquals(null, EscMenu.retarget(new int[]{3, 4}, slots, 41));
+    }
+
+    private static List<Integer> toList(int[] values) {
+        return java.util.Arrays.stream(values).boxed().toList();
+    }
+
+    @Test
+    void emptyTitleAndButtonUseTheTranslation() {
+        assertEquals("서버 메뉴", SMPCoreBootstrap.title("", "서버 메뉴"));
+        assertEquals("서버 메뉴", SMPCoreBootstrap.title("Server Menu", "서버 메뉴"));
+        assertEquals("<gold>SMP", SMPCoreBootstrap.title("<gold>SMP", "서버 메뉴"));
+        assertEquals("전체 메뉴", SMPCoreBootstrap.buttonText("Open", "전체 메뉴"));
+        assertEquals("Go", SMPCoreBootstrap.buttonText("Go", "전체 메뉴"));
+        Map<String, String> english = EscMenu.messages(Path.of("missing"), BUNDLED, "en_us");
+        assertEquals("Server Menu", english.get("menu.server-menu"));
+    }
+
+    @Test
     void installedTextWinsThenServerLanguageThenEnglish(@TempDir Path installed) throws IOException {
         Files.createDirectories(installed.resolve("ko_kr"));
         Files.writeString(installed.resolve("ko_kr/home.yml"), "home:\n  menu: \"내 집들\"\n", StandardCharsets.UTF_8);

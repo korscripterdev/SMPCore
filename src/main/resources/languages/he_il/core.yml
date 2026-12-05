@@ -29,6 +29,7 @@ menu:
   save: "שמירה"
   open-full: "התפריט המלא"
   unavailable: "<error>זה לא זמין לך כרגע."
+  server-menu: "תפריט השרת"
 arg:
   player: "שחקן"
   query: "חיפוש"

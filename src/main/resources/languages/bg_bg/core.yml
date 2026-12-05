@@ -29,6 +29,7 @@ menu:
   save: "Запази"
   open-full: "Цялото меню"
   unavailable: "<error>Това не е достъпно за теб в момента."
+  server-menu: "Меню на сървъра"
 arg:
   player: "играч"
   query: "търсене"

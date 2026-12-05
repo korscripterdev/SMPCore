@@ -17,8 +17,13 @@ import java.util.stream.Stream;
 
 /**
  * The menu shown straight in the pause-screen dialog: the entries of the personal menu and the administration
- * button. That dialog is registered once at startup and is the same for every player, so the entries are known in
- * advance; clicking one asks the server, which checks the feature and the player's permission before opening it.
+ * button, and the registry slots that carry it.
+ *
+ * <p>The pause screen shows a dialog from the client's copy of the dialog registry, and that copy is sent to each
+ * connection separately while the player connects. So the server registers several slots ({@link #slotKey}), all
+ * holding the menu in the server language, and while a player connects each slot is rewritten with that player's
+ * menu in one language. The pause-screen tag then names the slot of the player's language, and a language change
+ * later only resends that tag, which the client accepts during play.
  */
 public final class EscMenu {
 
@@ -46,6 +51,10 @@ public final class EscMenu {
 
     private static final String OPEN_PREFIX = "open/";
 
+    /** Slots beyond the languages present at startup, for languages added while the server runs. */
+    public static final int SPARE_SLOTS = 8;
+    private static final String SLOT_PATH = "menu";
+
     private EscMenu() {
     }
 
@@ -61,6 +70,88 @@ public final class EscMenu {
         String id = key.value().substring(OPEN_PREFIX.length());
         boolean known = id.equals(ADMIN.id()) || ITEMS.stream().anyMatch(item -> item.id().equals(id));
         return known ? Optional.of(id) : Optional.empty();
+    }
+
+    /** The registry key of slot {@code index}: {@code smpcore:menu}, then {@code smpcore:menu/1} and so on. */
+    public static Key slotKey(int index) {
+        return Key.key("smpcore", index == 0 ? SLOT_PATH : SLOT_PATH + "/" + index);
+    }
+
+    /** The slot number of a registry key, or -1 when the key is not one of the slots. */
+    public static int slotIndex(String namespace, String path) {
+        if (!namespace.equals("smpcore")) {
+            return -1;
+        }
+        if (path.equals(SLOT_PATH)) {
+            return 0;
+        }
+        if (!path.startsWith(SLOT_PATH + "/")) {
+            return -1;
+        }
+        try {
+            int index = Integer.parseInt(path.substring(SLOT_PATH.length() + 1));
+            return index > 0 ? index : -1;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    /** How many slots to register for the languages found at startup. */
+    public static int slotCount(int languages) {
+        return Math.max(1, languages) + SPARE_SLOTS;
+    }
+
+    /**
+     * Which language each slot carries for one player: the available languages in order, and when there are more
+     * languages than slots, the player's own language takes the last slot so it is never left out.
+     */
+    public static List<String> assignSlots(List<String> languages, int slots, String current) {
+        List<String> assigned = new ArrayList<>(languages.subList(0, Math.min(slots, languages.size())));
+        if (!assigned.contains(current) && languages.contains(current) && !assigned.isEmpty()) {
+            assigned.set(assigned.size() - 1, current);
+        }
+        return assigned;
+    }
+
+    /**
+     * A dialog tag with the slots replaced by the one slot to show, or null when the tag holds no slot. Other
+     * plugins' dialogs in the same tag stay where they are.
+     *
+     * @param tag   network ids of the dialogs in the tag
+     * @param slots network ids of all slots
+     */
+    public static int[] retarget(int[] tag, Set<Integer> slots, int target) {
+        List<Integer> kept = new ArrayList<>();
+        boolean found = false;
+        for (int id : tag) {
+            if (slots.contains(id)) {
+                found = true;
+            } else {
+                kept.add(id);
+            }
+        }
+        if (!found) {
+            return null;
+        }
+        kept.add(target);
+        return kept.stream().mapToInt(Integer::intValue).toArray();
+    }
+
+    /** The languages present at startup: folders in the installed and in the bundled language directories. */
+    public static Set<String> languages(Path installed, Path bundled) {
+        Set<String> found = new java.util.TreeSet<>();
+        for (Path root : List.of(installed, bundled)) {
+            if (!Files.isDirectory(root)) {
+                continue;
+            }
+            try (Stream<Path> list = Files.list(root)) {
+                list.filter(Files::isDirectory).map(p -> p.getFileName().toString().replace("/", ""))
+                        .filter(name -> name.matches("[a-z]{2,3}_[a-z0-9]{2,4}")).forEach(found::add);
+            } catch (IOException ignored) {
+                // counted as fewer languages; spare slots cover the rest
+            }
+        }
+        return found;
     }
 
     /**

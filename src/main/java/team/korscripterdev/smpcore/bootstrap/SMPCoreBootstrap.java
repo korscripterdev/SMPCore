@@ -24,16 +24,16 @@ import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * Registers the static pause-screen dialog. With {@code esc-menu.style: menu} (the default) the dialog is the menu
- * itself: the personal menu entries (see {@link EscMenu}) and the administration button, labelled in the server
- * language. Registry dialogs are the same for every player, so each click asks the server, which checks the
- * player's access before opening anything. With {@code button} the dialog holds one button that opens the
- * personal menu ({@link #OPEN_MENU}).
+ * Registers the pause-screen dialog slots (see {@link EscMenu}). Each slot holds the menu in the server language;
+ * that is what players see only if the per-player rewrite ({@code PauseMenus}) cannot run on this server version.
+ * With {@code esc-menu.style: menu} (the default) the dialog is the menu itself: the personal menu entries and the
+ * administration button. With {@code button} it holds one button that opens the personal menu ({@link #OPEN_MENU}).
  */
 public final class SMPCoreBootstrap implements PluginBootstrap {
 
@@ -46,20 +46,24 @@ public final class SMPCoreBootstrap implements PluginBootstrap {
         if (!config.getBoolean("esc-menu.enabled", true)) {
             return;
         }
-        MiniMessage mini = MiniMessage.miniMessage();
-        Component title = mini.deserialize(config.getString("esc-menu.title", "Server Menu"));
         boolean quickActions = config.getBoolean("esc-menu.quick-actions", true);
         TypedKey<Dialog> key = TypedKey.create(RegistryKey.DIALOG, MENU_DIALOG);
-        Map<String, String> messages = messages(context, config);
+        Map<String, String> messages = new HashMap<>();
+        int slots = EscMenu.slotCount(readLanguages(context, config, messages));
+        Component title = LABELS.deserialize(title(config.getString("esc-menu.title", ""),
+                messages.getOrDefault("menu.server-menu", "Server Menu")));
         DialogType type = "button".equalsIgnoreCase(config.getString("esc-menu.style", "menu"))
                 ? DialogType.notice(fullMenuButton(config, messages, 200))
                 : menu(context, messages, config.getBoolean("esc-menu.admin-button", true));
 
-        context.getLifecycleManager().registerEventHandler(RegistryEvents.DIALOG.compose().newHandler(event ->
-                event.registry().register(key, builder -> builder
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.DIALOG.compose().newHandler(event -> {
+            for (int slot = 0; slot < slots; slot++) {
+                event.registry().register(TypedKey.create(RegistryKey.DIALOG, EscMenu.slotKey(slot)), builder -> builder
                         .base(DialogBase.builder(title).canCloseWithEscape(true).pause(false)
                                 .afterAction(DialogBase.DialogAfterAction.CLOSE).build())
-                        .type(type))));
+                        .type(type));
+            }
+        }));
 
         context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.DIALOG), event -> {
             event.registrar().addToTag(DialogTagKeys.PAUSE_SCREEN_ADDITIONS, List.of(key));
@@ -69,16 +73,32 @@ public final class SMPCoreBootstrap implements PluginBootstrap {
         });
     }
 
-    /** Message text in the server language, read before the plugin's language system exists. */
-    private static Map<String, String> messages(BootstrapContext context, YamlConfiguration config) {
+    /**
+     * Fills {@code messages} with text in the server language, read before the plugin's language system exists,
+     * and returns how many languages there are.
+     */
+    private static int readLanguages(BootstrapContext context, YamlConfiguration config, Map<String, String> messages) {
         String forced = config.getString("language.forced", "");
         String locale = forced == null || forced.isBlank() ? config.getString("language.default", "en_us") : forced;
+        Path installed = context.getDataDirectory().resolve("languages");
         try (FileSystem jar = FileSystems.newFileSystem(context.getPluginSource())) {
-            return EscMenu.messages(context.getDataDirectory().resolve("languages"), jar.getPath("languages"), locale);
+            messages.putAll(EscMenu.messages(installed, jar.getPath("languages"), locale));
+            return EscMenu.languages(installed, jar.getPath("languages")).size();
         } catch (Exception e) {
             context.getLogger().warn("Could not read the language files for the pause screen menu: {}", e.getMessage());
-            return Map.of();
+            return 0;
         }
+    }
+
+    /**
+     * The pause screen button text: {@code esc-menu.title} when set, else {@code menu.server-menu} in the language.
+     * "Server Menu" was the bundled value before the title was translated, so it counts as not set.
+     */
+    public static String title(String configured, String translated) {
+        if (configured == null || configured.isBlank() || configured.equals("Server Menu")) {
+            return translated;
+        }
+        return configured;
     }
 
     // Labels are plain text; the colour tags of the language files have no meaning before the plugin starts.
@@ -91,11 +111,16 @@ public final class SMPCoreBootstrap implements PluginBootstrap {
      * its own translated name, so it is treated like an empty value.
      */
     private static ActionButton fullMenuButton(YamlConfiguration config, Map<String, String> messages, int width) {
-        String text = config.getString("esc-menu.button", "");
-        if (text == null || text.isBlank() || text.equals("Open")) {
-            text = messages.getOrDefault("menu.open-full", "Full menu");
-        }
+        String text = buttonText(config.getString("esc-menu.button", ""), messages.getOrDefault("menu.open-full", "Full menu"));
         return ActionButton.builder(LABELS.deserialize(text)).width(width).action(DialogAction.customClick(OPEN_MENU, null)).build();
+    }
+
+    /** {@code esc-menu.button} when set, else the translated text. */
+    public static String buttonText(String configured, String translated) {
+        if (configured == null || configured.isBlank() || configured.equals("Open")) {
+            return translated;
+        }
+        return configured;
     }
 
     /** The menu itself: one button per entry of an enabled module, then Administration. */
@@ -111,6 +136,9 @@ public final class SMPCoreBootstrap implements PluginBootstrap {
             String label = messages.getOrDefault(item.labelKey(), item.id());
             buttons.add(ActionButton.builder(LABELS.deserialize(label)).width(150)
                     .action(DialogAction.customClick(EscMenu.clickKey(item), null)).build());
+        }
+        if (buttons.isEmpty()) {
+            return DialogType.notice(); // a multi-action dialog needs at least one button
         }
         return DialogType.multiAction(buttons).columns(2).build();
     }

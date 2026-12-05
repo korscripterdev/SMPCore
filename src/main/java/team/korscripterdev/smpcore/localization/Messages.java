@@ -19,6 +19,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
 import java.util.logging.Logger;
 
 /**
@@ -31,6 +33,7 @@ public final class Messages {
     private final MiniMessage miniMessage = MiniMessage.miniMessage();
     private final Map<UUID, String> chosenLocales = new ConcurrentHashMap<>();
     private final Set<String> reportedMissing = ConcurrentHashMap.newKeySet();
+    private final List<Consumer<UUID>> localeListeners = new CopyOnWriteArrayList<>();
 
     private volatile LanguageStore store;
     private volatile String serverLocale = Locales.FALLBACK;
@@ -51,6 +54,15 @@ public final class Messages {
         this.detectClientLocale = detectClientLocale;
         this.styles = buildStyles(styleDefinitions);
         this.reportedMissing.clear();
+        localeListeners.forEach(listener -> listener.accept(null));
+    }
+
+    /**
+     * Called after a player's language choice changes, with their id, and after the language settings or files
+     * change, with null for everyone.
+     */
+    public void onLocaleChange(Consumer<UUID> listener) {
+        localeListeners.add(listener);
     }
 
     public LanguageStore store() {
@@ -71,6 +83,7 @@ public final class Messages {
         } else {
             chosenLocales.put(player, locale);
         }
+        localeListeners.forEach(listener -> listener.accept(player));
     }
 
     public String chosenLocale(UUID player) {
@@ -82,17 +95,28 @@ public final class Messages {
     }
 
     public String localeOf(CommandSender sender) {
+        if (sender instanceof Player player) {
+            return localeOf(player.getUniqueId(), Locales.of(player.locale()));
+        }
+        return forcedLocale.isEmpty() ? serverLocale : forcedLocale;
+    }
+
+    /**
+     * The language of a player who may still be connecting: the forced language, else their own choice, else the
+     * language their client reports (when detection is on), else the server language. Safe to call from any thread.
+     *
+     * @param clientLocale the client's language code such as {@code ko_kr}, may be null or empty
+     */
+    public String localeOf(UUID player, String clientLocale) {
         if (!forcedLocale.isEmpty()) {
             return forcedLocale;
         }
-        if (sender instanceof Player player) {
-            String chosen = chosenLocales.get(player.getUniqueId());
-            if (chosen != null) {
-                return chosen;
-            }
-            if (detectClientLocale) {
-                return Locales.resolve(Locales.of(player.locale()), availableLocales()).orElse(serverLocale);
-            }
+        String chosen = chosenLocales.get(player);
+        if (chosen != null) {
+            return chosen;
+        }
+        if (detectClientLocale && clientLocale != null && !clientLocale.isEmpty()) {
+            return Locales.resolve(clientLocale, availableLocales()).orElse(serverLocale);
         }
         return serverLocale;
     }

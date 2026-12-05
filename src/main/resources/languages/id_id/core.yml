@@ -29,6 +29,7 @@ menu:
   save: "Simpan"
   open-full: "Menu lengkap"
   unavailable: "<error>Itu sedang tidak tersedia untukmu."
+  server-menu: "Menu Server"
 arg:
   player: "pemain"
   query: "pencarian"

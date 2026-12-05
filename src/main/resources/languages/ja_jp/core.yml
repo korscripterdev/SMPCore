@@ -29,6 +29,7 @@ menu:
   save: "保存"
   open-full: "すべてのメニュー"
   unavailable: "<error>今は利用できません。"
+  server-menu: "サーバーメニュー"
 arg:
   player: "プレイヤー"
   query: "検索語"

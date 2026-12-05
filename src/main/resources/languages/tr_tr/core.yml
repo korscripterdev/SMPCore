@@ -29,6 +29,7 @@ menu:
   save: "Kaydet"
   open-full: "Tüm menü"
   unavailable: "<error>Bu şu anda senin için kullanılabilir değil."
+  server-menu: "Sunucu Menüsü"
 arg:
   player: "oyuncu"
   query: "arama"

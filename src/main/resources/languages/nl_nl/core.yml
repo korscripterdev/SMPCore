@@ -29,6 +29,7 @@ menu:
   save: "Opslaan"
   open-full: "Volledig menu"
   unavailable: "<error>Dat is nu niet beschikbaar voor jou."
+  server-menu: "Servermenu"
 arg:
   player: "speler"
   query: "zoekterm"

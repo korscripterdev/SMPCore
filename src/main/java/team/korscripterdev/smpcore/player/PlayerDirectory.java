@@ -13,10 +13,12 @@ import team.korscripterdev.smpcore.storage.Migration;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -30,7 +32,9 @@ public final class PlayerDirectory implements PlayerLookup, Listener {
     public static final List<Migration> MIGRATIONS = List.of(Migration.of(1,
             "CREATE TABLE players (uuid TEXT PRIMARY KEY, name TEXT NOT NULL, name_lower TEXT NOT NULL, "
                     + "first_join INTEGER NOT NULL, last_seen INTEGER NOT NULL, locale TEXT, playtime_seconds INTEGER NOT NULL DEFAULT 0)",
-            "CREATE INDEX players_name ON players(name_lower)"));
+            "CREATE INDEX players_name ON players(name_lower)"),
+            // what the pause-screen menu last saw of each player's permissions, see PauseMenus
+            Migration.of(2, "ALTER TABLE players ADD COLUMN menu_permissions TEXT"));
 
     /** Join information other modules (welcome, mail) read during the same join event. */
     public record JoinInfo(boolean firstJoin, long previousLastSeen) {
@@ -43,6 +47,7 @@ public final class PlayerDirectory implements PlayerLookup, Listener {
     private final Map<UUID, Long> sessionStart = new ConcurrentHashMap<>();
     private final Map<UUID, Long> storedPlaytime = new ConcurrentHashMap<>();
     private final Map<UUID, JoinInfo> lastJoin = new ConcurrentHashMap<>();
+    private final Map<UUID, Map<String, Boolean>> menuPermissions = new ConcurrentHashMap<>();
 
     public PlayerDirectory(Database database, Messages messages) {
         this.database = database;
@@ -52,7 +57,7 @@ public final class PlayerDirectory implements PlayerLookup, Listener {
     public void loadAll() {
         database.sync(c -> {
             try (PreparedStatement statement = c.prepareStatement(
-                    "SELECT uuid, name, first_join, last_seen, locale, playtime_seconds FROM players");
+                    "SELECT uuid, name, first_join, last_seen, locale, playtime_seconds, menu_permissions FROM players");
                  ResultSet rs = statement.executeQuery()) {
                 while (rs.next()) {
                     UUID uuid = UUID.fromString(rs.getString(1));
@@ -63,6 +68,10 @@ public final class PlayerDirectory implements PlayerLookup, Listener {
                         messages.setChosenLocale(uuid, locale);
                     }
                     storedPlaytime.put(uuid, rs.getLong(6));
+                    Map<String, Boolean> permissions = decodePermissions(rs.getString(7));
+                    if (!permissions.isEmpty()) {
+                        menuPermissions.put(uuid, permissions);
+                    }
                 }
             }
             return null;
@@ -118,6 +127,57 @@ public final class PlayerDirectory implements PlayerLookup, Listener {
             }
             return null;
         });
+    }
+
+    /**
+     * The permissions a player had the last time the pause-screen menu checked them. That menu is sent while the
+     * player is still connecting, before their permissions can be asked, so it starts from these.
+     */
+    public Map<String, Boolean> menuPermissions(UUID uuid) {
+        return menuPermissions.getOrDefault(uuid, Map.of());
+    }
+
+    /** Remembers and stores the permissions the pause-screen menu saw; nothing is written when they did not change. */
+    public CompletableFuture<Void> setMenuPermissions(UUID uuid, Map<String, Boolean> permissions) {
+        Map<String, Boolean> copy = Map.copyOf(permissions);
+        if (copy.equals(menuPermissions.put(uuid, copy))) {
+            return CompletableFuture.completedFuture(null);
+        }
+        String encoded = encodePermissions(copy);
+        return database.query(c -> {
+            try (PreparedStatement statement = c.prepareStatement("UPDATE players SET menu_permissions = ? WHERE uuid = ?")) {
+                statement.setString(1, encoded);
+                statement.setString(2, uuid.toString());
+                statement.executeUpdate();
+            }
+            return null;
+        });
+    }
+
+    /** {@code node=1;other=0}, sorted so the same permissions always give the same text. */
+    static String encodePermissions(Map<String, Boolean> permissions) {
+        StringBuilder out = new StringBuilder();
+        for (Map.Entry<String, Boolean> entry : new TreeMap<>(permissions).entrySet()) {
+            if (!out.isEmpty()) {
+                out.append(';');
+            }
+            out.append(entry.getKey()).append('=').append(entry.getValue() ? '1' : '0');
+        }
+        return out.toString();
+    }
+
+    static Map<String, Boolean> decodePermissions(String text) {
+        if (text == null || text.isBlank()) {
+            return Map.of();
+        }
+        Map<String, Boolean> permissions = new HashMap<>();
+        for (String part : text.split(";")) {
+            int split = part.lastIndexOf('=');
+            if (split > 0) {
+                permissions.put(part.substring(0, split), part.substring(split + 1).equals("1"));
+            }
+        }
+        return Map.copyOf(permissions);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

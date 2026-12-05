@@ -23,19 +23,20 @@ styles:
   highlight: yellow
 
 esc-menu:
-  # Adds a button to the pause screen that opens the SMPCore menu. Requires a server restart to change.
+  # Adds the SMPCore menu to the pause screen. Requires a server restart to change.
   enabled: true
   # Also list the menu under the client's quick actions key. Requires a restart.
   quick-actions: true
-  # menu: the pause screen entry is the menu itself (homes, friends, chat, ...), labelled in the server language.
-  # Every player sees the same buttons; one a player cannot use says so when clicked.
-  # button: one button that opens the personal menu in each player's language. Requires a restart.
+  # Each player's pause screen menu is in their own language and shows only what they may use. A language change
+  # shows on their next ESC. The settings below apply from a player's next connection, no restart needed.
+  # menu: the pause screen entry is the menu itself (homes, friends, chat, ...).
+  # button: one button that opens the personal menu.
   style: menu
-  # Show the Administration button in the menu style. Only staff can open it. Requires a restart.
+  # Show the Administration button in the menu style, to players with access to anything in it.
   admin-button: true
-  # Title of the pause screen entry (MiniMessage). Requires a restart.
-  title: "Server Menu"
-  # Text of the single button in the button style (MiniMessage). Empty uses "Full menu" from the server language.
+  # Title of the pause screen entry (MiniMessage). Empty uses "Server Menu" in each player's language.
+  title: ""
+  # Text of the single button in the button style (MiniMessage). Empty uses "Full menu" in each player's language.
   button: ""
 
 dialogs:

@@ -29,6 +29,7 @@ menu:
   save: "حفظ"
   open-full: "القائمة الكاملة"
   unavailable: "<error>هذا غير متاح لك الآن."
+  server-menu: "قائمة الخادم"
 arg:
   player: "لاعب"
   query: "بحث"

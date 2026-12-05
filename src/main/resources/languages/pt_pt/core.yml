@@ -29,6 +29,7 @@ menu:
   save: "Guardar"
   open-full: "Menu completo"
   unavailable: "<error>Isso não está disponível para ti neste momento."
+  server-menu: "Menu do servidor"
 arg:
   player: "jogador"
   query: "pesquisa"

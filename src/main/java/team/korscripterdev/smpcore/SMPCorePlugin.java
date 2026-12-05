@@ -33,6 +33,7 @@ import team.korscripterdev.smpcore.module.Declarations;
 import team.korscripterdev.smpcore.module.ModuleManager;
 import team.korscripterdev.smpcore.module.SmpModule;
 import team.korscripterdev.smpcore.permission.PermissionService;
+import team.korscripterdev.smpcore.pausemenu.PauseMenus;
 import team.korscripterdev.smpcore.player.PlayerDirectory;
 import team.korscripterdev.smpcore.registry.FeatureDefinition;
 import team.korscripterdev.smpcore.registry.FeatureRegistry;
@@ -55,6 +56,7 @@ public final class SMPCorePlugin extends JavaPlugin implements Listener {
     private Database database;
     private AuditLog audit;
     private PermissionService permissions;
+    private PauseMenus pauseMenus;
 
     @Override
     public void onEnable() {
@@ -143,6 +145,7 @@ public final class SMPCorePlugin extends JavaPlugin implements Listener {
         }
         modules.loadStateFile(moduleFile);
         modules.enableConfigured();
+        pauseMenus = PauseMenus.start(core);
 
         long enabled = modules.modules().stream().filter(m -> modules.isEnabled(m.id())).count();
         getLogger().info("Enabled " + enabled + " of " + modules.modules().size() + " modules, "
@@ -205,6 +208,9 @@ public final class SMPCorePlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onDisable() {
+        if (pauseMenus != null) {
+            pauseMenus.stop();
+        }
         if (core != null && core.modules() != null) {
             core.modules().disableAll();
         }

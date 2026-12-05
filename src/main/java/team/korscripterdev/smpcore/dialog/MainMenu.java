@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 /**
  * The per-player menu opened from the pause screen or /smpcore menu. Modules contribute entries; each
@@ -50,9 +51,17 @@ public final class MainMenu {
     }
 
     public List<Entry> visible(Player player, Section section) {
+        return visible(section, node -> permissions.has(player, node));
+    }
+
+    /**
+     * Entries of a section whose feature is active and whose permission {@code allowed} grants, in menu order.
+     * The pause-screen menu uses this with permissions guessed before the player has joined.
+     */
+    public List<Entry> visible(Section section, Predicate<String> allowed) {
         List<Entry> visible = new ArrayList<>();
         for (Entry entry : entries.values()) {
-            if (entry.section() == section && features.isActive(entry.feature()) && permissions.has(player, entry.permission())) {
+            if (entry.section() == section && features.isActive(entry.feature()) && allowed.test(entry.permission())) {
                 visible.add(entry);
             }
         }
@@ -65,8 +74,8 @@ public final class MainMenu {
     }
 
     /**
-     * Opens one entry directly, as the pause-screen list does. The list is the same for everyone, so the
-     * feature and the permission are checked here.
+     * Opens one entry directly, as the pause-screen menu does. That menu is built while the player connects, from
+     * guessed permissions, so the feature and the permission are checked again here.
      */
     public void openEntry(Player player, String id) {
         if (id.equals("admin")) {

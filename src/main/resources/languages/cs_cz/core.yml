@@ -29,6 +29,7 @@ menu:
   save: "Uložit"
   open-full: "Celé menu"
   unavailable: "<error>Tohle teď nemáš k dispozici."
+  server-menu: "Menu serveru"
 arg:
   player: "hráč"
   query: "hledat"

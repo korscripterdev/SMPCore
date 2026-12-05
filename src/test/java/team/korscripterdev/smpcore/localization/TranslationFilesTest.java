@@ -12,9 +12,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Every supported language must have exactly the keys and placeholders of en_us and parse as MiniMessage.
  */
-class TranslationFilesTest {
+public class TranslationFilesTest {
 
-    static LanguageStore bundled(List<String> problems) throws Exception {
+    public static LanguageStore bundled(List<String> problems) throws Exception {
         Path resources = Path.of(System.getProperty("smpcore.resources", "src/main/resources"));
         return LanguageStore.load(resources.resolve("languages"), problems);
     }
