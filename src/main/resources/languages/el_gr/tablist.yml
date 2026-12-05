@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Παίκτες: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>Πάτησε ESC για το μενού\n"
+  info-header: "Ο <accent><player></accent> στη λίστα παικτών:"
+  info-name: "<info>Όνομα: <name>"
+  info-weight: "<info>Βάρος <highlight><weight></highlight> (δικαίωμα <permission_weight>, ομάδα <group> <group_weight>)"
+  info-world: "<info>Κόσμος <world>, κρυμμένοι παίκτες άλλων κόσμων: <hidden>"
+  inactive: "<warn>Το SMPCore δεν διαχειρίζεται τώρα τη λίστα παικτών (πολιτική <policy>, άλλα πρόσθετα: <plugins>)."
+  refreshed: "<success>Η λίστα παικτών ανανεώθηκε για <count> παίκτες."

@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Oyuncular: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>Menü için ESC'ye bas\n"
+  info-header: "<accent><player></accent> oyuncu listesinde:"
+  info-name: "<info>Ad: <name>"
+  info-weight: "<info>Ağırlık <highlight><weight></highlight> (izin <permission_weight>, grup <group> <group_weight>)"
+  info-world: "<info>Dünya <world>, diğer dünyalardan <hidden> oyuncu ondan gizlendi"
+  inactive: "<warn>SMPCore şu anda oyuncu listesine karışmıyor (politika <policy>, diğer eklentiler: <plugins>)."
+  refreshed: "<success>Oyuncu listesi <count> oyuncu için yenilendi."

@@ -34,6 +34,7 @@ chat prefixes, and `prefixes.policy` in `modules/chat/config.yml` decides betwee
 | friends | Friend requests, favourites, join notices, friend chat, friends menu |
 | party | Parties with invitations, open parties, a leader who can remove members and hand over, friendly fire switch, party chat, teleporting to members, member menu |
 | guild | Guilds kept in the database: name and tag, owner, officers and members with configurable rights, invitations or open joining, a shared home, a bank in the default currency, alliances, guild and ally chat, friendly fire and ally protection, rankings, member menu |
+| tablist | Player list header and footer in each player's language, names with chat prefix, suffix and guild tag, order by permission or group weight, optionally only players of the same world or world group; steps aside for the TAB plugin |
 | combat | Combat tag, command rules (blacklist, whitelist, block all, allow all, permission, custom), logout punishment, safe zones with an escape wall that fades red → orange → yellow → clear, personal PvP switch |
 | mail | Mail to online and offline players with items attached; items are never deleted by the mail system |
 | welcome | Join and leave messages in each reader's language, one-time starter kit, MOTD, welcome back |

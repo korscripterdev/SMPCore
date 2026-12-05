@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Players: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>Press ESC for the menu\n"
+  info-header: "<accent><player></accent> in the player list:"
+  info-name: "<info>Name: <name>"
+  info-weight: "<info>Weight <highlight><weight></highlight> (permission <permission_weight>, group <group> <group_weight>)"
+  info-world: "<info>World <world>, <hidden> players of other worlds hidden from them"
+  inactive: "<warn>SMPCore leaves the player list alone right now (policy <policy>, other plugins: <plugins>)."
+  refreshed: "<success>Player list refreshed for <count> players."

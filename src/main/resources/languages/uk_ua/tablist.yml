@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Гравці: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Пінг <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>Натисніть ESC, щоб відкрити меню\n"
+  info-header: "<accent><player></accent> у списку гравців:"
+  info-name: "<info>Ім'я: <name>"
+  info-weight: "<info>Вага <highlight><weight></highlight> (право <permission_weight>, група <group> <group_weight>)"
+  info-world: "<info>Світ <world>, приховано гравців з інших світів: <hidden>"
+  inactive: "<warn>Зараз SMPCore не керує списком гравців (політика <policy>, інші плагіни: <plugins>)."
+  refreshed: "<success>Список гравців оновлено для <count> гравців."

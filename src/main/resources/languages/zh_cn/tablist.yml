@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>玩家: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>延迟 <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>按 ESC 打开菜单\n"
+  info-header: "<accent><player></accent> 在玩家列表中的显示:"
+  info-name: "<info>名称: <name>"
+  info-weight: "<info>权重 <highlight><weight></highlight> (权限 <permission_weight>，组 <group> <group_weight>)"
+  info-world: "<info>世界 <world>，对其隐藏了其他世界的 <hidden> 名玩家"
+  inactive: "<warn>SMPCore 目前不管理玩家列表 (策略 <policy>，其他插件: <plugins>)。"
+  refreshed: "<success>已为 <count> 名玩家刷新玩家列表。"

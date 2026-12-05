@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Hráči: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>Stlač ESC pre menu\n"
+  info-header: "<accent><player></accent> v zozname hráčov:"
+  info-name: "<info>Meno: <name>"
+  info-weight: "<info>Váha <highlight><weight></highlight> (oprávnenie <permission_weight>, skupina <group> <group_weight>)"
+  info-world: "<info>Svet <world>, skrytí hráči z iných svetov: <hidden>"
+  inactive: "<warn>SMPCore teraz zoznam hráčov nespravuje (zásada <policy>, iné pluginy: <plugins>)."
+  refreshed: "<success>Zoznam hráčov obnovený pre <count> hráčov."

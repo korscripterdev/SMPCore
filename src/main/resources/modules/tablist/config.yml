@@ -1,0 +1,39 @@
+# Player list (TAB) settings. The header and footer come from each player's language file (tablist.header and
+# tablist.footer) unless header or footer below is filled in.
+
+# AUTO and PREFER_EXTERNAL: fill in the player list unless one of external-plugins is running.
+# INTERNAL and PREFER_INTERNAL: always fill it in. EXTERNAL and DISABLED: leave the list alone.
+policy: AUTO
+# Plugins that manage the player list themselves.
+external-plugins:
+  - TAB
+
+# How often names, order and header are brought up to date. Range 500ms to 1m.
+refresh-interval: 2s
+
+# Lines that replace the translated header or footer for every player. Empty uses each player's language.
+# MiniMessage, with <online>, <max>, <tps>, <mspt>, <ping>, <world>, <player>, <time> and %smpcore_...% values.
+header: []
+footer: []
+
+# How each player's name is shown. MiniMessage with <prefix>, <suffix>, <group> (from the chat module),
+# <player>, <display_name>, <guild_tag>, <ping>, <world> and %smpcore_...% values of that player.
+name-format: "<prefix><player><suffix><guild_tag>"
+# What <guild_tag> shows for players in a guild; <tag> is the guild's tag.
+guild-tag-format: " <dark_gray>[<gray><tag></gray>]"
+
+sort:
+  # Players with smpcore.tablist.weight.<n> are listed by n, highest first.
+  permission-weights: true
+  # Weight per chat group (from LuckPerms, Vault or the chat module's own list). The higher of the two counts.
+  groups:
+    admin: 100
+    moderator: 50
+    vip: 10
+
+per-world:
+  # Only list the players of the same world.
+  enabled: false
+  # Worlds whose players still see each other, comma separated.
+  groups:
+    - "world, world_nether, world_the_end"

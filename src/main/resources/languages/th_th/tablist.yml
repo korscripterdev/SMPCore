@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>ผู้เล่น: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>ปิง <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>กด ESC เพื่อเปิดเมนู\n"
+  info-header: "<accent><player></accent> ในรายชื่อผู้เล่น:"
+  info-name: "<info>ชื่อ: <name>"
+  info-weight: "<info>น้ำหนัก <highlight><weight></highlight> (สิทธิ์ <permission_weight>, กลุ่ม <group> <group_weight>)"
+  info-world: "<info>โลก <world>, ผู้เล่นจากโลกอื่นที่ซ่อนไว้: <hidden>"
+  inactive: "<warn>ตอนนี้ SMPCore ไม่ได้จัดการรายชื่อผู้เล่น (นโยบาย <policy>, ปลั๊กอินอื่น: <plugins>)"
+  refreshed: "<success>รีเฟรชรายชื่อผู้เล่นให้ผู้เล่น <count> คนแล้ว"

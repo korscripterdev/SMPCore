@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Játékosok: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>A menühöz nyomd meg az ESC-et\n"
+  info-header: "<accent><player></accent> a játékoslistában:"
+  info-name: "<info>Név: <name>"
+  info-weight: "<info>Súly <highlight><weight></highlight> (jogosultság <permission_weight>, csoport <group> <group_weight>)"
+  info-world: "<info>Világ <world>, más világok elrejtett játékosai: <hidden>"
+  inactive: "<warn>Az SMPCore most nem kezeli a játékoslistát (szabály <policy>, más pluginok: <plugins>)."
+  refreshed: "<success>A játékoslista frissítve <count> játékosnak."

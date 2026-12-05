@@ -164,6 +164,16 @@ officers and members may do (invite, kick, promote, set-home, withdraw, descript
 (`smpcore.guild.members.unlimited` for no limit), otherwise `default-members`. An alliance forms when both guilds
 ask for it; disbanding pays the bank out to the owner.
 
+## Player list
+
+| Command | Short | Permission |
+|---|---|---|
+| `/tablist [info] [player]` | `/tl i` | `smpcore.tablist.info` |
+| `/tablist refresh` | `/tl rf` | `smpcore.tablist.refresh` |
+
+Players are listed by the highest `smpcore.tablist.weight.<n>` they were given and the weight of their chat group
+(`sort.groups`), highest first. Only nodes that were set count, so operators are not moved to the top.
+
 ## Combat
 
 | Command | Short | Permission |

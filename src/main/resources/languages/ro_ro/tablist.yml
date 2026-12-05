@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Jucători: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>Apasă ESC pentru meniu\n"
+  info-header: "<accent><player></accent> în lista de jucători:"
+  info-name: "<info>Nume: <name>"
+  info-weight: "<info>Greutate <highlight><weight></highlight> (permisiune <permission_weight>, grup <group> <group_weight>)"
+  info-world: "<info>Lumea <world>, jucători din alte lumi ascunși pentru el: <hidden>"
+  inactive: "<warn>SMPCore nu se ocupă acum de lista de jucători (politică <policy>, alte pluginuri: <plugins>)."
+  refreshed: "<success>Lista de jucători reîmprospătată pentru <count> jucători."

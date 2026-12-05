@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.permissions.PermissionDefault;
+import team.korscripterdev.smpcore.api.chat.PlayerMeta;
 import team.korscripterdev.smpcore.command.SubcommandRouter;
 import team.korscripterdev.smpcore.command.Suggester;
 import team.korscripterdev.smpcore.core.SMPCore;
@@ -218,6 +219,22 @@ public final class ChatModule implements SmpModule {
     public void enable(ModuleContext context) {
         registerPlaceholders(context);
         apply(context);
+        context.provide(PlayerMeta.class, new PlayerMeta() {
+            @Override
+            public Component prefix(Player player) {
+                return prefixes.component(prefixes.of(player).meta().prefix());
+            }
+
+            @Override
+            public Component suffix(Player player) {
+                return prefixes.component(prefixes.of(player).meta().suffix());
+            }
+
+            @Override
+            public String group(Player player) {
+                return prefixes.of(player).meta().group();
+            }
+        });
         store = new ChatStore(core.database());
         service.loadCustom();
         service.loadMutes();

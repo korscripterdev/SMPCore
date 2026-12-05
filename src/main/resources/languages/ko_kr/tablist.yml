@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>접속자: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>핑 <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>ESC를 누르면 메뉴가 열립니다\n"
+  info-header: "<accent><player></accent> 님의 플레이어 목록 표시:"
+  info-name: "<info>이름: <name>"
+  info-weight: "<info>가중치 <highlight><weight></highlight> (권한 <permission_weight>, 그룹 <group> <group_weight>)"
+  info-world: "<info>월드 <world>, 다른 월드 플레이어 <hidden>명이 목록에서 숨겨짐"
+  inactive: "<warn>지금은 SMPCore가 플레이어 목록을 관리하지 않습니다 (정책 <policy>, 다른 플러그인: <plugins>)."
+  refreshed: "<success>플레이어 <count>명의 목록을 새로 고쳤습니다."

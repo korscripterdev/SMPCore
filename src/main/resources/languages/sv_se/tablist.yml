@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Spelare: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>Tryck på ESC för menyn\n"
+  info-header: "<accent><player></accent> i spelarlistan:"
+  info-name: "<info>Namn: <name>"
+  info-weight: "<info>Vikt <highlight><weight></highlight> (behörighet <permission_weight>, grupp <group> <group_weight>)"
+  info-world: "<info>Värld <world>, <hidden> spelare från andra världar dolda för dem"
+  inactive: "<warn>SMPCore lämnar spelarlistan i fred just nu (policy <policy>, andra plugins: <plugins>)."
+  refreshed: "<success>Spelarlistan uppdaterad för <count> spelare."

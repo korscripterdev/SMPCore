@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Pemain: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>Tekan ESC untuk menu\n"
+  info-header: "<accent><player></accent> di daftar pemain:"
+  info-name: "<info>Nama: <name>"
+  info-weight: "<info>Bobot <highlight><weight></highlight> (izin <permission_weight>, grup <group> <group_weight>)"
+  info-world: "<info>Dunia <world>, pemain dunia lain yang disembunyikan darinya: <hidden>"
+  inactive: "<warn>SMPCore sedang tidak mengatur daftar pemain (kebijakan <policy>, plugin lain: <plugins>)."
+  refreshed: "<success>Daftar pemain diperbarui untuk <count> pemain."

@@ -14,6 +14,7 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
@@ -134,11 +135,19 @@ public final class PlaceholderRegistry {
 
     /** Replaces every {@code %smpcore_...%} in {@code text}; unknown ones are left as they are. */
     public String apply(OfflinePlayer player, String text) {
+        return apply(player, text, UnaryOperator.identity());
+    }
+
+    /**
+     * Like {@link #apply(OfflinePlayer, String)}, with each value passed through {@code escape} first, for
+     * example to keep a value from being read as MiniMessage tags.
+     */
+    public String apply(OfflinePlayer player, String text, UnaryOperator<String> escape) {
         Matcher matcher = IN_TEXT.matcher(text);
         StringBuilder out = new StringBuilder();
         while (matcher.find()) {
             String value = resolve(player, matcher.group(1));
-            matcher.appendReplacement(out, Matcher.quoteReplacement(value == null ? matcher.group() : value));
+            matcher.appendReplacement(out, Matcher.quoteReplacement(value == null ? matcher.group() : escape.apply(value)));
         }
         matcher.appendTail(out);
         return out.toString();

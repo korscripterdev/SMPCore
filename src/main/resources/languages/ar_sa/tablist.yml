@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>اللاعبون: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>البينغ <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>اضغط ESC لفتح القائمة\n"
+  info-header: "<accent><player></accent> في قائمة اللاعبين:"
+  info-name: "<info>الاسم: <name>"
+  info-weight: "<info>الوزن <highlight><weight></highlight> (الصلاحية <permission_weight>، المجموعة <group> <group_weight>)"
+  info-world: "<info>العالم <world>، لاعبو العوالم الأخرى المخفيون عنه: <hidden>"
+  inactive: "<warn>لا يدير SMPCore قائمة اللاعبين الآن (السياسة <policy>، إضافات أخرى: <plugins>)."
+  refreshed: "<success>تم تحديث قائمة اللاعبين لـ <count> لاعبًا."

@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>खिलाड़ी: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>पिंग <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>मेनू के लिए ESC दबाएँ\n"
+  info-header: "खिलाड़ी सूची में <accent><player></accent>:"
+  info-name: "<info>नाम: <name>"
+  info-weight: "<info>वज़न <highlight><weight></highlight> (अनुमति <permission_weight>, समूह <group> <group_weight>)"
+  info-world: "<info>दुनिया <world>, दूसरी दुनिया के छिपे खिलाड़ी: <hidden>"
+  inactive: "<warn>SMPCore अभी खिलाड़ी सूची नहीं संभाल रहा (नीति <policy>, दूसरे प्लगइन: <plugins>)।"
+  refreshed: "<success><count> खिलाड़ियों के लिए खिलाड़ी सूची ताज़ा की गई।"

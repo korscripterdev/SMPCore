@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Người chơi: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>Nhấn ESC để mở menu\n"
+  info-header: "<accent><player></accent> trong danh sách người chơi:"
+  info-name: "<info>Tên: <name>"
+  info-weight: "<info>Trọng số <highlight><weight></highlight> (quyền <permission_weight>, nhóm <group> <group_weight>)"
+  info-world: "<info>Thế giới <world>, người chơi thế giới khác bị ẩn với họ: <hidden>"
+  inactive: "<warn>Hiện SMPCore không quản lý danh sách người chơi (chính sách <policy>, plugin khác: <plugins>)."
+  refreshed: "<success>Đã làm mới danh sách người chơi cho <count> người chơi."

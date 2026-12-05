@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>Pelaajat: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>Avaa valikko painamalla ESC\n"
+  info-header: "<accent><player></accent> pelaajalistassa:"
+  info-name: "<info>Nimi: <name>"
+  info-weight: "<info>Paino <highlight><weight></highlight> (oikeus <permission_weight>, ryhmä <group> <group_weight>)"
+  info-world: "<info>Maailma <world>, muiden maailmojen pelaajia piilotettu: <hidden>"
+  inactive: "<warn>SMPCore ei nyt hallitse pelaajalistaa (käytäntö <policy>, muut liitännäiset: <plugins>)."
+  refreshed: "<success>Pelaajalista päivitetty <count> pelaajalle."

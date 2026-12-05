@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>שחקנים: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>פינג <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>לחץ ESC לתפריט\n"
+  info-header: "<accent><player></accent> ברשימת השחקנים:"
+  info-name: "<info>שם: <name>"
+  info-weight: "<info>משקל <highlight><weight></highlight> (הרשאה <permission_weight>, קבוצה <group> <group_weight>)"
+  info-world: "<info>עולם <world>, שחקנים מעולמות אחרים מוסתרים ממנו: <hidden>"
+  inactive: "<warn>SMPCore לא מנהל כרגע את רשימת השחקנים (מדיניות <policy>, תוספים אחרים: <plugins>)."
+  refreshed: "<success>רשימת השחקנים רועננה עבור <count> שחקנים."

@@ -1,0 +1,9 @@
+tablist:
+  header: "\n<accent><bold>SMP</bold></accent>\n<info>プレイヤー: <highlight><online></highlight>/<max>\n"
+  footer: "\n<muted>Ping <info><ping> ms</info>  ·  TPS <info><tps></info>  ·  <time>\n<muted>ESCでメニューを開く\n"
+  info-header: "<accent><player></accent> のプレイヤーリスト表示:"
+  info-name: "<info>名前: <name>"
+  info-weight: "<info>重み <highlight><weight></highlight> (権限 <permission_weight>、グループ <group> <group_weight>)"
+  info-world: "<info>ワールド <world>、他のワールドのプレイヤー <hidden> 人を非表示"
+  inactive: "<warn>今は SMPCore がプレイヤーリストを管理していません (ポリシー <policy>、他のプラグイン: <plugins>)。"
+  refreshed: "<success><count> 人のプレイヤーリストを更新しました。"

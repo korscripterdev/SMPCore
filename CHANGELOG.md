@@ -26,6 +26,10 @@ Not yet tested on a running server.
   default currency paid out to the owner on disbanding, alliances formed by both sides, guild and ally chat,
   friendly fire and ally protection, rankings by members or bank, a member menu, guild size per permission and a
   `Guilds` API for other plugins
+- Player list: header and footer in each player's language (or own lines from the config) with online count,
+  TPS, ping, world and time; names with chat prefix, suffix and guild tag; order by `smpcore.tablist.weight.<n>`
+  and group weight; optional per-world lists with world groups; steps aside for the TAB plugin as `policy` says.
+  The chat module now offers prefixes, suffixes and groups to other modules and plugins (`PlayerMeta`)
 - Combat tagging with six command policies, logout punishment, movement restrictions, safe zones, escape wall
   and a personal PvP switch
 - Mail with attached items

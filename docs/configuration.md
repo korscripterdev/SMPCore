@@ -81,6 +81,10 @@ used. The economy is offered through Vault this way; `/eco vault` shows which ec
 - `modules/guild/config.yml`: name and tag length, description length, default guild size, price of founding a
   guild, invitation lifetime, most allies, friendly fire in new guilds, protection between allies, join notices,
   and `roles`: what officers and members may do. Guilds are kept in the database
+- `modules/tablist/config.yml`: policy towards other player list plugins (`external-plugins`, TAB by default),
+  refresh interval, header and footer lines that replace the translated ones (`tablist.header` and
+  `tablist.footer` in the language files), the name format with `<prefix>`, `<suffix>`, `<guild_tag>` and more,
+  sorting by permission and group weight, and per-world lists with world groups
 - `modules/combat/config.yml`: tag time, display, command policy, logout action, restrictions, safe zones and
   escape wall, PvP switch
 - `modules/mail/config.yml`: inbox size, message length, join notice
