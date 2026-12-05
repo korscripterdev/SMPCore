@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "Снова показывать сообщения <player>"
   hover-unmute: "Снова разрешить <player> писать в чат"
+  prefix:
+    info: "<info><player></info> <muted>префикс:</muted> <prefix> <muted>суффикс:</muted> <suffix> <muted>группа:</muted> <group>"
+    none: "<muted>нет"
+    source: "<muted>Политика <policy>, источник: <source>."
+    source-none: "нет источника"
+    source-own: "список SMPCore"
+    source-luckperms: "LuckPerms"
+    source-vault: "чат-сервис Vault"
+    source-mixed: "список SMPCore и плагин прав"

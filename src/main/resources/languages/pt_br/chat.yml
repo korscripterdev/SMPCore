@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "Voltar a ver as mensagens de <player>"
   hover-unmute: "Deixar <player> falar de novo"
+  prefix:
+    info: "<info><player></info> <muted>prefixo:</muted> <prefix> <muted>sufixo:</muted> <suffix> <muted>grupo:</muted> <group>"
+    none: "<muted>nenhum"
+    source: "<muted>Política <policy>, origem: <source>."
+    source-none: "sem origem"
+    source-own: "a lista do SMPCore"
+    source-luckperms: "LuckPerms"
+    source-vault: "o serviço de chat do Vault"
+    source-mixed: "a lista do SMPCore e o plugin de permissões"

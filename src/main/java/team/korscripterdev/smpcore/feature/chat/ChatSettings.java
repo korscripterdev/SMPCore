@@ -40,7 +40,7 @@ record ChatSettings(
     static final Pattern CHANNEL_ID = Pattern.compile("[a-z0-9_]{2,16}");
 
     static final String DEFAULT_FORMAT =
-            "<player_head> <channel> <white>|</white> <gray><name></gray> <white>></white> <white><message></white>";
+            "<player_head> <channel> <white>|</white> <prefix><gray><name></gray><suffix> <white>></white> <white><message></white>";
 
     static ChatSettings read(SettingsReader r) {
         String format = r.string("format", DEFAULT_FORMAT);

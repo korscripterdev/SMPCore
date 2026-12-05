@@ -72,7 +72,8 @@ used. The economy is offered through Vault this way; `/eco vault` shows which ec
   safe landing radius, random teleport worlds and range
 - `modules/home/config.yml`: default limit and name, default icon, blocked worlds
 - `modules/chat/config.yml`: line format, channels (letter, colour, range, world, permission, auto-join,
-  leavable), player-made channels, spam rules, word filter, mentions, sharing, private messages
+  leavable), player-made channels, spam rules, word filter, mentions, sharing, private messages, and `prefixes`:
+  the policy (above), which permission plugin to ask and SMPCore's own permission-based prefixes
 - `modules/friends/config.yml`: friend limit, open request limit, join notices
 - `modules/combat/config.yml`: tag time, display, command policy, logout action, restrictions, safe zones and
   escape wall, PvP switch

@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "Näytä taas pelaajan <player> viestit"
   hover-unmute: "Anna pelaajan <player> kirjoittaa taas"
+  prefix:
+    info: "<info><player></info> <muted>etuliite:</muted> <prefix> <muted>jälkiliite:</muted> <suffix> <muted>ryhmä:</muted> <group>"
+    none: "<muted>ei mitään"
+    source: "<muted>Käytäntö <policy>, lähde: <source>."
+    source-none: "ei lähdettä"
+    source-own: "SMPCoren luettelo"
+    source-luckperms: "LuckPerms"
+    source-vault: "Vaultin chat-palvelu"
+    source-mixed: "SMPCoren luettelo ja oikeuslisäosa"

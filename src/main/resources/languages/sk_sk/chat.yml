@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "Znova zobrazovať správy od <player>"
   hover-unmute: "Dovoliť <player> znova písať"
+  prefix:
+    info: "<info><player></info> <muted>prefix:</muted> <prefix> <muted>suffix:</muted> <suffix> <muted>skupina:</muted> <group>"
+    none: "<muted>žiadny"
+    source: "<muted>Zásada <policy>, zdroj: <source>."
+    source-none: "žiadny zdroj"
+    source-own: "zoznam SMPCore"
+    source-luckperms: "LuckPerms"
+    source-vault: "chatová služba Vault"
+    source-mixed: "zoznam SMPCore a plugin oprávnení"

@@ -30,6 +30,7 @@ public final class ChatModule implements SmpModule {
     private volatile ChatStore store;
     private volatile ChatSettings settings;
     private volatile ChatFilter filter = new ChatFilter(List.of());
+    private volatile ChatPrefixes prefixes;
 
     public ChatModule(SMPCore core) {
         this.core = core;
@@ -57,6 +58,10 @@ public final class ChatModule implements SmpModule {
 
     ChatFilter filter() {
         return filter;
+    }
+
+    ChatPrefixes prefixes() {
+        return prefixes;
     }
 
     private Suggester online() {
@@ -110,6 +115,8 @@ public final class ChatModule implements SmpModule {
         d.command("chatmutes", "cmutes").feature("mute-list").permission(P + "mute").handler(c::mutes);
         d.command("clearchat", "cc").feature("clear").permission(P + "clear").handler(c::clear);
         d.command("chatlock", "clk").feature("lock").permission(P + "lock").handler(c::lock);
+        d.command("chatprefix", "cpx").feature("prefix-info").permission(P + "prefix.info").usage("[{player}]")
+                .handler(c::prefixInfo).suggest(online());
         d.command("broadcast", "bc").feature("broadcast").permission(P + "broadcast").usage("{message}").handler(c::broadcast);
 
         d.feature("channels").setting("channels").unitTested();
@@ -188,6 +195,19 @@ public final class ChatModule implements SmpModule {
         d.permission(P + "lock", PermissionDefault.OP, "lock");
         d.permission(P + "lock.bypass", PermissionDefault.OP, "lock-bypass");
         d.permission(P + "broadcast", PermissionDefault.OP, "broadcast");
+        d.feature("prefixes").setting("prefixes.policy").setting("format");
+        d.feature("prefixes-own").setting("prefixes.own");
+        d.feature("prefixes-luckperms").integration("LuckPerms").setting("prefixes.external");
+        d.feature("prefixes-vault").integration("Vault").setting("prefixes.external");
+        d.feature("prefixes-policy").setting("prefixes.policy").unitTested();
+        d.feature("prefixes-legacy-colors").unitTested();
+        d.feature("prefix-info").permission(P + "prefix.info").command("chatprefix");
+        d.feature("prefix-info-others").permission(P + "prefix.info.others").command("chatprefix");
+        d.permission(P + "prefix.info", PermissionDefault.OP, "prefix-info");
+        d.permission(P + "prefix.info.others", PermissionDefault.OP, "prefix-info-others");
+        d.feature("placeholder-prefix").integration("PlaceholderAPI");
+        d.feature("placeholder-suffix").integration("PlaceholderAPI");
+        d.feature("placeholder-group").integration("PlaceholderAPI");
         d.feature("placeholder-channel").integration("PlaceholderAPI");
         d.feature("placeholder-channel-letter").integration("PlaceholderAPI");
         d.feature("placeholder-muted").integration("PlaceholderAPI");
@@ -225,6 +245,12 @@ public final class ChatModule implements SmpModule {
     private void apply(ModuleContext context) {
         settings = ChatSettings.read(context.settings());
         filter = new ChatFilter(settings.filterWords());
+        ChatPrefixes.Settings prefixSettings = ChatPrefixes.Settings.read(context.settings());
+        if (prefixes == null) {
+            prefixes = new ChatPrefixes(core.logger(), text -> core.messages().deserialize(text), prefixSettings);
+        } else {
+            prefixes.settings(prefixSettings);
+        }
     }
 
     private void registerPlaceholders(ModuleContext context) {
@@ -237,5 +263,12 @@ public final class ChatModule implements SmpModule {
         context.onClose(r.register(ID, "chat_muted", "placeholder-muted", (p, a) -> r.yesNo(p, service.mute(p.getUniqueId()).isPresent())));
         context.onClose(r.register(new PlaceholderRegistry.Entry("chat_locked", ID, ID + ".placeholder-locked", "", false,
                 (p, a) -> r.yesNo(p, service.locked()))));
+        // prefixes may depend on the player's permissions and world, so they are only known while they are online
+        context.onClose(r.register(ID, "chat_prefix", "placeholder-prefix", (p, a) -> p instanceof org.bukkit.entity.Player online
+                ? prefixes.legacy(prefixes.of(online).meta().prefix()) : ""));
+        context.onClose(r.register(ID, "chat_suffix", "placeholder-suffix", (p, a) -> p instanceof org.bukkit.entity.Player online
+                ? prefixes.legacy(prefixes.of(online).meta().suffix()) : ""));
+        context.onClose(r.register(ID, "chat_group", "placeholder-group", (p, a) -> p instanceof org.bukkit.entity.Player online
+                ? prefixes.of(online).meta().group() : ""));
     }
 }

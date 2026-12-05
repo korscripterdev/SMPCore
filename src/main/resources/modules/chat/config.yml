@@ -1,8 +1,9 @@
 # Chat settings.
 #
 # Line format (MiniMessage). Placeholders: <player_head> the sender's face, <channel> the coloured channel letter,
+# <prefix> and <suffix> the sender's prefix and suffix (see "prefixes" below), <group> their group name,
 # <name> the sender's display name, <message> the message. A channel may set its own "format".
-format: "<player_head> <channel> <white>|</white> <gray><name></gray> <white>></white> <white><message></white>"
+format: "<player_head> <channel> <white>|</white> <prefix><gray><name></gray><suffix> <white>></white> <white><message></white>"
 # Show the sender's face (native player head text component, no resource pack needed).
 show-heads: true
 
@@ -102,3 +103,29 @@ clear-chat:
 
 # Longest message in characters (16 to 256).
 max-length: 256
+
+# Prefixes, suffixes and group names for <prefix>, <suffix> and <group> in chat lines and for placeholders.
+prefixes:
+  # Where they come from. Applies on reload.
+  # AUTO: from LuckPerms (or another permission plugin through Vault) when installed, otherwise from "own" below.
+  # INTERNAL: only from "own". EXTERNAL: only from the permission plugin.
+  # PREFER_INTERNAL: from "own", with empty values filled in from the permission plugin.
+  # PREFER_EXTERNAL: from the permission plugin, with empty values filled in from "own".
+  # DISABLED: none.
+  policy: AUTO
+  # Which permission plugin to ask: AUTO (LuckPerms if installed, else Vault's chat service), LUCKPERMS or VAULT.
+  external: AUTO
+  # SMPCore's own prefixes. A player gets the first entry whose permission they have; give the permission with
+  # your permission plugin. Values may use MiniMessage or & colour codes. Operators have every permission that
+  # is not given out, so they get the first entry.
+  own:
+    admin:
+      permission: smpcore.chat.prefix.admin
+      prefix: "<red>[Admin]</red> "
+      suffix: ""
+      group: admin
+    vip:
+      permission: smpcore.chat.prefix.vip
+      prefix: "<gold>[VIP]</gold> "
+      suffix: ""
+      group: vip

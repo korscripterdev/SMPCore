@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "عرض رسائل <player> مجددًا"
   hover-unmute: "السماح لـ <player> بالكتابة مجددًا"
+  prefix:
+    info: "<info><player></info> <muted>البادئة:</muted> <prefix> <muted>اللاحقة:</muted> <suffix> <muted>المجموعة:</muted> <group>"
+    none: "<muted>لا شيء"
+    source: "<muted>السياسة <policy>، المصدر: <source>."
+    source-none: "لا مصدر"
+    source-own: "قائمة SMPCore"
+    source-luckperms: "LuckPerms"
+    source-vault: "خدمة الدردشة في Vault"
+    source-mixed: "قائمة SMPCore وإضافة الصلاحيات"

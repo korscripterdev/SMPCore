@@ -39,11 +39,16 @@ Not yet tested on a running server.
   SMPCore. `vault.policy` (AUTO, INTERNAL, PREFER_INTERNAL, PREFER_EXTERNAL, EXTERNAL, DISABLED) decides whether
   SMPCore's economy or another plugin's comes first; amounts finer than the currency are rounded so that rounding
   never creates money. `/eco vault` shows which economy Vault hands out
-- Placeholders: 35 values from the economy, combat, chat, friends, kill log, mail, home and teleport modules,
+- Placeholders: 38 values from the economy, combat, chat, friends, kill log, mail, home and teleport modules,
   offered to PlaceholderAPI as `%smpcore_<name>%` (also when it starts after SMPCore), with arguments such as a
   currency or a rank. Database values are kept for a short time so placeholders answer at once.
   `/placeholders` (`/phs`) lists them with your own values, fills them in for any player and shows whether
   PlaceholderAPI is connected. See `docs/placeholders.md`
+- Chat prefixes, suffixes and groups (`<prefix>`, `<suffix>`, `<group>` in the line format) from LuckPerms,
+  from another permission plugin through Vault, or from SMPCore's own permission-based list in the chat config.
+  `prefixes.policy` chooses between them, and the PREFER policies fill empty values from the other side. `&`
+  colour codes (also `&#rrggbb`) and MiniMessage both work. `/chatprefix` (`/cpx`) shows a player's values and
+  where they came from; `%smpcore_chat_prefix%`, `_suffix` and `_group` offer them to other plugins
 - Confirmation in chat (`/sc confirm`, `/sc cancel`) before deleting homes, clearing mail, admin balance
   changes, resetting teleport settings, config rollback and turning off modules or features
 

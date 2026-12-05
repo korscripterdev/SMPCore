@@ -36,6 +36,9 @@ Arguments follow the name after an underscore: `%smpcore_economy_balance_gems%` 
 | `chat_channel_letter` | That channel's letter | | online |
 | `chat_muted` | Whether the player is muted | | |
 | `chat_locked` | Whether the chat is locked | | server-wide |
+| `chat_prefix` | The player's prefix with `&` colour codes | | online |
+| `chat_suffix` | The player's suffix with `&` colour codes | | online |
+| `chat_group` | The player's group | | online |
 | `friends_count` | Number of friends | | online |
 | `friends_online` | Friends on the server | | online |
 | `friends_requests` | Open friend requests | | online |

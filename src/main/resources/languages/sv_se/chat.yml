@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "Visa meddelanden från <player> igen"
   hover-unmute: "Låt <player> skriva igen"
+  prefix:
+    info: "<info><player></info> <muted>prefix:</muted> <prefix> <muted>suffix:</muted> <suffix> <muted>grupp:</muted> <group>"
+    none: "<muted>inget"
+    source: "<muted>Policy <policy>, källa: <source>."
+    source-none: "ingen källa"
+    source-own: "SMPCores lista"
+    source-luckperms: "LuckPerms"
+    source-vault: "Vaults chattjänst"
+    source-mixed: "SMPCores lista och behörighetspluginet"

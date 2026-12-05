@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "重新顯示 <player> 的訊息"
   hover-unmute: "允許 <player> 再次聊天"
+  prefix:
+    info: "<info><player></info> <muted>前綴:</muted> <prefix> <muted>後綴:</muted> <suffix> <muted>群組:</muted> <group>"
+    none: "<muted>無"
+    source: "<muted>策略 <policy>，來源：<source>。"
+    source-none: "無來源"
+    source-own: "SMPCore 清單"
+    source-luckperms: "LuckPerms"
+    source-vault: "Vault 聊天服務"
+    source-mixed: "SMPCore 清單和權限插件"

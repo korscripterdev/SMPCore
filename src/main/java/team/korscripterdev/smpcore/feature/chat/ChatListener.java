@@ -147,6 +147,10 @@ final class ChatListener implements Listener {
         }
 
         Component head = profile.head;
+        ChatPrefixes.Meta meta = module.prefixes().of(player).meta();
+        Component prefix = module.prefixes().component(meta.prefix());
+        Component suffix = module.prefixes().component(meta.suffix());
+        String group = meta.group();
         Component letter = Component.text(channel.letter(), TextColor.fromCSSHexString(hex(channel.color())));
         Component finalMessage = message;
         Component[] plain = new Component[1];
@@ -160,6 +164,9 @@ final class ChatListener implements Listener {
             Component line = core.messages().deserialize(channel.format(),
                     Placeholder.component("player_head", head),
                     Placeholder.component("channel", letter),
+                    Placeholder.component("prefix", prefix),
+                    Placeholder.component("suffix", suffix),
+                    Placeholder.unparsed("group", group),
                     Placeholder.component("name", displayName),
                     Placeholder.component("message", body));
             if (!highlight) {

@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "להציג שוב הודעות מ־<player>"
   hover-unmute: "לאפשר ל־<player> לכתוב שוב"
+  prefix:
+    info: "<info><player></info> <muted>קידומת:</muted> <prefix> <muted>סיומת:</muted> <suffix> <muted>קבוצה:</muted> <group>"
+    none: "<muted>אין"
+    source: "<muted>מדיניות <policy>, מקור: <source>."
+    source-none: "אין מקור"
+    source-own: "הרשימה של SMPCore"
+    source-luckperms: "LuckPerms"
+    source-vault: "שירות הצ׳אט של Vault"
+    source-mixed: "הרשימה של SMPCore ותוסף ההרשאות"

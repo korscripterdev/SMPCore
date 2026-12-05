@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "Tampilkan lagi pesan dari <player>"
   hover-unmute: "Izinkan <player> mengobrol lagi"
+  prefix:
+    info: "<info><player></info> <muted>prefiks:</muted> <prefix> <muted>sufiks:</muted> <suffix> <muted>grup:</muted> <group>"
+    none: "<muted>tidak ada"
+    source: "<muted>Kebijakan <policy>, sumber: <source>."
+    source-none: "tanpa sumber"
+    source-own: "daftar SMPCore"
+    source-luckperms: "LuckPerms"
+    source-vault: "layanan obrolan Vault"
+    source-mixed: "daftar SMPCore dan plugin izin"

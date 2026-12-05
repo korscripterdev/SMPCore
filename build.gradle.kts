@@ -28,6 +28,8 @@ dependencies {
     testImplementation("com.github.MilkBowl:VaultAPI:1.7.1") { isTransitive = false }
     // PlaceholderAPI is optional in the same way
     compileOnly("me.clip:placeholderapi:2.12.3") { isTransitive = false }
+    // LuckPerms is optional in the same way
+    compileOnly("net.luckperms:api:5.4")
     // provided by the server; used for the per-player pause screen menu
     compileOnly("io.netty:netty-transport:4.2.15.Final")
 

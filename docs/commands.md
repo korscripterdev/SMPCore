@@ -116,6 +116,7 @@ Home limits: `smpcore.home.limit.<n>` or `smpcore.home.limit.unlimited`.
 | `/clearchat` | `/cc` | `smpcore.chat.clear` |
 | `/chatlock` | `/clk` | `smpcore.chat.lock` |
 | `/broadcast <message>` | `/bc` | `smpcore.chat.broadcast` |
+| `/chatprefix [player]` | `/cpx` | `smpcore.chat.prefix.info` (`.others` for another player) |
 
 ## Friends
 

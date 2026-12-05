@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "Εμφάνιση ξανά των μηνυμάτων του <player>"
   hover-unmute: "Ο <player> μπορεί να γράφει ξανά"
+  prefix:
+    info: "<info><player></info> <muted>πρόθεμα:</muted> <prefix> <muted>επίθεμα:</muted> <suffix> <muted>ομάδα:</muted> <group>"
+    none: "<muted>κανένα"
+    source: "<muted>Πολιτική <policy>, πηγή: <source>."
+    source-none: "καμία πηγή"
+    source-own: "η λίστα του SMPCore"
+    source-luckperms: "LuckPerms"
+    source-vault: "η υπηρεσία συνομιλίας του Vault"
+    source-mixed: "η λίστα του SMPCore και το plugin δικαιωμάτων"

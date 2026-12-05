@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "<player> のメッセージを再び表示します"
   hover-unmute: "<player> が再びチャットできるようにします"
+  prefix:
+    info: "<info><player></info> <muted>プレフィックス:</muted> <prefix> <muted>サフィックス:</muted> <suffix> <muted>グループ:</muted> <group>"
+    none: "<muted>なし"
+    source: "<muted>ポリシー <policy>、取得元: <source>。"
+    source-none: "取得元なし"
+    source-own: "SMPCore の一覧"
+    source-luckperms: "LuckPerms"
+    source-vault: "Vault のチャットサービス"
+    source-mixed: "SMPCore の一覧と権限プラグイン"

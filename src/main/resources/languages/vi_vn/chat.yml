@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "Hiện lại tin nhắn từ <player>"
   hover-unmute: "Cho phép <player> chat lại"
+  prefix:
+    info: "<info><player></info> <muted>tiền tố:</muted> <prefix> <muted>hậu tố:</muted> <suffix> <muted>nhóm:</muted> <group>"
+    none: "<muted>không có"
+    source: "<muted>Chính sách <policy>, nguồn: <source>."
+    source-none: "không có nguồn"
+    source-own: "danh sách của SMPCore"
+    source-luckperms: "LuckPerms"
+    source-vault: "dịch vụ chat của Vault"
+    source-mixed: "danh sách của SMPCore và plugin quyền"

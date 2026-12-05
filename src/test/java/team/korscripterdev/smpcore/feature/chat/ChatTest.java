@@ -71,14 +71,18 @@ class ChatTest {
         Component line = MiniMessage.miniMessage().deserialize(ChatSettings.DEFAULT_FORMAT,
                 Placeholder.component("player_head", Component.empty()),
                 Placeholder.component("channel", Component.text("G", NamedTextColor.BLUE)),
+                Placeholder.component("prefix", Component.text("[VIP] ", NamedTextColor.GOLD)),
+                Placeholder.component("suffix", Component.text("*", NamedTextColor.RED)),
                 Placeholder.component("name", Component.text("Steve")),
                 Placeholder.component("message", Component.text("hello")));
-        assertEquals(" G | Steve > hello", plain(line));
+        assertEquals(" G | [VIP] Steve* > hello", plain(line));
         List<Component> flat = new ArrayList<>();
         collect(line, flat);
         assertEquals(NamedTextColor.BLUE, colourOf(flat, "G"));
         assertEquals(NamedTextColor.WHITE, colourOf(flat, "|"));
         assertEquals(NamedTextColor.GRAY, colourOf(flat, "Steve"));
+        assertEquals(NamedTextColor.GOLD, colourOf(flat, "[VIP]"));
+        assertEquals(NamedTextColor.RED, colourOf(flat, "*"));
         assertEquals(NamedTextColor.WHITE, colourOf(flat, ">"));
         assertEquals(NamedTextColor.WHITE, colourOf(flat, "hello"));
     }

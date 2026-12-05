@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "Arată din nou mesajele lui <player>"
   hover-unmute: "Lasă-l pe <player> să scrie din nou"
+  prefix:
+    info: "<info><player></info> <muted>prefix:</muted> <prefix> <muted>sufix:</muted> <suffix> <muted>grup:</muted> <group>"
+    none: "<muted>niciunul"
+    source: "<muted>Politica <policy>, sursa: <source>."
+    source-none: "nicio sursă"
+    source-own: "lista SMPCore"
+    source-luckperms: "LuckPerms"
+    source-vault: "serviciul de chat Vault"
+    source-mixed: "lista SMPCore și pluginul de permisiuni"

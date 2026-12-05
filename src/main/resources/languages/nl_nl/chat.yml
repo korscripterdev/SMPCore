@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "Berichten van <player> weer tonen"
   hover-unmute: "<player> weer laten chatten"
+  prefix:
+    info: "<info><player></info> <muted>voorvoegsel:</muted> <prefix> <muted>achtervoegsel:</muted> <suffix> <muted>groep:</muted> <group>"
+    none: "<muted>geen"
+    source: "<muted>Beleid <policy>, bron: <source>."
+    source-none: "geen bron"
+    source-own: "de lijst van SMPCore"
+    source-luckperms: "LuckPerms"
+    source-vault: "de chatdienst van Vault"
+    source-mixed: "de lijst van SMPCore en de permissieplugin"

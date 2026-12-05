@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "<player> mesajlarını yeniden göster"
   hover-unmute: "<player> yeniden yazabilsin"
+  prefix:
+    info: "<info><player></info> <muted>önek:</muted> <prefix> <muted>sonek:</muted> <suffix> <muted>grup:</muted> <group>"
+    none: "<muted>yok"
+    source: "<muted>Politika <policy>, kaynak: <source>."
+    source-none: "kaynak yok"
+    source-own: "SMPCore listesi"
+    source-luckperms: "LuckPerms"
+    source-vault: "Vault sohbet hizmeti"
+    source-mixed: "SMPCore listesi ve yetki eklentisi"

@@ -16,7 +16,7 @@ dependencies:
     LuckPerms:
       load: BEFORE
       required: false
-      join-classpath: false
+      join-classpath: true
     PlaceholderAPI:
       load: BEFORE
       required: false

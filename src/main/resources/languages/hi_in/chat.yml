@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "<player> के संदेश फिर से दिखाएँ"
   hover-unmute: "<player> को फिर से लिखने दें"
+  prefix:
+    info: "<info><player></info> <muted>उपसर्ग:</muted> <prefix> <muted>प्रत्यय:</muted> <suffix> <muted>समूह:</muted> <group>"
+    none: "<muted>कोई नहीं"
+    source: "<muted>नीति <policy>, स्रोत: <source>।"
+    source-none: "कोई स्रोत नहीं"
+    source-own: "SMPCore की सूची"
+    source-luckperms: "LuckPerms"
+    source-vault: "Vault की चैट सेवा"
+    source-mixed: "SMPCore की सूची और अनुमति प्लगइन"

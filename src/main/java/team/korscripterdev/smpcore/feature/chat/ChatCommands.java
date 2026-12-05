@@ -506,4 +506,31 @@ final class ChatCommands {
         core.messages().send(console, "chat.broadcast", Placeholder.component("message", message));
         core.audit().log(LogCategory.ADMINISTRATION, call.sender().getName(), "broadcast", call.joinFrom(0));
     }
+
+    /** Shows a player's prefix, suffix and group as chat lines show them, and where they came from. */
+    void prefixInfo(CommandCall call) throws CommandFailure {
+        Player target;
+        if (call.size() >= 1) {
+            call.require(ChatService.P + "prefix.info.others");
+            target = call.online(0);
+        } else {
+            target = call.player();
+        }
+        ChatPrefixes prefixes = module.prefixes();
+        ChatPrefixes.Resolved resolved = prefixes.of(target);
+        ChatPrefixes.Meta meta = resolved.meta();
+        Component none = core.messages().render(call.sender(), "chat.prefix.none");
+        call.reply("chat.prefix.info", Placeholder.unparsed("player", target.getName()),
+                Placeholder.component("prefix", meta.prefix().isEmpty() ? none : prefixes.component(meta.prefix())),
+                Placeholder.component("suffix", meta.suffix().isEmpty() ? none : prefixes.component(meta.suffix())),
+                Placeholder.component("group", meta.group().isEmpty() ? none : Component.text(meta.group())));
+        call.reply("chat.prefix.source", Placeholder.unparsed("policy", prefixes.settings().policy().name()),
+                Placeholder.component("source", core.messages().render(call.sender(), switch (resolved.source()) {
+                    case NONE -> "chat.prefix.source-none";
+                    case OWN -> "chat.prefix.source-own";
+                    case LUCKPERMS -> "chat.prefix.source-luckperms";
+                    case VAULT -> "chat.prefix.source-vault";
+                    case MIXED -> "chat.prefix.source-mixed";
+                })));
+    }
 }

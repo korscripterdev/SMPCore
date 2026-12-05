@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "<player> 님의 메시지를 다시 봅니다"
   hover-unmute: "<player> 님이 다시 채팅할 수 있게 합니다"
+  prefix:
+    info: "<info><player></info> <muted>접두사:</muted> <prefix> <muted>접미사:</muted> <suffix> <muted>그룹:</muted> <group>"
+    none: "<muted>없음"
+    source: "<muted>정책 <policy>, 출처: <source>."
+    source-none: "출처 없음"
+    source-own: "SMPCore 목록"
+    source-luckperms: "LuckPerms"
+    source-vault: "Vault 채팅 서비스"
+    source-mixed: "SMPCore 목록과 권한 플러그인"

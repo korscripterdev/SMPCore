@@ -18,7 +18,9 @@ SQLite is used for storage and is downloaded by Paper's library loader on first 
 
 Vault is optional. When it is installed, other plugins (shops, jobs, ...) can use SMPCore's economy through it;
 `vault.policy` in `modules/economy/config.yml` decides whether SMPCore's economy or another economy plugin's
-comes first. Without Vault nothing changes. PlaceholderAPI (2.12 or newer) is optional in the same way.
+comes first. Without Vault nothing changes. PlaceholderAPI (2.12 or newer; 2.11 does not start on Paper 26.2)
+and LuckPerms are optional in the same way: LuckPerms (or any permission plugin through Vault) can supply the
+chat prefixes, and `prefixes.policy` in `modules/chat/config.yml` decides between them and SMPCore's own list.
 
 ## Modules
 
@@ -28,13 +30,13 @@ comes first. Without Vault nothing changes. PlaceholderAPI (2.12 or newer) is op
 | economy | Balances with exact amounts, payments with fees and confirmation, rankings, transaction history, several currencies, offered to other plugins through Vault when it is installed |
 | teleport | 38 teleport-request commands, spawn, warps, back, death back, random teleport, warmups, cooldowns, prices, safe landing |
 | home | Named homes with icons, public homes, visit counts, per-permission limits |
-| chat | Channels (global, local with range, trade, help, staff, player-made with passwords), player heads in chat, private messages, mentions, `[item]` and `[pos]`, filter, anti-spam, mutes, chat lock |
+| chat | Channels (global, local with range, trade, help, staff, player-made with passwords), player heads in chat, prefixes and suffixes from LuckPerms, Vault or SMPCore's own list, private messages, mentions, `[item]` and `[pos]`, filter, anti-spam, mutes, chat lock |
 | friends | Friend requests, favourites, join notices, friend chat, friends menu |
 | combat | Combat tag, command rules (blacklist, whitelist, block all, allow all, permission, custom), logout punishment, safe zones with an escape wall that fades red → orange → yellow → clear, personal PvP switch |
 | mail | Mail to online and offline players with items attached; items are never deleted by the mail system |
 | welcome | Join and leave messages in each reader's language, one-time starter kit, MOTD, welcome back |
 | killlog | Death messages in each reader's language, weapon and health, kill stats, streaks, anti-farming |
-| placeholders | 35 placeholders from the other modules (balance, kill stats, combat, mail, ...) for PlaceholderAPI as `%smpcore_<name>%`, and `/placeholders` to list and try them |
+| placeholders | 38 placeholders from the other modules (balance, kill stats, combat, mail, ...) for PlaceholderAPI as `%smpcore_<name>%`, and `/placeholders` to list and try them |
 
 Every module can be switched off in `modules.yml` or with `/sc modules disable <module>`, and every feature in
 `features.yml` or with `/sc features disable <feature>`.

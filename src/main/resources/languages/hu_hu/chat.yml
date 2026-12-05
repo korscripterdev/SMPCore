@@ -76,3 +76,12 @@ chat:
   list-entry: "<muted>- <info><player>"
   hover-unignore: "<player> üzeneteinek újbóli mutatása"
   hover-unmute: "<player> újra írhat a csevegőbe"
+  prefix:
+    info: "<info><player></info> <muted>előtag:</muted> <prefix> <muted>utótag:</muted> <suffix> <muted>csoport:</muted> <group>"
+    none: "<muted>nincs"
+    source: "<muted>Szabály: <policy>, forrás: <source>."
+    source-none: "nincs forrás"
+    source-own: "az SMPCore listája"
+    source-luckperms: "LuckPerms"
+    source-vault: "a Vault csevegőszolgáltatása"
+    source-mixed: "az SMPCore listája és a jogosultság-plugin"
