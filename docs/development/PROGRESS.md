@@ -6,7 +6,7 @@ what the project brief asks for, and says how each part was checked.
 ## How things were checked
 
 - **Compiles** against `paper-api 26.2.build.135-stable` with Java 25.
-- **Unit tests** (`./gradlew test`, 119 tests) cover: locales, translation validation, style parsing, durations,
+- **Unit tests** (`./gradlew test`, 127 tests) cover: locales, translation validation, style parsing, durations,
   YAML merging, the database layer, command settings, module declarations (unique ids, short forms, feature
   descriptions), economy (parsing, formatting, transfers, overdraft, max balance, 400 concurrent transfers,
   fees), chat (filter, caps, duplicates, mentions, highlight, line format colours, config parsing, range,
@@ -50,6 +50,15 @@ what the project brief asks for, and says how each part was checked.
   `[Admin]` entry to the operator, PREFER_INTERNAL took the suffix from LuckPerms, DISABLED gave nothing). Without
   LuckPerms and Vault the server started cleanly and AUTO used the own list. Not checked: a chat line as other
   players see it (the test client cannot send chat messages); the line format with the prefix is unit tested.
+- **Parties** (unit tests cover invitations, expiry, size limit, open parties, kicks, handover, disbanding and
+  offline removal), checked on the test server with two test clients at once: invite with join and decline
+  buttons, accept, info, party chat to both members, the leader-only check, friendly fire (a `/damage ... by` hit
+  between members was cancelled with friendly fire off and went through, with a combat tag, after `/party pvp`),
+  `/party open` and joining an open party, `/party leader`, the confirmation before a kick, leaving (the other
+  member was told), removal of members offline longer than `offline-grace` (set to 10s for the test), `/party tp`
+  arriving at the leader through the teleport module, and the five PlaceholderAPI values. Not checked: the
+  member menu and its options dialog (the test client cannot click inventories), and a leader handover caused by
+  the leader going offline.
   `/sc features stats` reports this honestly: 0 features are marked server tested.
 
 `TranslationFilesTest` checks all 32 bundled languages against `en_us`: same keys, same placeholders, valid
@@ -59,16 +68,16 @@ MiniMessage. It does not check wording. No translation has been reviewed by a na
 
 | | Count |
 |---|---|
-| Registered features | 375 (target in the brief: 10,000+) |
-| Marked unit tested | 35 |
+| Registered features | 407 (target in the brief: 10,000+) |
+| Marked unit tested | 38 |
 | Marked server tested | 0 |
-| Commands | 92 (each with full name and short form) |
+| Commands | 94 (each with full name and short form) |
 | Languages complete | 32 of 32 (keys and placeholders checked by test; wording not reviewed) |
 
 ## Implemented modules
 
-administration, economy, teleport (incl. 38 TPA commands), home, chat, friends, combat, mail, welcome, killlog,
-placeholders.
+administration, economy, teleport (incl. 38 TPA commands), home, chat, friends, party, combat, mail, welcome,
+killlog, placeholders.
 See the README for what each does and `docs/commands.md` for commands.
 
 ## Assumptions to verify on a server first
@@ -105,19 +114,20 @@ See the README for what each does and `docs/commands.md` for commands.
 
 ## Not started (from the brief)
 
-Party/team/guild, TAB list, shops, auction house, orders, bounties, Advanced InvSee, ShulkerZone,
+Teams, guilds and alliances (parties are done), TAB list, shops, auction house, orders, bounties, Advanced InvSee, ShulkerZone,
 crates, lobby, Space dimension, protection/claims, quests, jobs, integrations with WorldGuard (soft dependency declared, no
 code yet), LuckPerms beyond chat prefixes (contexts, offline permission checks), MiniPlaceholders, reading other plugins' PlaceholderAPI placeholders in
 SMPCore's own messages, Vault permission and chat providers (only the economy is
 offered), MySQL/MariaDB/PostgreSQL storage, YAML/JSON storage,
-public developer API beyond the four service interfaces (`Economy`, `Teleports`, `CombatStatus`, `Friends`),
+public developer API beyond the five service interfaces (`Economy`, `Teleports`, `CombatStatus`, `Friends`, `Parties`),
 generated docs for permissions.
 
 ## Next steps
 
 1. Run a Paper 26.2 test server and go through the assumptions above; mark features server tested only after
    checking them in game.
-2. Continue with the modules above, next the party and guild module (Vault economy,
-   PlaceholderAPI placeholders and LuckPerms chat prefixes are done).
+2. Continue with the modules above, next guilds (stored in the database, with roles, a shared home and bank),
+   then teams and alliances. Parties, Vault economy, PlaceholderAPI placeholders and LuckPerms chat prefixes are
+   done.
 3. Have native speakers review the translations. Every new message key must be added to all 32 languages, or
    `TranslationFilesTest` fails.

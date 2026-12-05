@@ -17,6 +17,10 @@ Not yet tested on a running server.
 - Chat channels with player heads, local range, player-made channels, private messages, mentions, item and
   position sharing, filter, anti-spam, mutes, clear and lock, broadcasts
 - Friends with requests, favourites, join notices and friend chat
+- Parties: invitations with join and decline buttons, open parties, leader handover (also when the leader leaves),
+  removing members, friendly fire switch, party chat, teleporting to members through the shared teleport rules,
+  a member menu, removal of members offline longer than `offline-grace`, party size per permission and a
+  `Parties` API for other plugins
 - Combat tagging with six command policies, logout punishment, movement restrictions, safe zones, escape wall
   and a personal PvP switch
 - Mail with attached items
@@ -39,7 +43,7 @@ Not yet tested on a running server.
   SMPCore. `vault.policy` (AUTO, INTERNAL, PREFER_INTERNAL, PREFER_EXTERNAL, EXTERNAL, DISABLED) decides whether
   SMPCore's economy or another plugin's comes first; amounts finer than the currency are rounded so that rounding
   never creates money. `/eco vault` shows which economy Vault hands out
-- Placeholders: 38 values from the economy, combat, chat, friends, kill log, mail, home and teleport modules,
+- Placeholders: 43 values from the economy, combat, chat, friends, party, kill log, mail, home and teleport modules,
   offered to PlaceholderAPI as `%smpcore_<name>%` (also when it starts after SMPCore), with arguments such as a
   currency or a rank. Database values are kept for a short time so placeholders answer at once.
   `/placeholders` (`/phs`) lists them with your own values, fills them in for any player and shows whether

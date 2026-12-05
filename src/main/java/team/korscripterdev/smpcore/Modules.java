@@ -11,6 +11,7 @@ import team.korscripterdev.smpcore.feature.welcome.WelcomeModule;
 import team.korscripterdev.smpcore.feature.home.HomeModule;
 import team.korscripterdev.smpcore.feature.killlog.KillLogModule;
 import team.korscripterdev.smpcore.feature.mail.MailModule;
+import team.korscripterdev.smpcore.feature.party.PartyModule;
 import team.korscripterdev.smpcore.feature.placeholders.PlaceholdersModule;
 import team.korscripterdev.smpcore.lifecycle.ReloadService;
 import team.korscripterdev.smpcore.module.SmpModule;
@@ -33,6 +34,7 @@ final class Modules {
                 new HomeModule(core),
                 new ChatModule(core),
                 new FriendModule(core),
+                new PartyModule(core),
                 new CombatModule(core),
                 new MailModule(core),
                 new WelcomeModule(core),

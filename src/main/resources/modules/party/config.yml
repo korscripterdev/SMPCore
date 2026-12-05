@@ -1,0 +1,18 @@
+# Party settings. Parties are kept in memory: they last until disbanded, the server stops or the module is
+# turned off.
+
+# Players a party may have when its leader has no smpcore.party.size.<n> permission. Range 2 to 1000.
+default-size: 8
+# How long an invitation can be accepted. Range 10s to 1h.
+invite-expiry: 1m
+# Members offline this long leave the party; a leader who leaves hands over to the longest member online.
+# 0s removes members as soon as they disconnect. Range 0s to 7d.
+offline-grace: 5m
+# Whether members can hurt each other in new parties. Leaders can change it with /party pvp.
+friendly-fire: false
+# Let every member invite players, not only the leader.
+members-may-invite: false
+# /party invite creates a party first when the player is not in one.
+auto-create: true
+# Tell a returning member how many of the party are online.
+rejoin-summary: true

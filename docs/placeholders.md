@@ -42,6 +42,11 @@ Arguments follow the name after an underscore: `%smpcore_economy_balance_gems%` 
 | `friends_count` | Number of friends | | online |
 | `friends_online` | Friends on the server | | online |
 | `friends_requests` | Open friend requests | | online |
+| `party_in` | Whether the player is in a party | | |
+| `party_leader` | The party leader | | |
+| `party_size` | Members of the party | | |
+| `party_online` | Members of the party who are online | | |
+| `party_members` | Names of the members, comma separated, leader first | | |
 | `killlog_kills` | Kills | | db |
 | `killlog_deaths` | Deaths | | db |
 | `killlog_best_streak` | Best kill streak | | db |

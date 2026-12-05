@@ -27,6 +27,7 @@ cooldowns:
   back: 0s
   rtp: 5m
   friend: 0s
+  party: 0s
 
 # Price per teleport in the default currency of the economy module. "0" makes it free.
 # The price is refunded when the teleport fails.
@@ -38,6 +39,7 @@ costs:
   back: "0"
   rtp: "0"
   friend: "0"
+  party: "0"
 
 back:
   # Let /deathback return players to where they died.

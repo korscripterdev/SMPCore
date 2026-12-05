@@ -126,6 +126,22 @@ Home limits: `smpcore.home.limit.<n>` or `smpcore.home.limit.unlimited`.
 | `/friends` | `/frs` | `smpcore.friends.use` |
 | `/friendchat <message>` | `/fc` | `smpcore.friends.chat` |
 
+## Party
+
+| Command | Short | Permission |
+|---|---|---|
+| `/party [create\|invite\|accept\|deny\|leave\|kick\|leader\|info\|list] [player]` | `/pt` | `smpcore.party.use` |
+| `/party join <player>` | `/pt jn` | `smpcore.party.join` |
+| `/party disband [player]` | `/pt db` | `smpcore.party.use` (`smpcore.party.admin.disband` for another player's party) |
+| `/party info <player>` | `/pt i` | `smpcore.party.info.others` for another player |
+| `/party pvp` | `/pt pv` | `smpcore.party.friendlyfire` (leader only) |
+| `/party open` | `/pt op` | `smpcore.party.open` (leader only) |
+| `/party tp [member]` | `/pt t` | `smpcore.party.teleport` |
+| `/partychat <message>` | `/pc` | `smpcore.party.chat` |
+
+`/party` alone opens the member menu, `/party <player>` invites. Party size comes from `smpcore.party.size.<n>` of the
+leader (`smpcore.party.size.unlimited` for no limit), otherwise `default-size`.
+
 ## Combat
 
 | Command | Short | Permission |
