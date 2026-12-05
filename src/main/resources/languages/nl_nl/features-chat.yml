@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Chat ondanks vergrendeling"
     broadcast: "Stuur aankondigingen naar iedereen"
     menu-entry: "Knop voor chatkanalen in het menu"
+    placeholder-channel: "Placeholder: chatkanaal van de speler"
+    placeholder-channel-letter: "Placeholder: letter van het chatkanaal"
+    placeholder-muted: "Placeholder: of de speler gedempt is"
+    placeholder-locked: "Placeholder: of de chat vergrendeld is"

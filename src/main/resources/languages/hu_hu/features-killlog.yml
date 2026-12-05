@@ -15,3 +15,8 @@ feature:
     streaks: "Ölési sorozatok bejelentése"
     best-streak: "Minden játékos legjobb sorozatának megjegyzése"
     anti-farm: "Ugyanazon játékos rövid időn belüli ismételt megölése nem számít"
+    placeholder-kills: "Helyőrző: ölések"
+    placeholder-deaths: "Helyőrző: halálok"
+    placeholder-best-streak: "Helyőrző: legjobb ölési sorozat"
+    placeholder-ratio: "Helyőrző: ölés halálonként"
+    placeholder-streak: "Helyőrző: jelenlegi ölési sorozat"

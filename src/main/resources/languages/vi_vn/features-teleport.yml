@@ -67,3 +67,5 @@ feature:
     bypass: "Quyền bỏ qua thời gian chờ, chuẩn bị, chi phí và giới hạn"
     api: "API dịch chuyển cho các mô-đun và plugin khác"
     menu-entry: "Nút yêu cầu dịch chuyển trong menu"
+    placeholder-requests-in: "Placeholder: yêu cầu dịch chuyển đến"
+    placeholder-requests-out: "Placeholder: yêu cầu dịch chuyển đã gửi"

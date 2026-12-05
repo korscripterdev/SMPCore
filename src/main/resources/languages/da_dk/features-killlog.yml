@@ -15,3 +15,8 @@ feature:
     streaks: "Meddel drabsstimer"
     best-streak: "Husk hver spillers bedste stime"
     anti-farm: "Gentagne drab på samme spiller inden for kort tid tæller ikke"
+    placeholder-kills: "Placeholder: drab"
+    placeholder-deaths: "Placeholder: dødsfald"
+    placeholder-best-streak: "Placeholder: bedste drabsstime"
+    placeholder-ratio: "Placeholder: drab pr. dødsfald"
+    placeholder-streak: "Placeholder: nuværende drabsstime"

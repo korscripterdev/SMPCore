@@ -38,3 +38,8 @@ feature:
     stats: "Contar marcas de combate y desconexiones en combate por jugador"
     bypass: "Permisos para saltarse el marcado, las reglas de comandos, las zonas y el castigo por desconexión"
     api: "API de estado de combate para otros módulos y plugins"
+    placeholder-tagged: "Placeholder: si el jugador está en combate"
+    placeholder-tag-seconds: "Placeholder: segundos de combate restantes"
+    placeholder-opponent: "Placeholder: rival en combate"
+    placeholder-pvp: "Placeholder: si el PvP del jugador está activado"
+    placeholder-pvp-cooldown: "Placeholder: segundos hasta poder cambiar el PvP de nuevo"

@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Bir oyuncunun tutabileceği posta sayısını sınırla"
     length-limit: "Posta uzunluğunu sınırla"
     menu-entry: "Menüde posta düğmesi"
+    placeholder-unread: "Yer tutucu: okunmamış posta"
+    placeholder-total: "Yer tutucu: tüm posta"
+    placeholder-items: "Yer tutucu: eşyalı posta"

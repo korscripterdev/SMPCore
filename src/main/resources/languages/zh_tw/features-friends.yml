@@ -24,3 +24,6 @@ feature:
     chat: "向所有線上好友傳送訊息"
     api: "供其他模組與插件使用的好友 API"
     menu-entry: "選單中的好友按鈕"
+    placeholder-count: "佔位符: 好友數量"
+    placeholder-online: "佔位符: 線上好友數"
+    placeholder-requests: "佔位符: 待處理的好友邀請"

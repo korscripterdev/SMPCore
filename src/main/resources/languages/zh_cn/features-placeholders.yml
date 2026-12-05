@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "各模块共同添加的占位符列表"
+    arguments: "带参数的占位符，例如货币或排名"
+    cache: "短暂保留数据库中的值，让占位符立即返回"
+    placeholderapi: "以 %smpcore_...% 的形式向 PlaceholderAPI 提供占位符"
+    placeholderapi-late-start: "PlaceholderAPI 晚于 SMPCore 启动时也能连接"
+    translated-words: "以每位玩家的语言显示是、否和无限"
+    list: "列出占位符及你自己的值"
+    parse: "为任意玩家填充文本中的占位符"
+    parse-other-plugins: "同时填充其他插件的 PlaceholderAPI 占位符"
+    status: "显示 PlaceholderAPI 是否已连接"
+    player-language: "占位符: 玩家的语言"
+    modules-enabled: "占位符: 已启用的模块数"
+    features-active: "占位符: 已启用的功能数"

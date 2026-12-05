@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Обмежити кількість листів у гравця"
     length-limit: "Обмежити довжину листа"
     menu-entry: "Кнопка пошти в меню"
+    placeholder-unread: "Плейсхолдер: непрочитана пошта"
+    placeholder-total: "Плейсхолдер: уся пошта"
+    placeholder-items: "Плейсхолдер: пошта з предметами"

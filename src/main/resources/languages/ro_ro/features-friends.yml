@@ -24,3 +24,6 @@ feature:
     chat: "Trimite un mesaj tuturor prietenilor online"
     api: "API de prieteni pentru alte module și pluginuri"
     menu-entry: "Buton de prieteni în meniu"
+    placeholder-count: "Placeholder: numărul de prieteni"
+    placeholder-online: "Placeholder: prieteni online"
+    placeholder-requests: "Placeholder: cereri de prietenie în așteptare"

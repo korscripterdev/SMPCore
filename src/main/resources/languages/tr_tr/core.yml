@@ -56,6 +56,7 @@ arg:
   duration: "süre"
   setting: "ayar"
   value: "değer"
+  text: "metin"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -140,3 +141,8 @@ interactive:
   hover-disable: "Tüm sunucu için kapat"
   hover-open-menu: "Bir menüde aç"
   hover-copy: "Panoya kopyala"
+placeholder:
+  loading: "..."
+  unlimited: "sınırsız"
+  yes-word: "evet"
+  no-word: "hayır"

@@ -11,6 +11,7 @@ import team.korscripterdev.smpcore.dialog.MainMenu;
 import team.korscripterdev.smpcore.module.Declarations;
 import team.korscripterdev.smpcore.module.ModuleContext;
 import team.korscripterdev.smpcore.module.SmpModule;
+import team.korscripterdev.smpcore.placeholder.PlaceholderRegistry;
 import team.korscripterdev.smpcore.storage.Migration;
 
 import java.util.List;
@@ -187,10 +188,15 @@ public final class ChatModule implements SmpModule {
         d.permission(P + "lock", PermissionDefault.OP, "lock");
         d.permission(P + "lock.bypass", PermissionDefault.OP, "lock-bypass");
         d.permission(P + "broadcast", PermissionDefault.OP, "broadcast");
+        d.feature("placeholder-channel").integration("PlaceholderAPI");
+        d.feature("placeholder-channel-letter").integration("PlaceholderAPI");
+        d.feature("placeholder-muted").integration("PlaceholderAPI");
+        d.feature("placeholder-locked").integration("PlaceholderAPI");
     }
 
     @Override
     public void enable(ModuleContext context) {
+        registerPlaceholders(context);
         apply(context);
         store = new ChatStore(core.database());
         service.loadCustom();
@@ -219,5 +225,17 @@ public final class ChatModule implements SmpModule {
     private void apply(ModuleContext context) {
         settings = ChatSettings.read(context.settings());
         filter = new ChatFilter(settings.filterWords());
+    }
+
+    private void registerPlaceholders(ModuleContext context) {
+        PlaceholderRegistry r = core.placeholders();
+        // the focused channel depends on the player's permissions, so it is only known while they are online
+        context.onClose(r.register(ID, "chat_channel", "placeholder-channel",
+                (p, a) -> p instanceof org.bukkit.entity.Player online ? service.active(online).id() : ""));
+        context.onClose(r.register(ID, "chat_channel_letter", "placeholder-channel-letter",
+                (p, a) -> p instanceof org.bukkit.entity.Player online ? service.active(online).letter() : ""));
+        context.onClose(r.register(ID, "chat_muted", "placeholder-muted", (p, a) -> r.yesNo(p, service.mute(p.getUniqueId()).isPresent())));
+        context.onClose(r.register(new PlaceholderRegistry.Entry("chat_locked", ID, ID + ".placeholder-locked", "", false,
+                (p, a) -> r.yesNo(p, service.locked()))));
     }
 }

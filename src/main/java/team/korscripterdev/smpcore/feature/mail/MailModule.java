@@ -27,6 +27,8 @@ import team.korscripterdev.smpcore.gui.PagedMenu;
 import team.korscripterdev.smpcore.module.Declarations;
 import team.korscripterdev.smpcore.module.ModuleContext;
 import team.korscripterdev.smpcore.module.SmpModule;
+import team.korscripterdev.smpcore.placeholder.AsyncValues;
+import team.korscripterdev.smpcore.placeholder.PlaceholderRegistry;
 import team.korscripterdev.smpcore.player.KnownPlayer;
 import team.korscripterdev.smpcore.storage.Migration;
 import team.korscripterdev.smpcore.util.Times;
@@ -126,10 +128,14 @@ public final class MailModule implements SmpModule, Listener {
         d.permission(P + "send", PermissionDefault.TRUE, "send");
         d.permission(P + "items", PermissionDefault.TRUE, "items");
         d.permission(P + "sendall", PermissionDefault.OP, "sendall");
+        d.feature("placeholder-unread").integration("PlaceholderAPI");
+        d.feature("placeholder-total").integration("PlaceholderAPI");
+        d.feature("placeholder-items").integration("PlaceholderAPI");
     }
 
     @Override
     public void enable(ModuleContext context) {
+        registerPlaceholders(context);
         settings = Settings.read(context.settings());
         store = new MailStore(core.database());
         context.listen(this);
@@ -363,5 +369,18 @@ public final class MailModule implements SmpModule, Listener {
                         Placeholder.unparsed("items", String.valueOf(counts[2])));
             }
         }));
+    }
+
+    private void registerPlaceholders(ModuleContext context) {
+        PlaceholderRegistry r = core.placeholders();
+        AsyncValues<UUID, int[]> counts = new AsyncValues<>(uuid -> store.counts(uuid), r::refreshMillis);
+        String[][] names = {{"mail_total", "placeholder-total"}, {"mail_unread", "placeholder-unread"}, {"mail_items", "placeholder-items"}};
+        for (int i = 0; i < names.length; i++) {
+            int column = i;
+            context.onClose(r.register(ID, names[i][0], names[i][1], (p, a) -> {
+                int[] c = counts.get(p.getUniqueId());
+                return c == null ? r.loading(p) : String.valueOf(c[column]);
+            }));
+        }
     }
 }

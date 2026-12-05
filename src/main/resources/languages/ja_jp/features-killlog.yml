@@ -15,3 +15,8 @@ feature:
     streaks: "連続キルを告知"
     best-streak: "各プレイヤーの最高連続キルを記録"
     anti-farm: "一定時間内に同じプレイヤーを繰り返し倒してもカウントしない"
+    placeholder-kills: "プレースホルダー: キル数"
+    placeholder-deaths: "プレースホルダー: デス数"
+    placeholder-best-streak: "プレースホルダー: 最高連続キル"
+    placeholder-ratio: "プレースホルダー: デスあたりのキル"
+    placeholder-streak: "プレースホルダー: 現在の連続キル"

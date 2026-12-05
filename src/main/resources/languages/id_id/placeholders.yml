@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Placeholder</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Tidak ada placeholder yang cocok."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> placeholder; nilai dari basis data dibaca ulang setiap <refresh> dtk."
+  papi-missing: "<muted>PlaceholderAPI tidak terpasang; placeholder tetap bisa dicoba dengan /placeholders."
+  papi-disabled: "<warn>PlaceholderAPI terpasang, tetapi placeholderapi.policy bernilai DISABLED."
+  papi-connected: "<success>PlaceholderAPI menampilkan placeholder ini sebagai %smpcore_...%."
+  papi-refused: "<error>PlaceholderAPI menolak placeholder smpcore; lihat log server."

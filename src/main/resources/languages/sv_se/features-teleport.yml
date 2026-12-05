@@ -67,3 +67,5 @@ feature:
     bypass: "Behörigheter för att hoppa över väntetider, nedräkningar, kostnader och begränsningar"
     api: "Teleport-API för andra moduler och plugins"
     menu-entry: "Knappar för teleportförfrågningar i menyn"
+    placeholder-requests-in: "Platshållare: inkommande teleportförfrågningar"
+    placeholder-requests-out: "Platshållare: utgående teleportförfrågningar"

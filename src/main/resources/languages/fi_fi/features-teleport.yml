@@ -67,3 +67,5 @@ feature:
     bypass: "Oikeudet ohittaa odotusajat, odotukset, hinnat ja rajoitukset"
     api: "Teleporttirajapinta muille moduuleille ja lisäosille"
     menu-entry: "Teleporttipyyntöjen painikkeet valikossa"
+    placeholder-requests-in: "Paikkamerkki: saapuvat teleporttipyynnöt"
+    placeholder-requests-out: "Paikkamerkki: lähtevät teleporttipyynnöt"

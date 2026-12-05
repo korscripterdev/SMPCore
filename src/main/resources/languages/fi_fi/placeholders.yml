@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Paikkamerkit</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Ei vastaavia paikkamerkkejä."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> paikkamerkkiä; tietokannan arvot luetaan uudelleen <refresh> sekunnin välein."
+  papi-missing: "<muted>PlaceholderAPI ei ole asennettu; paikkamerkkejä voi silti kokeilla komennolla /placeholders."
+  papi-disabled: "<warn>PlaceholderAPI on asennettu, mutta placeholderapi.policy on DISABLED."
+  papi-connected: "<success>PlaceholderAPI näyttää nämä paikkamerkit muodossa %smpcore_...%."
+  papi-refused: "<error>PlaceholderAPI hylkäsi smpcoren paikkamerkit; katso palvelimen loki."

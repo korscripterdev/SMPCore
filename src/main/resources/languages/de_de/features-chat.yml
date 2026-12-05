@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Trotz Sperre chatten"
     broadcast: "Ankündigungen an alle senden"
     menu-entry: "Chatkanal-Schaltfläche im Menü"
+    placeholder-channel: "Platzhalter: Chatkanal des Spielers"
+    placeholder-channel-letter: "Platzhalter: Buchstabe des Chatkanals"
+    placeholder-muted: "Platzhalter: ob der Spieler stummgeschaltet ist"
+    placeholder-locked: "Platzhalter: ob der Chat gesperrt ist"

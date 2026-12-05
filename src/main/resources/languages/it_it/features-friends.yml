@@ -24,3 +24,6 @@ feature:
     chat: "Invia un messaggio a tutti gli amici online"
     api: "API amici per altri moduli e plugin"
     menu-entry: "Pulsante degli amici nel menu"
+    placeholder-count: "Segnaposto: numero di amici"
+    placeholder-online: "Segnaposto: amici online"
+    placeholder-requests: "Segnaposto: richieste di amicizia in sospeso"

@@ -38,3 +38,8 @@ feature:
     stats: "Licz oznaczenia walki i wylogowania w walce dla każdego gracza"
     bypass: "Uprawnienia do pomijania oznaczania, zasad komend, stref i kary za wylogowanie"
     api: "API stanu walki dla innych modułów i pluginów"
+    placeholder-tagged: "Placeholder: czy gracz jest w walce"
+    placeholder-tag-seconds: "Placeholder: pozostałe sekundy walki"
+    placeholder-opponent: "Placeholder: przeciwnik w walce"
+    placeholder-pvp: "Placeholder: czy PvP gracza jest włączone"
+    placeholder-pvp-cooldown: "Placeholder: sekundy do ponownej zmiany PvP"

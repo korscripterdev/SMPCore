@@ -38,3 +38,8 @@ feature:
     stats: "統計每位玩家的戰鬥次數與戰鬥中登出次數"
     bypass: "略過標記、指令規則、區域與登出懲罰的權限"
     api: "供其他模組與插件使用的戰鬥狀態 API"
+    placeholder-tagged: "佔位符: 是否處於戰鬥中"
+    placeholder-tag-seconds: "佔位符: 剩餘戰鬥秒數"
+    placeholder-opponent: "佔位符: 戰鬥對手"
+    placeholder-pvp: "佔位符: 玩家的 PvP 是否開啟"
+    placeholder-pvp-cooldown: "佔位符: 距離可再次切換 PvP 的秒數"

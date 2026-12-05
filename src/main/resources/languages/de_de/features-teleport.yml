@@ -67,3 +67,5 @@ feature:
     bypass: "Berechtigungen zum Überspringen von Abklingzeiten, Wartezeiten, Kosten und Beschränkungen"
     api: "Teleport-API für andere Module und Plugins"
     menu-entry: "Teleportanfrage-Schaltflächen im Menü"
+    placeholder-requests-in: "Platzhalter: eingehende Teleportanfragen"
+    placeholder-requests-out: "Platzhalter: ausgehende Teleportanfragen"

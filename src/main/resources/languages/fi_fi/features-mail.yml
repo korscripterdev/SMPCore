@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Rajoita, montako kirjettä pelaajalla voi olla"
     length-limit: "Rajoita kirjeiden pituutta"
     menu-entry: "Postipainike valikossa"
+    placeholder-unread: "Paikkamerkki: lukematon posti"
+    placeholder-total: "Paikkamerkki: kaikki posti"
+    placeholder-items: "Paikkamerkki: posti, jossa on esineitä"

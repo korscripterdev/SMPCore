@@ -54,3 +54,7 @@ feature:
     lock-bypass: "चैट लॉक होने पर भी चैट करो"
     broadcast: "सबको घोषणा भेजो"
     menu-entry: "मेनू में चैट चैनल बटन"
+    placeholder-channel: "प्लेसहोल्डर: खिलाड़ी का चैट चैनल"
+    placeholder-channel-letter: "प्लेसहोल्डर: चैट चैनल का अक्षर"
+    placeholder-muted: "प्लेसहोल्डर: क्या खिलाड़ी म्यूट है"
+    placeholder-locked: "प्लेसहोल्डर: क्या चैट लॉक है"

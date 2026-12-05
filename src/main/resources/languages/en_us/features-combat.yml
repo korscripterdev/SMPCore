@@ -38,3 +38,8 @@ feature:
     stats: "Count combat tags and combat logouts per player"
     bypass: "Permissions to skip tagging, command rules, zones and logout punishment"
     api: "Combat status API for other modules and plugins"
+    placeholder-tagged: "Placeholder: whether the player is in combat"
+    placeholder-tag-seconds: "Placeholder: seconds left in combat"
+    placeholder-opponent: "Placeholder: the opponent in combat"
+    placeholder-pvp: "Placeholder: whether the player's PvP is on"
+    placeholder-pvp-cooldown: "Placeholder: seconds until PvP can be switched again"

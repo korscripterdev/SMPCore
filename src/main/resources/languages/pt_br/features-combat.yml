@@ -38,3 +38,8 @@ feature:
     stats: "Contar marcações e saídas em combate por jogador"
     bypass: "Permissões para ignorar marcação, regras de comandos, zonas e punição por saída"
     api: "API de estado de combate para outros módulos e plugins"
+    placeholder-tagged: "Placeholder: se o jogador está em combate"
+    placeholder-tag-seconds: "Placeholder: segundos de combate restantes"
+    placeholder-opponent: "Placeholder: adversário no combate"
+    placeholder-pvp: "Placeholder: se o PvP do jogador está ligado"
+    placeholder-pvp-cooldown: "Placeholder: segundos até poder mudar o PvP de novo"

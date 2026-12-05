@@ -56,6 +56,7 @@ arg:
   duration: "varighed"
   setting: "indstilling"
   value: "værdi"
+  text: "tekst"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -140,3 +141,8 @@ interactive:
   hover-disable: "Slå fra for hele serveren"
   hover-open-menu: "Åbn i en menu"
   hover-copy: "Kopiér til udklipsholderen"
+placeholder:
+  loading: "..."
+  unlimited: "ubegrænset"
+  yes-word: "ja"
+  no-word: "nej"

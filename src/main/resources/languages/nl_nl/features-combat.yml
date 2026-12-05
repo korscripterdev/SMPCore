@@ -38,3 +38,8 @@ feature:
     stats: "Tel gevechtsmarkeringen en uitlogs tijdens gevechten per speler"
     bypass: "Toestemmingen om markering, commandoregels, zones en uitlogstraf over te slaan"
     api: "Gevechtsstatus-API voor andere modules en plugins"
+    placeholder-tagged: "Placeholder: of de speler in gevecht is"
+    placeholder-tag-seconds: "Placeholder: resterende gevechtsseconden"
+    placeholder-opponent: "Placeholder: tegenstander in het gevecht"
+    placeholder-pvp: "Placeholder: of PvP van de speler aan staat"
+    placeholder-pvp-cooldown: "Placeholder: seconden tot PvP weer omgezet kan worden"

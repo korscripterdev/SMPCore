@@ -13,9 +13,12 @@ import team.korscripterdev.smpcore.dialog.MainMenu;
 import team.korscripterdev.smpcore.module.Declarations;
 import team.korscripterdev.smpcore.module.ModuleContext;
 import team.korscripterdev.smpcore.module.SmpModule;
+import team.korscripterdev.smpcore.placeholder.AsyncValues;
+import team.korscripterdev.smpcore.placeholder.PlaceholderRegistry;
 import team.korscripterdev.smpcore.storage.Migration;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Named homes with icons, public sharing, visit counts and per-permission limits.
@@ -104,10 +107,13 @@ public final class HomeModule implements SmpModule, Listener {
         d.permission(P + "admin.others", PermissionDefault.OP, "admin-others");
         d.permission(P + "bypass.world", PermissionDefault.OP, "world-block");
         d.permission(P + "limit.unlimited", PermissionDefault.OP, "limit");
+        d.feature("placeholder-count").integration("PlaceholderAPI");
+        d.feature("placeholder-limit").integration("PlaceholderAPI");
     }
 
     @Override
     public void enable(ModuleContext context) {
+        registerPlaceholders(context);
         settings = HomeSettings.read(context.settings());
         store = new HomeStore(core.database());
         context.listen(this);
@@ -132,5 +138,22 @@ public final class HomeModule implements SmpModule, Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         commands.forget(event.getPlayer().getUniqueId());
+    }
+
+    private void registerPlaceholders(ModuleContext context) {
+        PlaceholderRegistry r = core.placeholders();
+        AsyncValues<UUID, Integer> counts = new AsyncValues<>(uuid -> store.load(uuid).thenApply(List::size), r::refreshMillis);
+        context.onClose(r.register(ID, "home_count", "placeholder-count", (p, a) -> {
+            Integer count = counts.get(p.getUniqueId());
+            return count == null ? r.loading(p) : String.valueOf(count);
+        }));
+        // the limit comes from permissions, which are only known while the player is online
+        context.onClose(r.register(ID, "home_limit", "placeholder-limit", (p, a) -> {
+            if (!(p instanceof Player online)) {
+                return "";
+            }
+            int limit = commands.limit(online);
+            return limit == Integer.MAX_VALUE ? r.text(p, "placeholder.unlimited") : String.valueOf(limit);
+        }));
     }
 }

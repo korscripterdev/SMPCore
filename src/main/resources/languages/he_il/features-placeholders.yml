@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "רשימה משותפת של מצייני מיקום שכל מודול מוסיף"
+    arguments: "מצייני מיקום עם ארגומנט, כמו מטבע או דירוג"
+    cache: "ערכים ממסד הנתונים נשמרים לזמן קצר כדי שמצייני המיקום יענו מיד"
+    placeholderapi: "הצעת מצייני המיקום ל-PlaceholderAPI כ-%smpcore_...%"
+    placeholderapi-late-start: "התחברות ל-PlaceholderAPI כשהוא עולה אחרי SMPCore"
+    translated-words: "כן, לא וללא הגבלה בשפת כל שחקן"
+    list: "הצגת מצייני המיקום עם הערכים שלך"
+    parse: "מילוי מצייני המיקום בטקסט עבור כל שחקן"
+    parse-other-plugins: "מילוי גם של מצייני PlaceholderAPI של תוספים אחרים"
+    status: "הצגה אם PlaceholderAPI מחובר"
+    player-language: "ציין מיקום: שפת השחקן"
+    modules-enabled: "ציין מיקום: מספר המודולים המופעלים"
+    features-active: "ציין מיקום: מספר התכונות הפעילות"

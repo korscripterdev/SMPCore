@@ -54,3 +54,7 @@ feature:
     lock-bypass: "כתיבה בזמן שהצ׳אט נעול"
     broadcast: "שליחת הודעה לכולם"
     menu-entry: "כפתור ערוצי צ׳אט בתפריט"
+    placeholder-channel: "ציין מיקום: ערוץ הצ׳אט של השחקן"
+    placeholder-channel-letter: "ציין מיקום: האות של ערוץ הצ׳אט"
+    placeholder-muted: "ציין מיקום: האם השחקן מושתק"
+    placeholder-locked: "ציין מיקום: האם הצ׳אט נעול"

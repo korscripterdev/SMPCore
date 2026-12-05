@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Chat while the chat is locked"
     broadcast: "Send an announcement to everyone"
     menu-entry: "Chat channels button in the menu"
+    placeholder-channel: "Placeholder: the player's chat channel"
+    placeholder-channel-letter: "Placeholder: the letter of the player's chat channel"
+    placeholder-muted: "Placeholder: whether the player is muted"
+    placeholder-locked: "Placeholder: whether the chat is locked"

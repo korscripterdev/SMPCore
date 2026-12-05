@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Fælles liste over placeholders, som hvert modul tilføjer"
+    arguments: "Placeholders med et argument, fx en valuta eller en placering"
+    cache: "Værdier fra databasen gemmes kort, så placeholders svarer med det samme"
+    placeholderapi: "Tilbyd placeholders til PlaceholderAPI som %smpcore_...%"
+    placeholderapi-late-start: "Forbind til PlaceholderAPI, når det starter efter SMPCore"
+    translated-words: "Ja, nej og ubegrænset på hver spillers sprog"
+    list: "Vis placeholders med dine egne værdier"
+    parse: "Udfyld placeholders i en tekst for enhver spiller"
+    parse-other-plugins: "Udfyld også andre plugins' PlaceholderAPI-placeholders"
+    status: "Vis om PlaceholderAPI er forbundet"
+    player-language: "Placeholder: spillerens sprog"
+    modules-enabled: "Placeholder: antal aktiverede moduler"
+    features-active: "Placeholder: antal aktive funktioner"

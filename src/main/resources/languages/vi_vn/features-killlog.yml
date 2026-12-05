@@ -15,3 +15,8 @@ feature:
     streaks: "Thông báo chuỗi hạ liên tiếp"
     best-streak: "Ghi nhớ chuỗi hạ tốt nhất của từng người chơi"
     anti-farm: "Hạ lại cùng một người chơi trong thời gian ngắn không được tính"
+    placeholder-kills: "Placeholder: số lần hạ gục"
+    placeholder-deaths: "Placeholder: số lần chết"
+    placeholder-best-streak: "Placeholder: chuỗi hạ gục tốt nhất"
+    placeholder-ratio: "Placeholder: hạ gục trên mỗi lần chết"
+    placeholder-streak: "Placeholder: chuỗi hạ gục hiện tại"

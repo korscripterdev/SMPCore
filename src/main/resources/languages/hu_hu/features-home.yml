@@ -17,3 +17,5 @@ feature:
     admin-others: "Más játékosok otthonainak használata, listázása és törlése"
     options-dialog: "Ablak egy otthon beállításaival"
     menu-entry: "Otthonok gomb a menüben"
+    placeholder-count: "Helyőrző: otthonok száma"
+    placeholder-limit: "Helyőrző: otthonkorlát"

@@ -67,3 +67,5 @@ feature:
     bypass: "Permessi per saltare attese, costi e restrizioni"
     api: "API di teletrasporto per altri moduli e plugin"
     menu-entry: "Pulsanti delle richieste di teletrasporto nel menu"
+    placeholder-requests-in: "Segnaposto: richieste di teletrasporto ricevute"
+    placeholder-requests-out: "Segnaposto: richieste di teletrasporto inviate"

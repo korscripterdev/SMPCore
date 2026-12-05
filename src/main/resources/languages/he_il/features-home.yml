@@ -17,3 +17,5 @@ feature:
     admin-others: "שימוש, הצגה ומחיקה של בתים של שחקנים אחרים"
     options-dialog: "חלון עם האפשרויות של בית"
     menu-entry: "כפתור בתים בתפריט"
+    placeholder-count: "ציין מיקום: מספר הבתים"
+    placeholder-limit: "ציין מיקום: מגבלת הבתים"

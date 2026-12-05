@@ -28,6 +28,9 @@ import team.korscripterdev.smpcore.interactive.ButtonRole;
 import team.korscripterdev.smpcore.module.Declarations;
 import team.korscripterdev.smpcore.module.ModuleContext;
 import team.korscripterdev.smpcore.module.SmpModule;
+import team.korscripterdev.smpcore.placeholder.AsyncValues;
+import team.korscripterdev.smpcore.placeholder.PlaceholderNumbers;
+import team.korscripterdev.smpcore.placeholder.PlaceholderRegistry;
 import team.korscripterdev.smpcore.player.KnownPlayer;
 import team.korscripterdev.smpcore.storage.Migration;
 import team.korscripterdev.smpcore.util.Times;
@@ -120,10 +123,16 @@ public final class KillLogModule implements SmpModule, Listener {
         d.permission(P + "stats", PermissionDefault.TRUE, "stats");
         d.permission(P + "log", PermissionDefault.TRUE, "log");
         d.permission(P + "top", PermissionDefault.TRUE, "top");
+        d.feature("placeholder-kills").integration("PlaceholderAPI");
+        d.feature("placeholder-deaths").integration("PlaceholderAPI");
+        d.feature("placeholder-best-streak").integration("PlaceholderAPI");
+        d.feature("placeholder-ratio").integration("PlaceholderAPI");
+        d.feature("placeholder-streak").integration("PlaceholderAPI");
     }
 
     @Override
     public void enable(ModuleContext context) {
+        registerPlaceholders(context);
         settings = Settings.read(context.settings());
         store = new KillStore(core.database());
         context.listen(this);
@@ -291,6 +300,26 @@ public final class KillLogModule implements SmpModule, Listener {
                                 Placeholder.unparsed("kills", String.valueOf(row.kills())), Placeholder.unparsed("deaths", String.valueOf(row.deaths()))),
                         Button.run(ButtonRole.INFO, "interactive.button.details", "killstats", player).group(ButtonGroup.DETAILS)));
             }
+        }));
+    }
+
+    private void registerPlaceholders(ModuleContext context) {
+        PlaceholderRegistry r = core.placeholders();
+        AsyncValues<UUID, KillStore.Stats> stats = new AsyncValues<>(uuid -> store.stats(uuid), r::refreshMillis);
+        statPlaceholder(context, stats, "killlog_kills", "placeholder-kills", s -> String.valueOf(s.kills()));
+        statPlaceholder(context, stats, "killlog_deaths", "placeholder-deaths", s -> String.valueOf(s.deaths()));
+        statPlaceholder(context, stats, "killlog_best_streak", "placeholder-best-streak", s -> String.valueOf(s.bestStreak()));
+        statPlaceholder(context, stats, "killlog_ratio", "placeholder-ratio", s -> PlaceholderNumbers.ratio(s.kills(), s.deaths()));
+        context.onClose(r.register(ID, "killlog_streak", "placeholder-streak",
+                (p, a) -> String.valueOf(streaks.getOrDefault(p.getUniqueId(), 0))));
+    }
+
+    private void statPlaceholder(ModuleContext context, AsyncValues<UUID, KillStore.Stats> stats, String name, String feature,
+                                 java.util.function.Function<KillStore.Stats, String> form) {
+        PlaceholderRegistry r = core.placeholders();
+        context.onClose(r.register(ID, name, feature, (p, a) -> {
+            KillStore.Stats s = stats.get(p.getUniqueId());
+            return s == null ? r.loading(p) : form.apply(s);
         }));
     }
 }

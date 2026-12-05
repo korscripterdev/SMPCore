@@ -17,3 +17,5 @@ feature:
     admin-others: "Gebruik, bekijk en verwijder thuizen van andere spelers"
     options-dialog: "Venster met de opties van een thuis"
     menu-entry: "Thuizenknop in het menu"
+    placeholder-count: "Placeholder: aantal homes"
+    placeholder-limit: "Placeholder: homelimiet"

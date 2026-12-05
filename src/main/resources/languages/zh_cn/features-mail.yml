@@ -14,3 +14,6 @@ feature:
     inbox-limit: "限制每位玩家可保存的邮件数量"
     length-limit: "限制邮件长度"
     menu-entry: "菜单中的邮件按钮"
+    placeholder-unread: "占位符: 未读邮件"
+    placeholder-total: "占位符: 全部邮件"
+    placeholder-items: "占位符: 带物品的邮件"

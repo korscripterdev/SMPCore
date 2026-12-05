@@ -56,6 +56,7 @@ arg:
   duration: "időtartam"
   setting: "beállítás"
   value: "érték"
+  text: "szöveg"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -140,3 +141,8 @@ interactive:
   hover-disable: "Kikapcsolás az egész szerveren"
   hover-open-menu: "Megnyitás menüben"
   hover-copy: "Másolás a vágólapra"
+placeholder:
+  loading: "..."
+  unlimited: "korlátlan"
+  yes-word: "igen"
+  no-word: "nem"

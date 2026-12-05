@@ -14,3 +14,6 @@ feature:
     inbox-limit: "플레이어별 우편 보관 개수 제한"
     length-limit: "우편 길이 제한"
     menu-entry: "메뉴의 우편 버튼"
+    placeholder-unread: "플레이스홀더: 읽지 않은 우편"
+    placeholder-total: "플레이스홀더: 전체 우편"
+    placeholder-items: "플레이스홀더: 아이템이 든 우편"

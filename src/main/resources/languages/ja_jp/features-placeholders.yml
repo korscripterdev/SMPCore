@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "全モジュールが追加する共通のプレースホルダー一覧"
+    arguments: "通貨や順位などの引数を取るプレースホルダー"
+    cache: "データベースの値を短時間保持してすぐに応答"
+    placeholderapi: "PlaceholderAPI に %smpcore_...% としてプレースホルダーを提供"
+    placeholderapi-late-start: "PlaceholderAPI が SMPCore より後に起動しても接続"
+    translated-words: "はい・いいえ・無制限を各プレイヤーの言語で表示"
+    list: "自分の値付きでプレースホルダーを一覧表示"
+    parse: "任意のプレイヤーでテキストのプレースホルダーを埋める"
+    parse-other-plugins: "他のプラグインの PlaceholderAPI プレースホルダーも埋める"
+    status: "PlaceholderAPI の接続状態を表示"
+    player-language: "プレースホルダー: プレイヤーの言語"
+    modules-enabled: "プレースホルダー: 有効なモジュール数"
+    features-active: "プレースホルダー: 有効な機能数"

@@ -15,3 +15,8 @@ feature:
     streaks: "Kunngjør drapsrekker"
     best-streak: "Husk den beste rekken til hver spiller"
     anti-farm: "Gjentatte drap på samme spiller innen kort tid teller ikke"
+    placeholder-kills: "Plassholder: drap"
+    placeholder-deaths: "Plassholder: dødsfall"
+    placeholder-best-streak: "Plassholder: beste drapsrekke"
+    placeholder-ratio: "Plassholder: drap per dødsfall"
+    placeholder-streak: "Plassholder: nåværende drapsrekke"

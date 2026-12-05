@@ -79,3 +79,5 @@ used. The economy is offered through Vault this way; `/eco vault` shows which ec
 - `modules/mail/config.yml`: inbox size, message length, join notice
 - `modules/welcome/config.yml`: join and leave messages, starter kit and money, MOTD, welcome back
 - `modules/killlog/config.yml`: death message radius, weapon and health, anti-farm window, streak milestones
+- `modules/placeholders/config.yml`: `placeholderapi.policy` (AUTO offers `%smpcore_...%` to PlaceholderAPI,
+  DISABLED does not) and `refresh`, how long database values are kept for placeholders

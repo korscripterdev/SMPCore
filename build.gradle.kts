@@ -15,6 +15,9 @@ repositories {
     maven("https://jitpack.io") {
         content { includeGroup("com.github.MilkBowl") }
     }
+    maven("https://repo.extendedclip.com/releases/") {
+        content { includeGroup("me.clip") }
+    }
 }
 
 dependencies {
@@ -23,6 +26,8 @@ dependencies {
     // Vault is optional; its classes are only touched after checking that it is installed
     compileOnly("com.github.MilkBowl:VaultAPI:1.7.1") { isTransitive = false }
     testImplementation("com.github.MilkBowl:VaultAPI:1.7.1") { isTransitive = false }
+    // PlaceholderAPI is optional in the same way
+    compileOnly("me.clip:placeholderapi:2.12.3") { isTransitive = false }
     // provided by the server; used for the per-player pause screen menu
     compileOnly("io.netty:netty-transport:4.2.15.Final")
 

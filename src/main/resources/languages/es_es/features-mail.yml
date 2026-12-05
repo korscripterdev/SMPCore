@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Limitar cuántos correos puede tener un jugador"
     length-limit: "Limitar la longitud del correo"
     menu-entry: "Botón de correo en el menú"
+    placeholder-unread: "Placeholder: correo sin leer"
+    placeholder-total: "Placeholder: todo el correo"
+    placeholder-items: "Placeholder: correo con objetos"

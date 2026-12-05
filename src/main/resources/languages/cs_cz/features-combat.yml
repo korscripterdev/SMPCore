@@ -38,3 +38,8 @@ feature:
     stats: "Počítat označení v boji a odhlášení v boji pro každého hráče"
     bypass: "Oprávnění k přeskočení označování, pravidel příkazů, zón a trestu za odhlášení"
     api: "API stavu boje pro další moduly a pluginy"
+    placeholder-tagged: "Placeholder: zda je hráč v boji"
+    placeholder-tag-seconds: "Placeholder: zbývající sekundy boje"
+    placeholder-opponent: "Placeholder: protivník v boji"
+    placeholder-pvp: "Placeholder: zda má hráč zapnuté PvP"
+    placeholder-pvp-cooldown: "Placeholder: sekundy do další změny PvP"

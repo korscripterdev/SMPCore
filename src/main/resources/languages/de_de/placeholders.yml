@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Platzhalter</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Keine passenden Platzhalter."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> Platzhalter; Werte aus der Datenbank werden alle <refresh> s neu gelesen."
+  papi-missing: "<muted>PlaceholderAPI ist nicht installiert; die Platzhalter lassen sich trotzdem mit /placeholders testen."
+  papi-disabled: "<warn>PlaceholderAPI ist installiert, aber placeholderapi.policy ist DISABLED."
+  papi-connected: "<success>PlaceholderAPI zeigt diese Platzhalter als %smpcore_...% an."
+  papi-refused: "<error>PlaceholderAPI hat die smpcore-Platzhalter abgelehnt; siehe Serverlog."

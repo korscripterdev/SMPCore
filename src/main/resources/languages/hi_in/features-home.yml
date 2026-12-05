@@ -17,3 +17,5 @@ feature:
     admin-others: "दूसरे खिलाड़ियों के घर इस्तेमाल करो, देखो और मिटाओ"
     options-dialog: "घर के विकल्पों वाली विंडो"
     menu-entry: "मेनू में घर बटन"
+    placeholder-count: "प्लेसहोल्डर: घरों की संख्या"
+    placeholder-limit: "प्लेसहोल्डर: घरों की सीमा"

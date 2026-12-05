@@ -67,3 +67,5 @@ feature:
     bypass: "略過冷卻、準備、費用與限制的權限"
     api: "供其他模組與插件使用的傳送 API"
     menu-entry: "選單中的傳送請求按鈕"
+    placeholder-requests-in: "佔位符: 收到的傳送請求"
+    placeholder-requests-out: "佔位符: 送出的傳送請求"

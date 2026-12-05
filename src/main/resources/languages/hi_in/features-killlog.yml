@@ -15,3 +15,8 @@ feature:
     streaks: "किल लड़ियों की घोषणा"
     best-streak: "हर खिलाड़ी की सबसे अच्छी किल लड़ी याद रखो"
     anti-farm: "थोड़े समय में एक ही खिलाड़ी को बार-बार मारना नहीं गिना जाता"
+    placeholder-kills: "प्लेसहोल्डर: किल"
+    placeholder-deaths: "प्लेसहोल्डर: मौतें"
+    placeholder-best-streak: "प्लेसहोल्डर: सबसे अच्छा किल स्ट्रीक"
+    placeholder-ratio: "प्लेसहोल्डर: प्रति मौत किल"
+    placeholder-streak: "प्लेसहोल्डर: मौजूदा किल स्ट्रीक"

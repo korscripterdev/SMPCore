@@ -24,3 +24,6 @@ feature:
     chat: "Wyślij wiadomość do wszystkich znajomych online"
     api: "API znajomych dla innych modułów i pluginów"
     menu-entry: "Przycisk znajomych w menu"
+    placeholder-count: "Placeholder: liczba znajomych"
+    placeholder-online: "Placeholder: znajomi online"
+    placeholder-requests: "Placeholder: oczekujące zaproszenia do znajomych"

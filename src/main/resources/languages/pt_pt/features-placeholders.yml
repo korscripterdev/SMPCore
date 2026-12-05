@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Lista comum de placeholders que cada módulo acrescenta"
+    arguments: "Placeholders com argumento, como uma moeda ou uma posição"
+    cache: "Os valores da base de dados ficam guardados um pouco para responder logo"
+    placeholderapi: "Oferecer os placeholders ao PlaceholderAPI como %smpcore_...%"
+    placeholderapi-late-start: "Ligar ao PlaceholderAPI quando arranca depois do SMPCore"
+    translated-words: "Sim, não e ilimitado no idioma de cada jogador"
+    list: "Listar os placeholders com os seus próprios valores"
+    parse: "Preencher os placeholders de um texto para qualquer jogador"
+    parse-other-plugins: "Preencher também os placeholders do PlaceholderAPI de outros plugins"
+    status: "Mostrar se o PlaceholderAPI está ligado"
+    player-language: "Placeholder: idioma do jogador"
+    modules-enabled: "Placeholder: número de módulos ativados"
+    features-active: "Placeholder: número de funcionalidades ativas"

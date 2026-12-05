@@ -15,3 +15,8 @@ feature:
     streaks: "Annuncia le serie di uccisioni"
     best-streak: "Ricorda la serie migliore di ogni giocatore"
     anti-farm: "Uccisioni ripetute dello stesso giocatore in poco tempo non contano"
+    placeholder-kills: "Segnaposto: uccisioni"
+    placeholder-deaths: "Segnaposto: morti"
+    placeholder-best-streak: "Segnaposto: migliore serie"
+    placeholder-ratio: "Segnaposto: uccisioni per morte"
+    placeholder-streak: "Segnaposto: serie attuale"

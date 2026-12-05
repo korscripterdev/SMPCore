@@ -17,3 +17,5 @@ feature:
     admin-others: "Pakai, lihat daftar, dan hapus rumah pemain lain"
     options-dialog: "Jendela berisi opsi sebuah rumah"
     menu-entry: "Tombol rumah di menu"
+    placeholder-count: "Placeholder: jumlah rumah"
+    placeholder-limit: "Placeholder: batas rumah"

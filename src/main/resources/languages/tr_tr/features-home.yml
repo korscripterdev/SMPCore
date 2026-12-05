@@ -17,3 +17,5 @@ feature:
     admin-others: "Başka oyuncuların evlerini kullan, listele ve sil"
     options-dialog: "Bir evin seçeneklerini içeren pencere"
     menu-entry: "Menüde evler düğmesi"
+    placeholder-count: "Yer tutucu: ev sayısı"
+    placeholder-limit: "Yer tutucu: ev sınırı"

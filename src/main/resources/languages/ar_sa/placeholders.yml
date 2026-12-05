@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>العناصر النائبة</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>لا توجد عناصر نائبة مطابقة."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> عنصرًا نائبًا؛ تُقرأ قيم قاعدة البيانات من جديد كل <refresh> ث."
+  papi-missing: "<muted>PlaceholderAPI غير مثبت؛ ما زال بالإمكان تجربة العناصر النائبة عبر /placeholders."
+  papi-disabled: "<warn>PlaceholderAPI مثبت، لكن placeholderapi.policy مضبوط على DISABLED."
+  papi-connected: "<success>يعرض PlaceholderAPI هذه العناصر النائبة بالشكل %smpcore_...%."
+  papi-refused: "<error>رفض PlaceholderAPI عناصر smpcore النائبة؛ راجع سجل الخادم."

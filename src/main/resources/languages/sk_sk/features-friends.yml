@@ -24,3 +24,6 @@ feature:
     chat: "Poslať správu všetkým priateľom online"
     api: "API priateľov pre ďalšie moduly a pluginy"
     menu-entry: "Tlačidlo priateľov v menu"
+    placeholder-count: "Placeholder: počet priateľov"
+    placeholder-online: "Placeholder: priatelia online"
+    placeholder-requests: "Placeholder: čakajúce žiadosti o priateľstvo"

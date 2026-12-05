@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Danh sách placeholder chung do mọi mô-đun thêm vào"
+    arguments: "Placeholder có đối số, như loại tiền hoặc thứ hạng"
+    cache: "Giá trị trong cơ sở dữ liệu được giữ một lúc để placeholder trả lời ngay"
+    placeholderapi: "Cung cấp placeholder cho PlaceholderAPI dưới dạng %smpcore_...%"
+    placeholderapi-late-start: "Kết nối với PlaceholderAPI khi nó khởi động sau SMPCore"
+    translated-words: "Có, không và không giới hạn theo ngôn ngữ của từng người chơi"
+    list: "Liệt kê placeholder kèm giá trị của bạn"
+    parse: "Điền placeholder trong văn bản cho bất kỳ người chơi nào"
+    parse-other-plugins: "Điền cả placeholder PlaceholderAPI của plugin khác"
+    status: "Hiển thị PlaceholderAPI đã kết nối chưa"
+    player-language: "Placeholder: ngôn ngữ của người chơi"
+    modules-enabled: "Placeholder: số mô-đun đang bật"
+    features-active: "Placeholder: số tính năng đang hoạt động"

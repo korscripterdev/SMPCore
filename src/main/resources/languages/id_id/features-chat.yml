@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Mengobrol saat obrolan dikunci"
     broadcast: "Kirim pengumuman ke semua orang"
     menu-entry: "Tombol kanal obrolan di menu"
+    placeholder-channel: "Placeholder: saluran obrolan pemain"
+    placeholder-channel-letter: "Placeholder: huruf saluran obrolan"
+    placeholder-muted: "Placeholder: apakah pemain dibisukan"
+    placeholder-locked: "Placeholder: apakah obrolan dikunci"

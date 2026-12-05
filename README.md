@@ -18,7 +18,7 @@ SQLite is used for storage and is downloaded by Paper's library loader on first 
 
 Vault is optional. When it is installed, other plugins (shops, jobs, ...) can use SMPCore's economy through it;
 `vault.policy` in `modules/economy/config.yml` decides whether SMPCore's economy or another economy plugin's
-comes first. Without Vault nothing changes.
+comes first. Without Vault nothing changes. PlaceholderAPI (2.12 or newer) is optional in the same way.
 
 ## Modules
 
@@ -34,11 +34,13 @@ comes first. Without Vault nothing changes.
 | mail | Mail to online and offline players with items attached; items are never deleted by the mail system |
 | welcome | Join and leave messages in each reader's language, one-time starter kit, MOTD, welcome back |
 | killlog | Death messages in each reader's language, weapon and health, kill stats, streaks, anti-farming |
+| placeholders | 35 placeholders from the other modules (balance, kill stats, combat, mail, ...) for PlaceholderAPI as `%smpcore_<name>%`, and `/placeholders` to list and try them |
 
 Every module can be switched off in `modules.yml` or with `/sc modules disable <module>`, and every feature in
 `features.yml` or with `/sc features disable <feature>`.
 
 Command reference: [docs/commands.md](docs/commands.md). Configuration: [docs/configuration.md](docs/configuration.md).
+Placeholders: [docs/placeholders.md](docs/placeholders.md).
 
 ## The ESC menu
 

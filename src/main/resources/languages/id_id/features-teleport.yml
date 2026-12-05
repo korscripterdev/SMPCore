@@ -67,3 +67,5 @@ feature:
     bypass: "Izin untuk melewati waktu tunggu, persiapan, biaya, dan batasan"
     api: "API teleportasi untuk modul dan plugin lain"
     menu-entry: "Tombol permintaan teleportasi di menu"
+    placeholder-requests-in: "Placeholder: permintaan teleportasi masuk"
+    placeholder-requests-out: "Placeholder: permintaan teleportasi keluar"

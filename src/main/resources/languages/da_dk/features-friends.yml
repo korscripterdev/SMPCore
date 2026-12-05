@@ -24,3 +24,6 @@ feature:
     chat: "Send en besked til alle venner, der er online"
     api: "Venne-API til andre moduler og plugins"
     menu-entry: "Venneknap i menuen"
+    placeholder-count: "Placeholder: antal venner"
+    placeholder-online: "Placeholder: venner online"
+    placeholder-requests: "Placeholder: ventende venneanmodninger"

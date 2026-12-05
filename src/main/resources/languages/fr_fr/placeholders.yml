@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Placeholders</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Aucun placeholder ne correspond."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> placeholders ; les valeurs de la base sont relues toutes les <refresh> s."
+  papi-missing: "<muted>PlaceholderAPI n’est pas installé ; les placeholders peuvent quand même être testés avec /placeholders."
+  papi-disabled: "<warn>PlaceholderAPI est installé, mais placeholderapi.policy vaut DISABLED."
+  papi-connected: "<success>PlaceholderAPI affiche ces placeholders sous la forme %smpcore_...%."
+  papi-refused: "<error>PlaceholderAPI a refusé les placeholders smpcore ; voir le journal du serveur."

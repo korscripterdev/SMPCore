@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Scrivi anche con la chat bloccata"
     broadcast: "Invia annunci a tutti"
     menu-entry: "Pulsante dei canali chat nel menu"
+    placeholder-channel: "Segnaposto: canale di chat del giocatore"
+    placeholder-channel-letter: "Segnaposto: lettera del canale di chat"
+    placeholder-muted: "Segnaposto: se il giocatore è silenziato"
+    placeholder-locked: "Segnaposto: se la chat è bloccata"

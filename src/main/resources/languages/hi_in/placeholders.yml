@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>प्लेसहोल्डर</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>कोई मिलता-जुलता प्लेसहोल्डर नहीं।"
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> प्लेसहोल्डर; डेटाबेस के मान हर <refresh> सेकंड में फिर से पढ़े जाते हैं।"
+  papi-missing: "<muted>PlaceholderAPI इंस्टॉल नहीं है; फिर भी प्लेसहोल्डर /placeholders से आज़माए जा सकते हैं।"
+  papi-disabled: "<warn>PlaceholderAPI इंस्टॉल है, लेकिन placeholderapi.policy DISABLED है।"
+  papi-connected: "<success>PlaceholderAPI इन प्लेसहोल्डर को %smpcore_...% के रूप में दिखाता है।"
+  papi-refused: "<error>PlaceholderAPI ने smpcore प्लेसहोल्डर अस्वीकार किए; सर्वर लॉग देखें।"

@@ -15,3 +15,8 @@ feature:
     streaks: "Meddela dödandesviter"
     best-streak: "Kom ihåg varje spelares bästa svit"
     anti-farm: "Upprepade dödanden av samma spelare inom kort tid räknas inte"
+    placeholder-kills: "Platshållare: dödanden"
+    placeholder-deaths: "Platshållare: dödsfall"
+    placeholder-best-streak: "Platshållare: bästa dödsserie"
+    placeholder-ratio: "Platshållare: dödanden per dödsfall"
+    placeholder-streak: "Platshållare: nuvarande dödsserie"

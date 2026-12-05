@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Συνομιλία ενώ η συνομιλία είναι κλειδωμένη"
     broadcast: "Αποστολή ανακοίνωσης σε όλους"
     menu-entry: "Κουμπί καναλιών συνομιλίας στο μενού"
+    placeholder-channel: "Placeholder: το κανάλι συνομιλίας του παίκτη"
+    placeholder-channel-letter: "Placeholder: το γράμμα του καναλιού συνομιλίας"
+    placeholder-muted: "Placeholder: αν ο παίκτης είναι σε σίγαση"
+    placeholder-locked: "Placeholder: αν η συνομιλία είναι κλειδωμένη"

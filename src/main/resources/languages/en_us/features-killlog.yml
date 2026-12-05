@@ -15,3 +15,8 @@ feature:
     streaks: "Announce kill streaks"
     best-streak: "Remember each player's best kill streak"
     anti-farm: "Repeat kills on the same player within a time do not count"
+    placeholder-kills: "Placeholder: kills"
+    placeholder-deaths: "Placeholder: deaths"
+    placeholder-best-streak: "Placeholder: best kill streak"
+    placeholder-ratio: "Placeholder: kills per death"
+    placeholder-streak: "Placeholder: current kill streak"

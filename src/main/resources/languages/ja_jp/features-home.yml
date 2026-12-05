@@ -17,3 +17,5 @@ feature:
     admin-others: "他のプレイヤーのホームの使用、一覧、削除"
     options-dialog: "ホームのオプションダイアログ"
     menu-entry: "メニューのホームボタン"
+    placeholder-count: "プレースホルダー: ホーム数"
+    placeholder-limit: "プレースホルダー: ホームの上限"

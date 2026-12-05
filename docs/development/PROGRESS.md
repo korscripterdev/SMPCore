@@ -6,7 +6,7 @@ what the project brief asks for, and says how each part was checked.
 ## How things were checked
 
 - **Compiles** against `paper-api 26.2.build.135-stable` with Java 25.
-- **Unit tests** (`./gradlew test`, 105 tests) cover: locales, translation validation, style parsing, durations,
+- **Unit tests** (`./gradlew test`, 113 tests) cover: locales, translation validation, style parsing, durations,
   YAML merging, the database layer, command settings, module declarations (unique ids, short forms, feature
   descriptions), economy (parsing, formatting, transfers, overdraft, max balance, 400 concurrent transfers,
   fees), chat (filter, caps, duplicates, mentions, highlight, line format colours, config parsing, range,
@@ -20,7 +20,9 @@ what the project brief asks for, and says how each part was checked.
   format refused), the pause screen menu (registry slot keys, one slot per bundled language, the player's own
   language never left without a slot, tags pointed at one slot, a player's language before they have joined,
   stored permission results surviving a database upgrade), Vault amounts (deposits round down, withdrawals
-  round up, unusable amounts refused) and integration policies, and that every message key written in the code
+  round up, unusable amounts refused), integration policies, placeholders (names with arguments, the longest
+  name winning, switched-off features, failing sources, filling in text, cached database values read once and
+  again after the refresh time, a failed read keeping the old value, short and plain number forms), and that every message key written in the code
   exists in English.
 - **Mostly not tested on a server.** A Paper 26.2 test server has been used for the pause screen menu (see
   assumption 2) and the Vault bridge (below), with RCON and a protocol-level test client, never a real game
@@ -34,6 +36,14 @@ what the project brief asks for, and says how each part was checked.
   reload. Not checked: Vault starting after SMPCore (the plugin enable listener), and a second economy plugin
   registered at the same time. The same test found `/eco give|take|set|reset` broken since the economy was
   added (fixed; give, take, set and reset then worked over RCON).
+- **Placeholders**, checked on the test server over RCON with `/placeholders`: status, the list with paging and
+  search, and `parse` for a player who was offline: balance, short form ($1.2M), top name and balance, total,
+  mail, kill stats, homes, PvP, chat mute, language and module count. Database values showed `...` on the very
+  first read and the real value after it; an unknown currency gave an empty value; disabling the kill log module
+  left its placeholder as it was. Not checked: the PlaceholderAPI expansion itself. PlaceholderAPI 2.11.6 does
+  not start on Paper 26.2 (it cannot parse the server version), and the 2.12.3 jar on its Maven repository lacks
+  the relocated libraries the released jar bundles, so no PlaceholderAPI ran on the test server. The expansion
+  only hands requests to the registry that was checked above.
   `/sc features stats` reports this honestly: 0 features are marked server tested.
 
 `TranslationFilesTest` checks all 32 bundled languages against `en_us`: same keys, same placeholders, valid
@@ -43,15 +53,16 @@ MiniMessage. It does not check wording. No translation has been reviewed by a na
 
 | | Count |
 |---|---|
-| Registered features | 319 (target in the brief: 10,000+) |
-| Marked unit tested | 30 |
+| Registered features | 364 (target in the brief: 10,000+) |
+| Marked unit tested | 33 |
 | Marked server tested | 0 |
-| Commands | 90 (each with full name and short form) |
+| Commands | 91 (each with full name and short form) |
 | Languages complete | 32 of 32 (keys and placeholders checked by test; wording not reviewed) |
 
 ## Implemented modules
 
-administration, economy, teleport (incl. 38 TPA commands), home, chat, friends, combat, mail, welcome, killlog.
+administration, economy, teleport (incl. 38 TPA commands), home, chat, friends, combat, mail, welcome, killlog,
+placeholders.
 See the README for what each does and `docs/commands.md` for commands.
 
 ## Assumptions to verify on a server first
@@ -89,8 +100,9 @@ See the README for what each does and `docs/commands.md` for commands.
 ## Not started (from the brief)
 
 Party/team/guild, TAB list, shops, auction house, orders, bounties, Advanced InvSee, ShulkerZone,
-crates, lobby, Space dimension, protection/claims, quests, jobs, integrations with LuckPerms, PlaceholderAPI and
-WorldGuard (soft dependencies are declared, no code yet), Vault permission and chat providers (only the economy is
+crates, lobby, Space dimension, protection/claims, quests, jobs, integrations with LuckPerms and WorldGuard (soft
+dependencies are declared, no code yet), MiniPlaceholders, reading other plugins' PlaceholderAPI placeholders in
+SMPCore's own messages, Vault permission and chat providers (only the economy is
 offered), MySQL/MariaDB/PostgreSQL storage, YAML/JSON storage,
 public developer API beyond the four service interfaces (`Economy`, `Teleports`, `CombatStatus`, `Friends`),
 generated docs for permissions.
@@ -99,6 +111,7 @@ generated docs for permissions.
 
 1. Run a Paper 26.2 test server and go through the assumptions above; mark features server tested only after
    checking them in game.
-2. Continue with the modules above, next LuckPerms and PlaceholderAPI (Vault economy is done).
+2. Continue with the modules above, next LuckPerms (Vault economy and PlaceholderAPI
+   placeholders are done).
 3. Have native speakers review the translations. Every new message key must be added to all 32 languages, or
    `TranslationFilesTest` fails.

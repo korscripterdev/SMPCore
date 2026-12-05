@@ -15,3 +15,8 @@ feature:
     streaks: "Kill-Serien ankündigen"
     best-streak: "Beste Kill-Serie jedes Spielers speichern"
     anti-farm: "Wiederholte Kills am selben Spieler innerhalb einer Zeit zählen nicht"
+    placeholder-kills: "Platzhalter: Kills"
+    placeholder-deaths: "Platzhalter: Tode"
+    placeholder-best-streak: "Platzhalter: beste Killserie"
+    placeholder-ratio: "Platzhalter: Kills pro Tod"
+    placeholder-streak: "Platzhalter: aktuelle Killserie"

@@ -38,3 +38,8 @@ feature:
     stats: "Καταμέτρηση σημάνσεων μάχης και αποσυνδέσεων σε μάχη ανά παίκτη"
     bypass: "Άδειες για παράκαμψη σήμανσης, κανόνων εντολών, ζωνών και τιμωρίας αποσύνδεσης"
     api: "API κατάστασης μάχης για άλλες λειτουργικές μονάδες και πρόσθετα"
+    placeholder-tagged: "Placeholder: αν ο παίκτης είναι σε μάχη"
+    placeholder-tag-seconds: "Placeholder: δευτερόλεπτα μάχης που απομένουν"
+    placeholder-opponent: "Placeholder: αντίπαλος στη μάχη"
+    placeholder-pvp: "Placeholder: αν το PvP του παίκτη είναι ενεργό"
+    placeholder-pvp-cooldown: "Placeholder: δευτερόλεπτα μέχρι να αλλάξει ξανά το PvP"

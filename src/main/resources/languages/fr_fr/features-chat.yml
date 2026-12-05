@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Discuter malgré le verrouillage"
     broadcast: "Envoyer des annonces à tout le monde"
     menu-entry: "Bouton des canaux de discussion dans le menu"
+    placeholder-channel: "Placeholder: canal de chat du joueur"
+    placeholder-channel-letter: "Placeholder: lettre du canal de chat"
+    placeholder-muted: "Placeholder: si le joueur est réduit au silence"
+    placeholder-locked: "Placeholder: si le chat est verrouillé"

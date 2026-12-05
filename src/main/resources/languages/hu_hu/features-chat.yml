@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Írás lezárt csevegés alatt"
     broadcast: "Közlemény küldése mindenkinek"
     menu-entry: "Csevegőcsatornák gomb a menüben"
+    placeholder-channel: "Helyőrző: a játékos csevegőcsatornája"
+    placeholder-channel-letter: "Helyőrző: a csevegőcsatorna betűje"
+    placeholder-muted: "Helyőrző: némítva van-e a játékos"
+    placeholder-locked: "Helyőrző: zárolva van-e a csevegés"

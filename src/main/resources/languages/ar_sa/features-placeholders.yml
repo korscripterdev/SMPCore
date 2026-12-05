@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "قائمة مشتركة بالعناصر النائبة التي تضيفها كل وحدة"
+    arguments: "عناصر نائبة تقبل وسيطًا مثل عملة أو مرتبة"
+    cache: "تُحفظ قيم قاعدة البيانات لفترة قصيرة لتجيب العناصر النائبة فورًا"
+    placeholderapi: "تقديم العناصر النائبة إلى PlaceholderAPI بالشكل %smpcore_...%"
+    placeholderapi-late-start: "الاتصال بـ PlaceholderAPI عندما يبدأ بعد SMPCore"
+    translated-words: "نعم ولا وغير محدود بلغة كل لاعب"
+    list: "عرض العناصر النائبة مع قيمك"
+    parse: "ملء العناصر النائبة في نص لأي لاعب"
+    parse-other-plugins: "ملء عناصر PlaceholderAPI النائبة للإضافات الأخرى أيضًا"
+    status: "عرض ما إذا كان PlaceholderAPI متصلًا"
+    player-language: "عنصر نائب: لغة اللاعب"
+    modules-enabled: "عنصر نائب: عدد الوحدات المفعلة"
+    features-active: "عنصر نائب: عدد الميزات النشطة"

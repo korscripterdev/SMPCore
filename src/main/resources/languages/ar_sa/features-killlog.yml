@@ -15,3 +15,8 @@ feature:
     streaks: "الإعلان عن سلاسل القتل"
     best-streak: "تذكّر أفضل سلسلة قتل لكل لاعب"
     anti-farm: "تكرار قتل اللاعب نفسه خلال وقت قصير لا يُحتسب"
+    placeholder-kills: "عنصر نائب: عمليات القتل"
+    placeholder-deaths: "عنصر نائب: الوفيات"
+    placeholder-best-streak: "عنصر نائب: أفضل سلسلة قتل"
+    placeholder-ratio: "عنصر نائب: القتل لكل وفاة"
+    placeholder-streak: "عنصر نائب: سلسلة القتل الحالية"

@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Placeholdery</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Žiadne zodpovedajúce placeholdery."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> placeholderov; hodnoty z databázy sa znova načítajú každých <refresh> s."
+  papi-missing: "<muted>PlaceholderAPI nie je nainštalovaný; placeholdery sa dajú aj tak vyskúšať cez /placeholders."
+  papi-disabled: "<warn>PlaceholderAPI je nainštalovaný, ale placeholderapi.policy je DISABLED."
+  papi-connected: "<success>PlaceholderAPI zobrazuje tieto placeholdery ako %smpcore_...%."
+  papi-refused: "<error>PlaceholderAPI odmietol placeholdery smpcore; pozrite log servera."

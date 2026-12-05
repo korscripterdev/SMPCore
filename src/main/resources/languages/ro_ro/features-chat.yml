@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Scrie cât timp chatul este blocat"
     broadcast: "Trimite un anunț tuturor"
     menu-entry: "Buton de canale de chat în meniu"
+    placeholder-channel: "Placeholder: canalul de chat al jucătorului"
+    placeholder-channel-letter: "Placeholder: litera canalului de chat"
+    placeholder-muted: "Placeholder: dacă jucătorul are chatul blocat"
+    placeholder-locked: "Placeholder: dacă chatul este blocat"

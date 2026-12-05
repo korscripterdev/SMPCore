@@ -67,3 +67,5 @@ feature:
     bypass: "Permissions to skip cooldowns, warmups, costs and restrictions"
     api: "Teleport API for other modules and plugins"
     menu-entry: "Teleport request buttons in the menu"
+    placeholder-requests-in: "Placeholder: incoming teleport requests"
+    placeholder-requests-out: "Placeholder: outgoing teleport requests"

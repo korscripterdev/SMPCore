@@ -17,3 +17,5 @@ feature:
     admin-others: "Dùng, liệt kê và xóa nhà của người chơi khác"
     options-dialog: "Cửa sổ tùy chọn của một nhà"
     menu-entry: "Nút nhà trong menu"
+    placeholder-count: "Placeholder: số nhà"
+    placeholder-limit: "Placeholder: giới hạn nhà"

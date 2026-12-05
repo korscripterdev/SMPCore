@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Κοινή λίστα placeholders που προσθέτει κάθε module"
+    arguments: "Placeholders με όρισμα, όπως νόμισμα ή θέση"
+    cache: "Οι τιμές της βάσης κρατιούνται λίγο ώστε τα placeholders να απαντούν αμέσως"
+    placeholderapi: "Παροχή των placeholders στο PlaceholderAPI ως %smpcore_...%"
+    placeholderapi-late-start: "Σύνδεση με το PlaceholderAPI όταν ξεκινά μετά το SMPCore"
+    translated-words: "Ναι, όχι και απεριόριστο στη γλώσσα κάθε παίκτη"
+    list: "Λίστα των placeholders με τις δικές σας τιμές"
+    parse: "Συμπλήρωση των placeholders ενός κειμένου για οποιονδήποτε παίκτη"
+    parse-other-plugins: "Συμπλήρωση και των placeholders του PlaceholderAPI άλλων plugins"
+    status: "Εμφάνιση αν το PlaceholderAPI είναι συνδεδεμένο"
+    player-language: "Placeholder: η γλώσσα του παίκτη"
+    modules-enabled: "Placeholder: αριθμός ενεργών modules"
+    features-active: "Placeholder: αριθμός ενεργών λειτουργιών"

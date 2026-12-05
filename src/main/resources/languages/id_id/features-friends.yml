@@ -24,3 +24,6 @@ feature:
     chat: "Kirim pesan ke semua teman yang online"
     api: "API teman untuk modul dan plugin lain"
     menu-entry: "Tombol teman di menu"
+    placeholder-count: "Placeholder: jumlah teman"
+    placeholder-online: "Placeholder: teman yang daring"
+    placeholder-requests: "Placeholder: permintaan pertemanan tertunda"

@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Limit how many mails one player can hold"
     length-limit: "Limit the length of mail"
     menu-entry: "Mail button in the menu"
+    placeholder-unread: "Placeholder: unread mail"
+    placeholder-total: "Placeholder: all mail"
+    placeholder-items: "Placeholder: mail with items"

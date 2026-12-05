@@ -17,3 +17,5 @@ feature:
     admin-others: "استخدام منازل اللاعبين الآخرين وعرضها وحذفها"
     options-dialog: "نافذة بخيارات المنزل"
     menu-entry: "زر المنازل في القائمة"
+    placeholder-count: "عنصر نائب: عدد المنازل"
+    placeholder-limit: "عنصر نائب: حد المنازل"

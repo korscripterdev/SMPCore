@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Kirjoita, kun keskustelu on lukittu"
     broadcast: "Lähetä tiedote kaikille"
     menu-entry: "Keskustelukanavien painike valikossa"
+    placeholder-channel: "Paikkamerkki: pelaajan chat-kanava"
+    placeholder-channel-letter: "Paikkamerkki: chat-kanavan kirjain"
+    placeholder-muted: "Paikkamerkki: onko pelaaja mykistetty"
+    placeholder-locked: "Paikkamerkki: onko chat lukittu"

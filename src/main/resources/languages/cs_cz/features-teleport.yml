@@ -67,3 +67,5 @@ feature:
     bypass: "Oprávnění k přeskočení prodlev, odpočtů, cen a omezení"
     api: "API teleportace pro další moduly a pluginy"
     menu-entry: "Tlačítka žádostí o teleportaci v menu"
+    placeholder-requests-in: "Placeholder: příchozí žádosti o teleport"
+    placeholder-requests-out: "Placeholder: odchozí žádosti o teleport"

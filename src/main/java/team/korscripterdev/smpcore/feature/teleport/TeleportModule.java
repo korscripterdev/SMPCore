@@ -10,6 +10,7 @@ import team.korscripterdev.smpcore.dialog.MainMenu;
 import team.korscripterdev.smpcore.module.Declarations;
 import team.korscripterdev.smpcore.module.ModuleContext;
 import team.korscripterdev.smpcore.module.SmpModule;
+import team.korscripterdev.smpcore.placeholder.PlaceholderRegistry;
 import team.korscripterdev.smpcore.storage.Migration;
 
 import java.util.List;
@@ -182,10 +183,13 @@ public final class TeleportModule implements SmpModule {
         for (String bypass : List.of("cooldown", "warmup", "cost", "combat", "world")) {
             d.permission(TeleportService.BYPASS + bypass, PermissionDefault.OP, "bypass");
         }
+        d.feature("placeholder-requests-in").integration("PlaceholderAPI");
+        d.feature("placeholder-requests-out").integration("PlaceholderAPI");
     }
 
     @Override
     public void enable(ModuleContext context) {
+        registerPlaceholders(context);
         TeleportSettings settings = TeleportSettings.read(context.settings());
         store = new TeleportStore(core.database());
         teleports = new TeleportService(core, store, settings);
@@ -221,5 +225,13 @@ public final class TeleportModule implements SmpModule {
         if (teleports != null) {
             teleports.shutdown();
         }
+    }
+
+    private void registerPlaceholders(ModuleContext context) {
+        PlaceholderRegistry r = core.placeholders();
+        context.onClose(r.register(ID, "teleport_requests_in", "placeholder-requests-in",
+                (p, a) -> String.valueOf(tpa.incoming(p.getUniqueId()).size())));
+        context.onClose(r.register(ID, "teleport_requests_out", "placeholder-requests-out",
+                (p, a) -> String.valueOf(tpa.outgoing(p.getUniqueId()).size())));
     }
 }

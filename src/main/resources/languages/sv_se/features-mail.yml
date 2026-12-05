@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Begränsa hur många brev en spelare kan ha"
     length-limit: "Begränsa brevens längd"
     menu-entry: "Postknapp i menyn"
+    placeholder-unread: "Platshållare: oläst post"
+    placeholder-total: "Platshållare: all post"
+    placeholder-items: "Platshållare: post med föremål"

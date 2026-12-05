@@ -67,3 +67,5 @@ feature:
     bypass: "대기시간, 대기, 비용, 제한을 건너뛰는 권한"
     api: "다른 모듈과 플러그인을 위한 순간이동 API"
     menu-entry: "메뉴의 이동 요청 버튼"
+    placeholder-requests-in: "플레이스홀더: 받은 텔레포트 요청"
+    placeholder-requests-out: "플레이스홀더: 보낸 텔레포트 요청"

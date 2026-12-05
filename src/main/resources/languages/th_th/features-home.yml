@@ -17,3 +17,5 @@ feature:
     admin-others: "ใช้ ดูรายการ และลบบ้านของผู้เล่นคนอื่น"
     options-dialog: "หน้าต่างตัวเลือกของบ้าน"
     menu-entry: "ปุ่มบ้านในเมนู"
+    placeholder-count: "ตัวแทนข้อความ: จำนวนบ้าน"
+    placeholder-limit: "ตัวแทนข้อความ: จำนวนบ้านสูงสุด"

@@ -24,3 +24,6 @@ feature:
     chat: "Send en melding til alle påloggede venner"
     api: "Venne-API for andre moduler og utvidelser"
     menu-entry: "Venneknapp i menyen"
+    placeholder-count: "Plassholder: antall venner"
+    placeholder-online: "Plassholder: venner pålogget"
+    placeholder-requests: "Plassholder: ventende venneforespørsler"

@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Helyőrzők</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Nincs egyező helyőrző."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> helyőrző; az adatbázis értékei <refresh> másodpercenként újra beolvasódnak."
+  papi-missing: "<muted>A PlaceholderAPI nincs telepítve; a helyőrzők így is kipróbálhatók a /placeholders paranccsal."
+  papi-disabled: "<warn>A PlaceholderAPI telepítve van, de a placeholderapi.policy értéke DISABLED."
+  papi-connected: "<success>A PlaceholderAPI ezeket %smpcore_...% formában jeleníti meg."
+  papi-refused: "<error>A PlaceholderAPI elutasította az smpcore helyőrzőit; lásd a szervernaplót."

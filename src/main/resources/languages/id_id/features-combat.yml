@@ -38,3 +38,8 @@ feature:
     stats: "Hitung penandaan pertarungan dan keluar saat bertarung per pemain"
     bypass: "Izin untuk melewati penandaan, aturan perintah, zona, dan hukuman keluar"
     api: "API status pertarungan untuk modul dan plugin lain"
+    placeholder-tagged: "Placeholder: apakah pemain sedang bertarung"
+    placeholder-tag-seconds: "Placeholder: sisa detik pertarungan"
+    placeholder-opponent: "Placeholder: lawan dalam pertarungan"
+    placeholder-pvp: "Placeholder: apakah PvP pemain aktif"
+    placeholder-pvp-cooldown: "Placeholder: detik hingga PvP bisa diganti lagi"

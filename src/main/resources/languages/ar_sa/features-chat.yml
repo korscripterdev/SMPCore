@@ -54,3 +54,7 @@ feature:
     lock-bypass: "الكتابة أثناء قفل الدردشة"
     broadcast: "إرسال إعلان إلى الجميع"
     menu-entry: "زر قنوات الدردشة في القائمة"
+    placeholder-channel: "عنصر نائب: قناة دردشة اللاعب"
+    placeholder-channel-letter: "عنصر نائب: حرف قناة الدردشة"
+    placeholder-muted: "عنصر نائب: هل اللاعب مكتوم"
+    placeholder-locked: "عنصر نائب: هل الدردشة مقفلة"

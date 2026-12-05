@@ -17,3 +17,5 @@ feature:
     admin-others: "다른 플레이어의 집 사용, 목록 보기, 삭제"
     options-dialog: "집 옵션 대화창"
     menu-entry: "메뉴의 집 버튼"
+    placeholder-count: "플레이스홀더: 집 개수"
+    placeholder-limit: "플레이스홀더: 집 개수 제한"

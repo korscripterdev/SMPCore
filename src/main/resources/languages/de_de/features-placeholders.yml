@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Gemeinsame Liste der Platzhalter aller Module"
+    arguments: "Platzhalter mit Argument, etwa einer Währung oder einem Rang"
+    cache: "Datenbankwerte werden kurz gespeichert, damit Platzhalter sofort antworten"
+    placeholderapi: "Die Platzhalter PlaceholderAPI als %smpcore_...% anbieten"
+    placeholderapi-late-start: "Mit PlaceholderAPI verbinden, wenn es nach SMPCore startet"
+    translated-words: "Ja, nein und unbegrenzt in der Sprache jedes Spielers"
+    list: "Die Platzhalter mit deinen eigenen Werten auflisten"
+    parse: "Die Platzhalter eines Textes für einen beliebigen Spieler einsetzen"
+    parse-other-plugins: "Auch PlaceholderAPI-Platzhalter anderer Plugins einsetzen"
+    status: "Anzeigen, ob PlaceholderAPI verbunden ist"
+    player-language: "Platzhalter: Sprache des Spielers"
+    modules-enabled: "Platzhalter: Anzahl aktivierter Module"
+    features-active: "Platzhalter: Anzahl aktiver Funktionen"

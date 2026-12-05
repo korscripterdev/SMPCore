@@ -56,6 +56,7 @@ arg:
   duration: "기간"
   setting: "설정"
   value: "값"
+  text: "텍스트"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -140,3 +141,8 @@ interactive:
   hover-disable: "서버 전체에서 끕니다"
   hover-open-menu: "메뉴로 엽니다"
   hover-copy: "클립보드에 복사합니다"
+placeholder:
+  loading: "..."
+  unlimited: "무제한"
+  yes-word: "예"
+  no-word: "아니요"

@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>플레이스홀더</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>일치하는 플레이스홀더가 없습니다."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info>플레이스홀더 <count>개, 데이터베이스 값은 <refresh>초마다 다시 읽습니다."
+  papi-missing: "<muted>PlaceholderAPI가 설치되어 있지 않습니다. /placeholders로 플레이스홀더를 시험할 수는 있습니다."
+  papi-disabled: "<warn>PlaceholderAPI가 설치되어 있지만 placeholderapi.policy가 DISABLED입니다."
+  papi-connected: "<success>PlaceholderAPI에서 이 플레이스홀더를 %smpcore_...% 형식으로 쓸 수 있습니다."
+  papi-refused: "<error>PlaceholderAPI가 smpcore 플레이스홀더 등록을 거부했습니다. 서버 로그를 확인하세요."

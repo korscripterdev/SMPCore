@@ -11,6 +11,7 @@ import team.korscripterdev.smpcore.interactive.Interactions;
 import team.korscripterdev.smpcore.localization.Messages;
 import team.korscripterdev.smpcore.module.ModuleManager;
 import team.korscripterdev.smpcore.permission.PermissionService;
+import team.korscripterdev.smpcore.placeholder.PlaceholderRegistry;
 import team.korscripterdev.smpcore.player.PlayerDirectory;
 import team.korscripterdev.smpcore.registry.FeatureRegistry;
 import team.korscripterdev.smpcore.security.SuperAdmins;
@@ -41,6 +42,7 @@ public final class SMPCore {
     private final Dialogs dialogs;
     private final MainMenu mainMenu;
     private final Interactions interactions;
+    private final PlaceholderRegistry placeholders;
     private ModuleManager modules;
     private volatile PerformanceMode performanceMode = PerformanceMode.BALANCED;
 
@@ -64,6 +66,7 @@ public final class SMPCore {
         this.dialogs = dialogs;
         this.mainMenu = mainMenu;
         this.interactions = interactions;
+        this.placeholders = new PlaceholderRegistry(features, messages, plugin.getLogger());
     }
 
     public void attachModules(ModuleManager modules) {
@@ -90,6 +93,7 @@ public final class SMPCore {
     public Dialogs dialogs() { return dialogs; }
     public MainMenu mainMenu() { return mainMenu; }
     public Interactions interactions() { return interactions; }
+    public PlaceholderRegistry placeholders() { return placeholders; }
     public ModuleManager modules() { return modules; }
     public PerformanceMode performanceMode() { return performanceMode; }
 

@@ -38,3 +38,8 @@ feature:
     stats: "Räkna stridsmarkeringar och utloggningar i strid per spelare"
     bypass: "Behörigheter för att hoppa över markering, kommandoregler, zoner och utloggningsstraff"
     api: "API för stridsstatus för andra moduler och plugins"
+    placeholder-tagged: "Platshållare: om spelaren är i strid"
+    placeholder-tag-seconds: "Platshållare: återstående stridssekunder"
+    placeholder-opponent: "Platshållare: motståndare i striden"
+    placeholder-pvp: "Platshållare: om spelarens PvP är på"
+    placeholder-pvp-cooldown: "Platshållare: sekunder tills PvP kan ändras igen"

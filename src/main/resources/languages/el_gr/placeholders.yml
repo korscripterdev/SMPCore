@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Placeholders</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Κανένα placeholder δεν ταιριάζει."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> placeholders· οι τιμές της βάσης δεδομένων διαβάζονται ξανά κάθε <refresh> δ."
+  papi-missing: "<muted>Το PlaceholderAPI δεν είναι εγκατεστημένο· τα placeholders δοκιμάζονται και με /placeholders."
+  papi-disabled: "<warn>Το PlaceholderAPI είναι εγκατεστημένο, αλλά το placeholderapi.policy είναι DISABLED."
+  papi-connected: "<success>Το PlaceholderAPI εμφανίζει αυτά τα placeholders ως %smpcore_...%."
+  papi-refused: "<error>Το PlaceholderAPI απέρριψε τα placeholders του smpcore· δείτε το αρχείο καταγραφής."

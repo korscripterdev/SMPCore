@@ -15,3 +15,8 @@ feature:
     streaks: "Umumkan rentetan pembunuhan"
     best-streak: "Ingat rentetan pembunuhan terbaik setiap pemain"
     anti-farm: "Membunuh pemain yang sama berulang dalam waktu singkat tidak dihitung"
+    placeholder-kills: "Placeholder: jumlah membunuh"
+    placeholder-deaths: "Placeholder: jumlah mati"
+    placeholder-best-streak: "Placeholder: rentetan bunuh terbaik"
+    placeholder-ratio: "Placeholder: bunuh per kematian"
+    placeholder-streak: "Placeholder: rentetan bunuh saat ini"

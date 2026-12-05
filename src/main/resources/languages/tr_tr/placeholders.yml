@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Yer tutucular</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Eşleşen yer tutucu yok."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> yer tutucu; veritabanı değerleri her <refresh> sn yeniden okunur."
+  papi-missing: "<muted>PlaceholderAPI kurulu değil; yer tutucular yine de /placeholders ile denenebilir."
+  papi-disabled: "<warn>PlaceholderAPI kurulu, ancak placeholderapi.policy DISABLED."
+  papi-connected: "<success>PlaceholderAPI bu yer tutucuları %smpcore_...% olarak gösterir."
+  papi-refused: "<error>PlaceholderAPI smpcore yer tutucularını reddetti; sunucu günlüğüne bakın."

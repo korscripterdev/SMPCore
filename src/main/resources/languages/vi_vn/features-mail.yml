@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Giới hạn số thư một người chơi giữ được"
     length-limit: "Giới hạn độ dài thư"
     menu-entry: "Nút thư trong menu"
+    placeholder-unread: "Placeholder: thư chưa đọc"
+    placeholder-total: "Placeholder: tất cả thư"
+    placeholder-items: "Placeholder: thư có vật phẩm"

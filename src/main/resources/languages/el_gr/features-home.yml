@@ -17,3 +17,5 @@ feature:
     admin-others: "Χρήση, λίστα και διαγραφή σπιτιών άλλων παικτών"
     options-dialog: "Παράθυρο με τις επιλογές ενός σπιτιού"
     menu-entry: "Κουμπί σπιτιών στο μενού"
+    placeholder-count: "Placeholder: αριθμός σπιτιών"
+    placeholder-limit: "Placeholder: όριο σπιτιών"

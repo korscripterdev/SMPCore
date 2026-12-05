@@ -15,3 +15,8 @@ feature:
     streaks: "Anunță seriile de ucideri"
     best-streak: "Ține minte cea mai bună serie a fiecărui jucător"
     anti-farm: "Uciderile repetate ale aceluiași jucător într-un timp scurt nu contează"
+    placeholder-kills: "Placeholder: ucideri"
+    placeholder-deaths: "Placeholder: morți"
+    placeholder-best-streak: "Placeholder: cea mai bună serie"
+    placeholder-ratio: "Placeholder: ucideri pe moarte"
+    placeholder-streak: "Placeholder: seria actuală"

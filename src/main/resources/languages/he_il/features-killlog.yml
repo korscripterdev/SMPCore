@@ -15,3 +15,8 @@ feature:
     streaks: "הכרזה על רצפי הריגות"
     best-streak: "שמירת רצף ההריגות הטוב ביותר של כל שחקן"
     anti-farm: "הריגות חוזרות של אותו שחקן בתוך זמן קצר לא נספרות"
+    placeholder-kills: "ציין מיקום: הריגות"
+    placeholder-deaths: "ציין מיקום: מוות"
+    placeholder-best-streak: "ציין מיקום: רצף ההריגות הטוב ביותר"
+    placeholder-ratio: "ציין מיקום: הריגות לכל מוות"
+    placeholder-streak: "ציין מיקום: רצף ההריגות הנוכחי"

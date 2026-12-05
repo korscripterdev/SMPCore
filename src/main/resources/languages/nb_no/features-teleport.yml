@@ -67,3 +67,5 @@ feature:
     bypass: "Tillatelser for å hoppe over ventetider, nedtellinger, kostnader og begrensninger"
     api: "Teleport-API for andre moduler og utvidelser"
     menu-entry: "Knapper for teleportforespørsler i menyen"
+    placeholder-requests-in: "Plassholder: innkommende teleportforespørsler"
+    placeholder-requests-out: "Plassholder: utgående teleportforespørsler"

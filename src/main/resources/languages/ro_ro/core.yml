@@ -56,6 +56,7 @@ arg:
   duration: "durată"
   setting: "setare"
   value: "valoare"
+  text: "text"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -140,3 +141,8 @@ interactive:
   hover-disable: "Dezactivează pentru tot serverul"
   hover-open-menu: "Deschide într-un meniu"
   hover-copy: "Copiază în clipboard"
+placeholder:
+  loading: "..."
+  unlimited: "nelimitat"
+  yes-word: "da"
+  no-word: "nu"

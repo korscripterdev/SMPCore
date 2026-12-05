@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Písať, keď je chat zamknutý"
     broadcast: "Poslať oznámenie všetkým"
     menu-entry: "Tlačidlo kanálov chatu v menu"
+    placeholder-channel: "Placeholder: chatový kanál hráča"
+    placeholder-channel-letter: "Placeholder: písmeno chatového kanála"
+    placeholder-muted: "Placeholder: či je hráč umlčaný"
+    placeholder-locked: "Placeholder: či je chat zamknutý"

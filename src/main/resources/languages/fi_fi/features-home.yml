@@ -17,3 +17,5 @@ feature:
     admin-others: "Käytä, luettele ja poista muiden pelaajien koteja"
     options-dialog: "Ikkuna kodin vaihtoehdoille"
     menu-entry: "Kotipainike valikossa"
+    placeholder-count: "Paikkamerkki: kotien määrä"
+    placeholder-limit: "Paikkamerkki: kotien raja"

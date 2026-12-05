@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Pisz, gdy czat jest zablokowany"
     broadcast: "Wyślij ogłoszenie do wszystkich"
     menu-entry: "Przycisk kanałów czatu w menu"
+    placeholder-channel: "Placeholder: kanał czatu gracza"
+    placeholder-channel-letter: "Placeholder: litera kanału czatu"
+    placeholder-muted: "Placeholder: czy gracz jest wyciszony"
+    placeholder-locked: "Placeholder: czy czat jest zablokowany"

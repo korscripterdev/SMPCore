@@ -14,3 +14,6 @@ feature:
     inbox-limit: "1 人が持てるメール数を制限"
     length-limit: "メールの長さを制限"
     menu-entry: "メニューのメールボタン"
+    placeholder-unread: "プレースホルダー: 未読のメール"
+    placeholder-total: "プレースホルダー: すべてのメール"
+    placeholder-items: "プレースホルダー: アイテム付きのメール"

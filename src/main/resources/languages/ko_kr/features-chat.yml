@@ -54,3 +54,7 @@ feature:
     lock-bypass: "채팅이 잠겨 있어도 채팅하기"
     broadcast: "모두에게 공지 보내기"
     menu-entry: "메뉴의 채팅 채널 버튼"
+    placeholder-channel: "플레이스홀더: 플레이어의 채팅 채널"
+    placeholder-channel-letter: "플레이스홀더: 플레이어 채팅 채널의 글자"
+    placeholder-muted: "플레이스홀더: 채팅 금지 여부"
+    placeholder-locked: "플레이스홀더: 채팅 잠금 여부"

@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Плейсхолдеры</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Подходящих плейсхолдеров нет."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info>Плейсхолдеров: <count>; значения из базы данных перечитываются каждые <refresh> с."
+  papi-missing: "<muted>PlaceholderAPI не установлен; плейсхолдеры всё равно можно проверить через /placeholders."
+  papi-disabled: "<warn>PlaceholderAPI установлен, но placeholderapi.policy равно DISABLED."
+  papi-connected: "<success>PlaceholderAPI показывает эти плейсхолдеры как %smpcore_...%."
+  papi-refused: "<error>PlaceholderAPI отклонил плейсхолдеры smpcore; смотрите журнал сервера."

@@ -15,3 +15,8 @@ feature:
     streaks: "Ilmoita tappoputkista"
     best-streak: "Muista jokaisen pelaajan paras putki"
     anti-farm: "Saman pelaajan toistuvia tappoja lyhyessä ajassa ei lasketa"
+    placeholder-kills: "Paikkamerkki: tapot"
+    placeholder-deaths: "Paikkamerkki: kuolemat"
+    placeholder-best-streak: "Paikkamerkki: paras tappoputki"
+    placeholder-ratio: "Paikkamerkki: tappoja kuolemaa kohden"
+    placeholder-streak: "Paikkamerkki: nykyinen tappoputki"

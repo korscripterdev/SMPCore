@@ -67,3 +67,5 @@ feature:
     bypass: "Permissions pour ignorer délais, préparations, coûts et restrictions"
     api: "API de téléportation pour les autres modules et plugins"
     menu-entry: "Boutons de demande de téléportation dans le menu"
+    placeholder-requests-in: "Placeholder: demandes de téléportation reçues"
+    placeholder-requests-out: "Placeholder: demandes de téléportation envoyées"

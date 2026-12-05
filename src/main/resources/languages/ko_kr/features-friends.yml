@@ -24,3 +24,6 @@ feature:
     chat: "접속 중인 모든 친구에게 메시지 보내기"
     api: "다른 모듈과 플러그인을 위한 친구 API"
     menu-entry: "메뉴의 친구 버튼"
+    placeholder-count: "플레이스홀더: 친구 수"
+    placeholder-online: "플레이스홀더: 접속 중인 친구 수"
+    placeholder-requests: "플레이스홀더: 받은 친구 요청 수"

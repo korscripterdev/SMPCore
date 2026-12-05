@@ -38,3 +38,8 @@ feature:
     stats: "Đếm số lần chiến đấu và thoát khi chiến đấu của từng người chơi"
     bypass: "Quyền bỏ qua gắn trạng thái, quy tắc lệnh, khu vực và hình phạt thoát game"
     api: "API trạng thái chiến đấu cho các mô-đun và plugin khác"
+    placeholder-tagged: "Placeholder: người chơi có đang chiến đấu không"
+    placeholder-tag-seconds: "Placeholder: số giây chiến đấu còn lại"
+    placeholder-opponent: "Placeholder: đối thủ trong trận"
+    placeholder-pvp: "Placeholder: PvP của người chơi có bật không"
+    placeholder-pvp-cooldown: "Placeholder: số giây đến khi có thể đổi PvP lần nữa"

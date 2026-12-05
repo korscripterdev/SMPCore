@@ -17,3 +17,5 @@ feature:
     admin-others: "Använd, lista och ta bort andra spelares hem"
     options-dialog: "Fönster med ett hems alternativ"
     menu-entry: "Hemknapp i menyn"
+    placeholder-count: "Platshållare: antal hem"
+    placeholder-limit: "Platshållare: hemgräns"

@@ -38,3 +38,8 @@ feature:
     stats: "プレイヤーごとの戦闘回数と戦闘中ログアウト回数を数える"
     bypass: "戦闘状態、コマンド規則、ゾーン、ログアウトの罰を無視する権限"
     api: "他のモジュールやプラグイン向けの戦闘状態 API"
+    placeholder-tagged: "プレースホルダー: 戦闘中かどうか"
+    placeholder-tag-seconds: "プレースホルダー: 戦闘の残り秒数"
+    placeholder-opponent: "プレースホルダー: 戦闘相手"
+    placeholder-pvp: "プレースホルダー: PvP がオンかどうか"
+    placeholder-pvp-cooldown: "プレースホルダー: PvP を再び切り替えられるまでの秒数"

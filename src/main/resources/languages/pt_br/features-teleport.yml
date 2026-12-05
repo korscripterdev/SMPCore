@@ -67,3 +67,5 @@ feature:
     bypass: "Permissões para ignorar esperas, custos e restrições"
     api: "API de teleporte para outros módulos e plugins"
     menu-entry: "Botões de pedido de teleporte no menu"
+    placeholder-requests-in: "Placeholder: pedidos de teleporte recebidos"
+    placeholder-requests-out: "Placeholder: pedidos de teleporte enviados"

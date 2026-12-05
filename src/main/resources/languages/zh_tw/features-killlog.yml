@@ -15,3 +15,8 @@ feature:
     streaks: "公告連殺"
     best-streak: "記錄每位玩家的最高連殺"
     anti-farm: "一定時間內重複擊殺同一玩家不計入"
+    placeholder-kills: "佔位符: 擊殺數"
+    placeholder-deaths: "佔位符: 死亡數"
+    placeholder-best-streak: "佔位符: 最高連殺"
+    placeholder-ratio: "佔位符: 擊殺死亡比"
+    placeholder-streak: "佔位符: 目前連殺"

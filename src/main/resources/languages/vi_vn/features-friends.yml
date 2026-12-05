@@ -24,3 +24,6 @@ feature:
     chat: "Gửi tin nhắn đến mọi bạn bè đang trực tuyến"
     api: "API bạn bè cho các mô-đun và plugin khác"
     menu-entry: "Nút bạn bè trong menu"
+    placeholder-count: "Placeholder: số bạn bè"
+    placeholder-online: "Placeholder: bạn bè đang trực tuyến"
+    placeholder-requests: "Placeholder: lời mời kết bạn đang chờ"

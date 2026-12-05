@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Placeholdere</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Niciun placeholder nu se potrivește."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> placeholdere; valorile din baza de date sunt recitite la fiecare <refresh> s."
+  papi-missing: "<muted>PlaceholderAPI nu este instalat; placeholderele pot fi totuși încercate cu /placeholders."
+  papi-disabled: "<warn>PlaceholderAPI este instalat, dar placeholderapi.policy este DISABLED."
+  papi-connected: "<success>PlaceholderAPI afișează aceste placeholdere ca %smpcore_...%."
+  papi-refused: "<error>PlaceholderAPI a refuzat placeholderele smpcore; vezi jurnalul serverului."

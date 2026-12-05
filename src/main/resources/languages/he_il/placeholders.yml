@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>מצייני מיקום</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>אין מצייני מיקום תואמים."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> מצייני מיקום; ערכים ממסד הנתונים נקראים מחדש כל <refresh> ש׳."
+  papi-missing: "<muted>PlaceholderAPI אינו מותקן; עדיין אפשר לנסות את מצייני המיקום עם /placeholders."
+  papi-disabled: "<warn>PlaceholderAPI מותקן, אך placeholderapi.policy מוגדר ל-DISABLED."
+  papi-connected: "<success>PlaceholderAPI מציג את מצייני המיקום האלה כ-%smpcore_...%."
+  papi-refused: "<error>PlaceholderAPI דחה את מצייני המיקום של smpcore; ראו את יומן השרת."

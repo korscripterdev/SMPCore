@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Sohbet kilitliyken yaz"
     broadcast: "Herkese duyuru gönder"
     menu-entry: "Menüde sohbet kanalları düğmesi"
+    placeholder-channel: "Yer tutucu: oyuncunun sohbet kanalı"
+    placeholder-channel-letter: "Yer tutucu: sohbet kanalının harfi"
+    placeholder-muted: "Yer tutucu: oyuncu susturulmuş mu"
+    placeholder-locked: "Yer tutucu: sohbet kilitli mi"

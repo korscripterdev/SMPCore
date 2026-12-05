@@ -15,3 +15,8 @@ feature:
     streaks: "Ogłaszaj serie zabójstw"
     best-streak: "Zapamiętuj najlepszą serię każdego gracza"
     anti-farm: "Powtarzane zabójstwa tego samego gracza w krótkim czasie się nie liczą"
+    placeholder-kills: "Placeholder: zabójstwa"
+    placeholder-deaths: "Placeholder: śmierci"
+    placeholder-best-streak: "Placeholder: najlepsza seria"
+    placeholder-ratio: "Placeholder: zabójstwa na śmierć"
+    placeholder-streak: "Placeholder: obecna seria"

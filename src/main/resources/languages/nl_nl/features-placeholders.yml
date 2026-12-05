@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Gedeelde lijst met placeholders die elke module toevoegt"
+    arguments: "Placeholders met een argument, zoals een valuta of een rang"
+    cache: "Databasewaarden worden kort bewaard zodat placeholders direct antwoorden"
+    placeholderapi: "De placeholders aan PlaceholderAPI aanbieden als %smpcore_...%"
+    placeholderapi-late-start: "Verbinden met PlaceholderAPI als het na SMPCore start"
+    translated-words: "Ja, nee en onbeperkt in de taal van elke speler"
+    list: "De placeholders met je eigen waarden tonen"
+    parse: "De placeholders in een tekst invullen voor elke speler"
+    parse-other-plugins: "Ook PlaceholderAPI-placeholders van andere plugins invullen"
+    status: "Tonen of PlaceholderAPI verbonden is"
+    player-language: "Placeholder: taal van de speler"
+    modules-enabled: "Placeholder: aantal ingeschakelde modules"
+    features-active: "Placeholder: aantal actieve functies"

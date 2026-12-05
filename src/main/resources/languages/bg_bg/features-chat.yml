@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Писане, докато чатът е заключен"
     broadcast: "Изпращане на съобщение до всички"
     menu-entry: "Бутон за чат каналите в менюто"
+    placeholder-channel: "Плейсхолдър: чат каналът на играча"
+    placeholder-channel-letter: "Плейсхолдър: буквата на чат канала"
+    placeholder-muted: "Плейсхолдър: дали играчът е заглушен"
+    placeholder-locked: "Плейсхолдър: дали чатът е заключен"

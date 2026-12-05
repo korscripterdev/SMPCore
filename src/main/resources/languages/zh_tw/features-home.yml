@@ -17,3 +17,5 @@ feature:
     admin-others: "使用、列出與刪除其他玩家的家"
     options-dialog: "家的選項對話框"
     menu-entry: "選單中的家按鈕"
+    placeholder-count: "佔位符: 家的數量"
+    placeholder-limit: "佔位符: 家的數量上限"

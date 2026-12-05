@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Trò chuyện khi trò chuyện bị khóa"
     broadcast: "Gửi thông báo đến mọi người"
     menu-entry: "Nút kênh trò chuyện trong menu"
+    placeholder-channel: "Placeholder: kênh chat của người chơi"
+    placeholder-channel-letter: "Placeholder: chữ cái của kênh chat"
+    placeholder-muted: "Placeholder: người chơi có bị cấm chat không"
+    placeholder-locked: "Placeholder: chat có bị khóa không"

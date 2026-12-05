@@ -38,3 +38,8 @@ feature:
     stats: "Tell kampmarkeringer og avlogginger i kamp per spiller"
     bypass: "Tillatelser for å hoppe over markering, kommandoregler, soner og avloggingsstraff"
     api: "API for kampstatus for andre moduler og utvidelser"
+    placeholder-tagged: "Plassholder: om spilleren er i kamp"
+    placeholder-tag-seconds: "Plassholder: gjenværende kampsekunder"
+    placeholder-opponent: "Plassholder: motstander i kampen"
+    placeholder-pvp: "Plassholder: om spillerens PvP er på"
+    placeholder-pvp-cooldown: "Plassholder: sekunder til PvP kan byttes igjen"

@@ -15,3 +15,8 @@ feature:
     streaks: "Oznamovat série zabití"
     best-streak: "Pamatovat si nejlepší sérii každého hráče"
     anti-farm: "Opakovaná zabití stejného hráče v krátké době se nepočítají"
+    placeholder-kills: "Placeholder: zabití"
+    placeholder-deaths: "Placeholder: smrti"
+    placeholder-best-streak: "Placeholder: nejlepší série"
+    placeholder-ratio: "Placeholder: zabití na smrt"
+    placeholder-streak: "Placeholder: aktuální série"

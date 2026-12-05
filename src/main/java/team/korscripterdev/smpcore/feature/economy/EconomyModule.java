@@ -17,10 +17,16 @@ import team.korscripterdev.smpcore.dialog.MainMenu;
 import team.korscripterdev.smpcore.module.Declarations;
 import team.korscripterdev.smpcore.module.ModuleContext;
 import team.korscripterdev.smpcore.module.SmpModule;
+import team.korscripterdev.smpcore.placeholder.AsyncValues;
+import team.korscripterdev.smpcore.placeholder.PlaceholderNumbers;
+import team.korscripterdev.smpcore.placeholder.PlaceholderRegistry;
 import team.korscripterdev.smpcore.storage.Migration;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * SMPCore's built-in economy: multiple currencies, balances, transfers with optional fees, rankings and a
@@ -120,6 +126,14 @@ public final class EconomyModule implements SmpModule {
         d.feature("vault-currency").integration("Vault").setting("vault.currency");
         d.feature("vault-safe-rounding").integration("Vault").unitTested();
         d.feature("vault-late-start").integration("Vault");
+        d.feature("placeholder-balance").integration("PlaceholderAPI");
+        d.feature("placeholder-balance-raw").integration("PlaceholderAPI");
+        d.feature("placeholder-balance-short").integration("PlaceholderAPI");
+        d.feature("placeholder-currency").integration("PlaceholderAPI");
+        d.feature("placeholder-currency-symbol").integration("PlaceholderAPI");
+        d.feature("placeholder-total").integration("PlaceholderAPI");
+        d.feature("placeholder-top-name").integration("PlaceholderAPI");
+        d.feature("placeholder-top-balance").integration("PlaceholderAPI");
         d.feature("vault-status").permission(P + "admin.vault").command("economy").integration("Vault");
 
         d.permission(P + "balance", PermissionDefault.TRUE, "balance");
@@ -151,6 +165,7 @@ public final class EconomyModule implements SmpModule {
                                     Placeholder.unparsed("currency", currency.id()))))));
                 }));
         context.onClose(() -> core.mainMenu().remove("balance"));
+        registerPlaceholders(context);
         connectVault();
         context.listen(new Listener() {
             // Vault started or stopped after SMPCore, for example by a plugin manager
@@ -169,6 +184,91 @@ public final class EconomyModule implements SmpModule {
             }
         });
         context.onClose(this::disconnectVault);
+    }
+
+    private record BalanceKey(UUID owner, String currency) {
+    }
+
+    /** The currency named by a placeholder argument, the default one when there is none, or null if unknown. */
+    private Currency currencyArg(String argument) {
+        return argument.isEmpty() ? service.defaultCurrency()
+                : service.currency(argument.toLowerCase(Locale.ROOT)).orElse(null);
+    }
+
+    private void registerPlaceholders(ModuleContext context) {
+        PlaceholderRegistry registry = core.placeholders();
+        AsyncValues<BalanceKey, Long> balances = new AsyncValues<>(
+                key -> service.currency(key.currency()).map(c -> service.balance(key.owner(), c))
+                        .orElseGet(() -> CompletableFuture.completedFuture(null)),
+                registry::refreshMillis);
+        AsyncValues<String, List<EconomyStore.Ranked>> tops = new AsyncValues<>(
+                id -> service.currency(id).map(c -> service.top(c, 0, 100))
+                        .orElseGet(() -> CompletableFuture.completedFuture(List.of())),
+                registry::refreshMillis);
+        AsyncValues<String, Long> totals = new AsyncValues<>(
+                id -> service.currency(id).map(service::total).orElseGet(() -> CompletableFuture.completedFuture(null)),
+                registry::refreshMillis);
+
+        balancePlaceholder(context, balances, "economy_balance", "placeholder-balance", Currency::format);
+        balancePlaceholder(context, balances, "economy_balance_raw", "placeholder-balance-raw",
+                (c, minor) -> PlaceholderNumbers.plain(minor, c.decimals()));
+        balancePlaceholder(context, balances, "economy_balance_short", "placeholder-balance-short",
+                (c, minor) -> c.symbol() + PlaceholderNumbers.compact(minor, c.decimals()));
+        context.onClose(registry.register(new PlaceholderRegistry.Entry("economy_currency", ID, ID + ".placeholder-currency",
+                "", false, (player, arg) -> service.defaultCurrency().id())));
+        context.onClose(registry.register(new PlaceholderRegistry.Entry("economy_currency_symbol", ID,
+                ID + ".placeholder-currency-symbol", "currency", false, (player, arg) -> {
+            Currency c = currencyArg(arg);
+            return c == null ? null : c.symbol();
+        })));
+        context.onClose(registry.register(new PlaceholderRegistry.Entry("economy_total", ID, ID + ".placeholder-total",
+                "currency", false, (player, arg) -> {
+            Currency c = currencyArg(arg);
+            if (c == null) {
+                return null;
+            }
+            Long total = totals.get(c.id());
+            return total == null ? registry.loading(player) : c.format(total);
+        })));
+        topPlaceholder(context, tops, "economy_top_name", "placeholder-top-name",
+                (c, ranked) -> core.players().nameOf(ranked.owner()));
+        topPlaceholder(context, tops, "economy_top_balance", "placeholder-top-balance",
+                (c, ranked) -> c.format(ranked.balance()));
+    }
+
+    private void balancePlaceholder(ModuleContext context, AsyncValues<BalanceKey, Long> balances, String name,
+                                    String feature, java.util.function.BiFunction<Currency, Long, String> form) {
+        PlaceholderRegistry registry = core.placeholders();
+        context.onClose(registry.register(new PlaceholderRegistry.Entry(name, ID, ID + "." + feature, "currency", true,
+                (player, arg) -> {
+                    Currency c = currencyArg(arg);
+                    if (c == null) {
+                        return null;
+                    }
+                    Long minor = balances.get(new BalanceKey(player.getUniqueId(), c.id()));
+                    return minor == null ? registry.loading(player) : form.apply(c, minor);
+                })));
+    }
+
+    /** {@code <name>_<rank>} or {@code <name>_<rank>_<currency>}; empty past the last ranked player. */
+    private void topPlaceholder(ModuleContext context, AsyncValues<String, List<EconomyStore.Ranked>> tops, String name,
+                                String feature, java.util.function.BiFunction<Currency, EconomyStore.Ranked, String> form) {
+        PlaceholderRegistry registry = core.placeholders();
+        context.onClose(registry.register(new PlaceholderRegistry.Entry(name, ID, ID + "." + feature, "rank[_currency]",
+                false, (player, arg) -> {
+                    int cut = arg.indexOf('_');
+                    String rankText = cut < 0 ? arg : arg.substring(0, cut);
+                    Currency c = currencyArg(cut < 0 ? "" : arg.substring(cut + 1));
+                    if (c == null || !rankText.matches("\\d{1,3}")) {
+                        return null;
+                    }
+                    int rank = Integer.parseInt(rankText);
+                    List<EconomyStore.Ranked> list = tops.get(c.id());
+                    if (list == null) {
+                        return registry.loading(player);
+                    }
+                    return rank < 1 || rank > list.size() ? "" : form.apply(c, list.get(rank - 1));
+                })));
     }
 
     /** Offers SMPCore's economy through Vault as the policy says, replacing an earlier registration. */

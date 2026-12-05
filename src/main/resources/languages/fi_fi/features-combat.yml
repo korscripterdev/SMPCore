@@ -38,3 +38,8 @@ feature:
     stats: "Laske taistelumerkinnät ja uloskirjautumiset taistelussa pelaajittain"
     bypass: "Oikeudet ohittaa merkintä, komentosäännöt, alueet ja uloskirjautumisrangaistus"
     api: "Taistelutilan rajapinta muille moduuleille ja lisäosille"
+    placeholder-tagged: "Paikkamerkki: onko pelaaja taistelussa"
+    placeholder-tag-seconds: "Paikkamerkki: taistelua jäljellä sekunteina"
+    placeholder-opponent: "Paikkamerkki: vastustaja taistelussa"
+    placeholder-pvp: "Paikkamerkki: onko pelaajan PvP päällä"
+    placeholder-pvp-cooldown: "Paikkamerkki: sekunnit, kunnes PvP:n voi vaihtaa uudelleen"

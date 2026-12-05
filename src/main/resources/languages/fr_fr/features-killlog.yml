@@ -15,3 +15,8 @@ feature:
     streaks: "Annoncer les séries de victimes"
     best-streak: "Mémoriser la meilleure série de chaque joueur"
     anti-farm: "Tuer plusieurs fois le même joueur dans un délai ne compte pas"
+    placeholder-kills: "Placeholder: éliminations"
+    placeholder-deaths: "Placeholder: morts"
+    placeholder-best-streak: "Placeholder: meilleure série"
+    placeholder-ratio: "Placeholder: éliminations par mort"
+    placeholder-streak: "Placeholder: série actuelle"

@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>プレースホルダー</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>一致するプレースホルダーはありません。"
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info>プレースホルダー <count> 個、データベースの値は <refresh> 秒ごとに読み直します。"
+  papi-missing: "<muted>PlaceholderAPI はインストールされていません。/placeholders でプレースホルダーを試すことはできます。"
+  papi-disabled: "<warn>PlaceholderAPI はインストールされていますが、placeholderapi.policy が DISABLED です。"
+  papi-connected: "<success>PlaceholderAPI ではこれらを %smpcore_...% として使えます。"
+  papi-refused: "<error>PlaceholderAPI が smpcore のプレースホルダーを拒否しました。サーバーログを確認してください。"

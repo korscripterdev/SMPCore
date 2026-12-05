@@ -67,3 +67,5 @@ feature:
     bypass: "Toestemmingen om wachttijden, kosten en beperkingen over te slaan"
     api: "Teleport-API voor andere modules en plugins"
     menu-entry: "Knoppen voor teleportverzoeken in het menu"
+    placeholder-requests-in: "Placeholder: binnenkomende teleportverzoeken"
+    placeholder-requests-out: "Placeholder: uitgaande teleportverzoeken"

@@ -56,6 +56,7 @@ arg:
   duration: "مدة"
   setting: "إعداد"
   value: "قيمة"
+  text: "نص"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -140,3 +141,8 @@ interactive:
   hover-disable: "تعطيل للخادم كله"
   hover-open-menu: "فتح في قائمة"
   hover-copy: "نسخ إلى الحافظة"
+placeholder:
+  loading: "..."
+  unlimited: "غير محدود"
+  yes-word: "نعم"
+  no-word: "لا"

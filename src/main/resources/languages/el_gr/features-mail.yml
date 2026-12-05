@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Όριο στο πόσα μηνύματα μπορεί να έχει ένας παίκτης"
     length-limit: "Όριο στο μήκος των μηνυμάτων"
     menu-entry: "Κουμπί αλληλογραφίας στο μενού"
+    placeholder-unread: "Placeholder: μη αναγνωσμένα μηνύματα"
+    placeholder-total: "Placeholder: όλα τα μηνύματα"
+    placeholder-items: "Placeholder: μηνύματα με αντικείμενα"

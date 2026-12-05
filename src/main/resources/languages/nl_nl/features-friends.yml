@@ -24,3 +24,6 @@ feature:
     chat: "Stuur een bericht naar alle online vrienden"
     api: "Vrienden-API voor andere modules en plugins"
     menu-entry: "Vriendenknop in het menu"
+    placeholder-count: "Placeholder: aantal vrienden"
+    placeholder-online: "Placeholder: vrienden online"
+    placeholder-requests: "Placeholder: openstaande vriendschapsverzoeken"

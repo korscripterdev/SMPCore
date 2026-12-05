@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Chatear aunque esté bloqueado"
     broadcast: "Enviar anuncios a todos"
     menu-entry: "Botón de canales de chat en el menú"
+    placeholder-channel: "Placeholder: canal de chat del jugador"
+    placeholder-channel-letter: "Placeholder: letra del canal de chat"
+    placeholder-muted: "Placeholder: si el jugador está silenciado"
+    placeholder-locked: "Placeholder: si el chat está bloqueado"

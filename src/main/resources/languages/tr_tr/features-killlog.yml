@@ -15,3 +15,8 @@ feature:
     streaks: "Leş serilerini duyur"
     best-streak: "Her oyuncunun en iyi leş serisini hatırla"
     anti-farm: "Aynı oyuncuyu kısa süre içinde tekrar öldürmek sayılmaz"
+    placeholder-kills: "Yer tutucu: öldürmeler"
+    placeholder-deaths: "Yer tutucu: ölümler"
+    placeholder-best-streak: "Yer tutucu: en iyi öldürme serisi"
+    placeholder-ratio: "Yer tutucu: ölüm başına öldürme"
+    placeholder-streak: "Yer tutucu: mevcut öldürme serisi"

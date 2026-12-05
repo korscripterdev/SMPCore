@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Placeholders</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Ingen placeholders passer."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> placeholders; værdier fra databasen læses igen hvert <refresh> s."
+  papi-missing: "<muted>PlaceholderAPI er ikke installeret; placeholders kan stadig prøves med /placeholders."
+  papi-disabled: "<warn>PlaceholderAPI er installeret, men placeholderapi.policy er DISABLED."
+  papi-connected: "<success>PlaceholderAPI viser disse placeholders som %smpcore_...%."
+  papi-refused: "<error>PlaceholderAPI afviste smpcore-placeholders; se serverloggen."

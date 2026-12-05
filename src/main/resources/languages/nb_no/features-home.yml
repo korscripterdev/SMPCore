@@ -17,3 +17,5 @@ feature:
     admin-others: "Bruk, list og slett andre spilleres hjem"
     options-dialog: "Vindu med valgene for et hjem"
     menu-entry: "Hjemknapp i menyen"
+    placeholder-count: "Plassholder: antall hjem"
+    placeholder-limit: "Plassholder: hjemgrense"

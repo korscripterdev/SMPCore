@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Her modülün eklediği ortak yer tutucu listesi"
+    arguments: "Para birimi veya sıra gibi bir argüman alan yer tutucular"
+    cache: "Veritabanı değerleri kısa süre tutulur, yer tutucular hemen yanıt verir"
+    placeholderapi: "Yer tutucuları PlaceholderAPI'ye %smpcore_...% olarak sun"
+    placeholderapi-late-start: "PlaceholderAPI SMPCore'dan sonra başladığında da bağlan"
+    translated-words: "Evet, hayır ve sınırsız her oyuncunun dilinde"
+    list: "Yer tutucuları kendi değerlerinle listele"
+    parse: "Bir metindeki yer tutucuları herhangi bir oyuncu için doldur"
+    parse-other-plugins: "Diğer eklentilerin PlaceholderAPI yer tutucularını da doldur"
+    status: "PlaceholderAPI bağlı mı göster"
+    player-language: "Yer tutucu: oyuncunun dili"
+    modules-enabled: "Yer tutucu: açık modül sayısı"
+    features-active: "Yer tutucu: etkin özellik sayısı"

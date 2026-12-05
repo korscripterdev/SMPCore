@@ -24,3 +24,6 @@ feature:
     chat: "Üzenet küldése minden online barátnak"
     api: "Barát API más moduloknak és pluginoknak"
     menu-entry: "Barátok gomb a menüben"
+    placeholder-count: "Helyőrző: barátok száma"
+    placeholder-online: "Helyőrző: online barátok"
+    placeholder-requests: "Helyőrző: függő barátkérések"

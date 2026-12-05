@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Писати в заблокований чат"
     broadcast: "Надсилати оголошення всім"
     menu-entry: "Кнопка каналів чату в меню"
+    placeholder-channel: "Плейсхолдер: чат-канал гравця"
+    placeholder-channel-letter: "Плейсхолдер: літера чат-каналу"
+    placeholder-muted: "Плейсхолдер: чи заглушено гравця"
+    placeholder-locked: "Плейсхолдер: чи заблоковано чат"

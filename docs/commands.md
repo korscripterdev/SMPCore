@@ -159,3 +159,11 @@ With the `PERMISSION` command policy, `smpcore.combat.command.<command>` allows 
 | `/killstats [player]` | `/ks` | `smpcore.killlog.stats` |
 | `/killlog [player]` | `/kl` | `smpcore.killlog.log` |
 | `/killtop` | `/ktop` | `smpcore.killlog.top` |
+
+## Placeholders
+
+| Command | Short | Permission |
+|---|---|---|
+| `/placeholders [list] [search] [page]` | `/phs` | `smpcore.placeholders.list` |
+| `/placeholders parse <player> <text>` | `/phs p` | `smpcore.placeholders.parse` |
+| `/placeholders status` | `/phs s` | `smpcore.placeholders.status` |

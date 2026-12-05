@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Limiter le nombre de courriers par joueur"
     length-limit: "Limiter la longueur des courriers"
     menu-entry: "Bouton du courrier dans le menu"
+    placeholder-unread: "Placeholder: courrier non lu"
+    placeholder-total: "Placeholder: tout le courrier"
+    placeholder-items: "Placeholder: courrier avec objets"

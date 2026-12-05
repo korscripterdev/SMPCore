@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Listă comună de placeholdere adăugate de fiecare modul"
+    arguments: "Placeholdere cu argument, cum ar fi o monedă sau un loc"
+    cache: "Valorile din baza de date sunt păstrate scurt ca placeholderele să răspundă imediat"
+    placeholderapi: "Oferă placeholderele către PlaceholderAPI ca %smpcore_...%"
+    placeholderapi-late-start: "Conectare la PlaceholderAPI când pornește după SMPCore"
+    translated-words: "Da, nu și nelimitat în limba fiecărui jucător"
+    list: "Listează placeholderele cu valorile tale"
+    parse: "Completează placeholderele unui text pentru orice jucător"
+    parse-other-plugins: "Completează și placeholderele PlaceholderAPI ale altor pluginuri"
+    status: "Arată dacă PlaceholderAPI este conectat"
+    player-language: "Placeholder: limba jucătorului"
+    modules-enabled: "Placeholder: numărul de module activate"
+    features-active: "Placeholder: numărul de funcții active"

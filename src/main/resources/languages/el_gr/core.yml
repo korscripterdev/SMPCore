@@ -56,6 +56,7 @@ arg:
   duration: "διάρκεια"
   setting: "ρύθμιση"
   value: "τιμή"
+  text: "κείμενο"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -140,3 +141,8 @@ interactive:
   hover-disable: "Απενεργοποίηση για όλο τον διακομιστή"
   hover-open-menu: "Άνοιγμα σε μενού"
   hover-copy: "Αντιγραφή στο πρόχειρο"
+placeholder:
+  loading: "..."
+  unlimited: "απεριόριστο"
+  yes-word: "ναι"
+  no-word: "όχι"

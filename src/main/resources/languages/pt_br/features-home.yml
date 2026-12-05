@@ -17,3 +17,5 @@ feature:
     admin-others: "Usar, listar e apagar casas de outros jogadores"
     options-dialog: "Diálogo com as opções de uma casa"
     menu-entry: "Botão de casas no menu"
+    placeholder-count: "Placeholder: número de casas"
+    placeholder-limit: "Placeholder: limite de casas"

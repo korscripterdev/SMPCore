@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Limitar quantas cartas um jogador pode ter"
     length-limit: "Limitar o tamanho das cartas"
     menu-entry: "Botão de correio no menu"
+    placeholder-unread: "Placeholder: correio por ler"
+    placeholder-total: "Placeholder: todo o correio"
+    placeholder-items: "Placeholder: correio com itens"

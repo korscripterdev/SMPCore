@@ -1,0 +1,7 @@
+placeholderapi:
+  # AUTO offers SMPCore's placeholders to PlaceholderAPI as %smpcore_<name>% when PlaceholderAPI is installed,
+  # also when it starts after SMPCore. DISABLED keeps SMPCore away from PlaceholderAPI. Applies on reload.
+  policy: AUTO
+# How long values read from the database (balances, kill stats, mail counts, ...) are kept before they are read
+# again. Shorter is fresher; longer asks the database less often. Examples: 5s, 500ms, 1m.
+refresh: 5s

@@ -24,3 +24,6 @@ feature:
     chat: "Αποστολή μηνύματος σε όλους τους συνδεδεμένους φίλους"
     api: "API φίλων για άλλες λειτουργικές μονάδες και πρόσθετα"
     menu-entry: "Κουμπί φίλων στο μενού"
+    placeholder-count: "Placeholder: αριθμός φίλων"
+    placeholder-online: "Placeholder: φίλοι σε σύνδεση"
+    placeholder-requests: "Placeholder: εκκρεμή αιτήματα φιλίας"

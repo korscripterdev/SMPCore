@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Obmedziť, koľko listov môže hráč mať"
     length-limit: "Obmedziť dĺžku listov"
     menu-entry: "Tlačidlo pošty v menu"
+    placeholder-unread: "Placeholder: neprečítaná pošta"
+    placeholder-total: "Placeholder: všetka pošta"
+    placeholder-items: "Placeholder: pošta s predmetmi"

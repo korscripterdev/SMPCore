@@ -15,3 +15,8 @@ feature:
     streaks: "Meld killreeksen"
     best-streak: "Onthoud de beste killreeks van elke speler"
     anti-farm: "Herhaalde kills op dezelfde speler binnen een tijd tellen niet"
+    placeholder-kills: "Placeholder: kills"
+    placeholder-deaths: "Placeholder: doden"
+    placeholder-best-streak: "Placeholder: beste killreeks"
+    placeholder-ratio: "Placeholder: kills per dood"
+    placeholder-streak: "Placeholder: huidige killreeks"

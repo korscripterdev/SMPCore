@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Daftar placeholder bersama yang ditambahkan setiap modul"
+    arguments: "Placeholder dengan argumen, seperti mata uang atau peringkat"
+    cache: "Nilai basis data disimpan sebentar agar placeholder langsung menjawab"
+    placeholderapi: "Menawarkan placeholder ke PlaceholderAPI sebagai %smpcore_...%"
+    placeholderapi-late-start: "Terhubung ke PlaceholderAPI saat dimulai setelah SMPCore"
+    translated-words: "Ya, tidak, dan tak terbatas dalam bahasa tiap pemain"
+    list: "Daftar placeholder dengan nilai milikmu"
+    parse: "Mengisi placeholder dalam teks untuk pemain mana pun"
+    parse-other-plugins: "Mengisi juga placeholder PlaceholderAPI dari plugin lain"
+    status: "Menampilkan apakah PlaceholderAPI terhubung"
+    player-language: "Placeholder: bahasa pemain"
+    modules-enabled: "Placeholder: jumlah modul aktif"
+    features-active: "Placeholder: jumlah fitur aktif"

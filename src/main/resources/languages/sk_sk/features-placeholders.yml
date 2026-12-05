@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Spoločný zoznam placeholderov, ktoré pridáva každý modul"
+    arguments: "Placeholdery s argumentom, napríklad menou alebo poradím"
+    cache: "Hodnoty z databázy sa krátko uchovávajú, aby placeholdery odpovedali hneď"
+    placeholderapi: "Ponúkať placeholdery PlaceholderAPI ako %smpcore_...%"
+    placeholderapi-late-start: "Pripojenie k PlaceholderAPI, keď sa spustí po SMPCore"
+    translated-words: "Áno, nie a neobmedzene v jazyku každého hráča"
+    list: "Výpis placeholderov s vašimi hodnotami"
+    parse: "Doplnenie placeholderov v texte pre ľubovoľného hráča"
+    parse-other-plugins: "Doplnenie aj placeholderov PlaceholderAPI z iných pluginov"
+    status: "Zobrazenie, či je PlaceholderAPI pripojený"
+    player-language: "Placeholder: jazyk hráča"
+    modules-enabled: "Placeholder: počet zapnutých modulov"
+    features-active: "Placeholder: počet aktívnych funkcií"

@@ -24,3 +24,6 @@ feature:
     chat: "Skicka ett meddelande till alla vänner online"
     api: "Vän-API för andra moduler och plugins"
     menu-entry: "Vänknapp i menyn"
+    placeholder-count: "Platshållare: antal vänner"
+    placeholder-online: "Platshållare: vänner online"
+    placeholder-requests: "Platshållare: väntande vänförfrågningar"

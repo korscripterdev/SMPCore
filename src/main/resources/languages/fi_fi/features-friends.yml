@@ -24,3 +24,6 @@ feature:
     chat: "Lähetä viesti kaikille paikalla oleville ystäville"
     api: "Ystävärajapinta muille moduuleille ja lisäosille"
     menu-entry: "Ystäväpainike valikossa"
+    placeholder-count: "Paikkamerkki: ystävien määrä"
+    placeholder-online: "Paikkamerkki: ystävät paikalla"
+    placeholder-requests: "Paikkamerkki: odottavat ystäväpyynnöt"

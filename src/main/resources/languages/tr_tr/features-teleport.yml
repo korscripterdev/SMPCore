@@ -67,3 +67,5 @@ feature:
     bypass: "Bekleme sürelerini, hazırlığı, ücretleri ve kısıtlamaları atlama izinleri"
     api: "Diğer modüller ve eklentiler için ışınlanma API'si"
     menu-entry: "Menüde ışınlanma isteği düğmeleri"
+    placeholder-requests-in: "Yer tutucu: gelen ışınlanma istekleri"
+    placeholder-requests-out: "Yer tutucu: giden ışınlanma istekleri"

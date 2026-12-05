@@ -15,3 +15,8 @@ feature:
     streaks: "Anunciar rachas de bajas"
     best-streak: "Recordar la mejor racha de cada jugador"
     anti-farm: "Las bajas repetidas al mismo jugador en poco tiempo no cuentan"
+    placeholder-kills: "Placeholder: bajas"
+    placeholder-deaths: "Placeholder: muertes"
+    placeholder-best-streak: "Placeholder: mejor racha"
+    placeholder-ratio: "Placeholder: bajas por muerte"
+    placeholder-streak: "Placeholder: racha actual"

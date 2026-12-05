@@ -67,3 +67,5 @@ feature:
     bypass: "Jogosultságok várakozási idők, visszaszámlálások, árak és korlátozások kihagyására"
     api: "Teleport API más moduloknak és pluginoknak"
     menu-entry: "Teleportkérés-gombok a menüben"
+    placeholder-requests-in: "Helyőrző: bejövő teleportkérések"
+    placeholder-requests-out: "Helyőrző: kimenő teleportkérések"

@@ -14,3 +14,6 @@ feature:
     inbox-limit: "จำกัดจำนวนจดหมายที่ผู้เล่นเก็บได้"
     length-limit: "จำกัดความยาวจดหมาย"
     menu-entry: "ปุ่มจดหมายในเมนู"
+    placeholder-unread: "ตัวแทนข้อความ: จดหมายที่ยังไม่อ่าน"
+    placeholder-total: "ตัวแทนข้อความ: จดหมายทั้งหมด"
+    placeholder-items: "ตัวแทนข้อความ: จดหมายที่มีไอเทม"

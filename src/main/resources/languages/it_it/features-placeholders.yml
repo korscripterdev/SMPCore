@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Elenco comune dei segnaposto aggiunti da ogni modulo"
+    arguments: "Segnaposto con un argomento, come una valuta o una posizione"
+    cache: "I valori del database vengono tenuti per poco per rispondere subito"
+    placeholderapi: "Offrire i segnaposto a PlaceholderAPI come %smpcore_...%"
+    placeholderapi-late-start: "Collegarsi a PlaceholderAPI quando si avvia dopo SMPCore"
+    translated-words: "Sì, no e illimitato nella lingua di ogni giocatore"
+    list: "Elencare i segnaposto con i tuoi valori"
+    parse: "Compilare i segnaposto di un testo per qualsiasi giocatore"
+    parse-other-plugins: "Compilare anche i segnaposto PlaceholderAPI di altri plugin"
+    status: "Mostrare se PlaceholderAPI è collegato"
+    player-language: "Segnaposto: lingua del giocatore"
+    modules-enabled: "Segnaposto: numero di moduli attivi"
+    features-active: "Segnaposto: numero di funzioni attive"

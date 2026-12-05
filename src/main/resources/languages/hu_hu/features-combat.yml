@@ -38,3 +38,8 @@ feature:
     stats: "Harcjelölések és harc közbeni kilépések számolása játékosonként"
     bypass: "Jogosultságok a jelölés, parancsszabályok, zónák és kilépési büntetés kihagyására"
     api: "Harcállapot API más moduloknak és pluginoknak"
+    placeholder-tagged: "Helyőrző: harcban van-e a játékos"
+    placeholder-tag-seconds: "Helyőrző: hátralévő harci másodpercek"
+    placeholder-opponent: "Helyőrző: ellenfél a harcban"
+    placeholder-pvp: "Helyőrző: be van-e kapcsolva a játékos PvP-je"
+    placeholder-pvp-cooldown: "Helyőrző: másodpercek, amíg a PvP újra váltható"

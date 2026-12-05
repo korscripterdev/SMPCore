@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Batasi jumlah surat yang bisa disimpan satu pemain"
     length-limit: "Batasi panjang surat"
     menu-entry: "Tombol surat di menu"
+    placeholder-unread: "Placeholder: surat belum dibaca"
+    placeholder-total: "Placeholder: semua surat"
+    placeholder-items: "Placeholder: surat berisi item"

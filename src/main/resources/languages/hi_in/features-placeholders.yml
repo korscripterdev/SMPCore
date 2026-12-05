@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "हर मॉड्यूल द्वारा जोड़े गए प्लेसहोल्डर की साझा सूची"
+    arguments: "तर्क वाले प्लेसहोल्डर, जैसे मुद्रा या रैंक"
+    cache: "डेटाबेस के मान थोड़ी देर रखे जाते हैं ताकि प्लेसहोल्डर तुरंत जवाब दें"
+    placeholderapi: "प्लेसहोल्डर को PlaceholderAPI में %smpcore_...% के रूप में देना"
+    placeholderapi-late-start: "PlaceholderAPI के SMPCore के बाद शुरू होने पर भी जुड़ना"
+    translated-words: "हाँ, नहीं और असीमित हर खिलाड़ी की भाषा में"
+    list: "अपने मानों के साथ प्लेसहोल्डर की सूची"
+    parse: "किसी भी खिलाड़ी के लिए टेक्स्ट के प्लेसहोल्डर भरना"
+    parse-other-plugins: "दूसरे प्लगइन के PlaceholderAPI प्लेसहोल्डर भी भरना"
+    status: "दिखाना कि PlaceholderAPI जुड़ा है या नहीं"
+    player-language: "प्लेसहोल्डर: खिलाड़ी की भाषा"
+    modules-enabled: "प्लेसहोल्डर: चालू मॉड्यूल की संख्या"
+    features-active: "प्लेसहोल्डर: सक्रिय सुविधाओं की संख्या"

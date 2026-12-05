@@ -38,3 +38,8 @@ feature:
     stats: "统计每位玩家的战斗次数和战斗中下线次数"
     bypass: "跳过标记、命令规则、区域和下线惩罚的权限"
     api: "供其他模块和插件使用的战斗状态 API"
+    placeholder-tagged: "占位符: 是否处于战斗中"
+    placeholder-tag-seconds: "占位符: 剩余战斗秒数"
+    placeholder-opponent: "占位符: 战斗对手"
+    placeholder-pvp: "占位符: 玩家的 PvP 是否开启"
+    placeholder-pvp-cooldown: "占位符: 距离可再次切换 PvP 的秒数"

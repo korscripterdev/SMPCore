@@ -38,3 +38,8 @@ feature:
     stats: "플레이어별 전투 횟수와 전투 중 접속 종료 횟수"
     bypass: "전투 표시, 명령어 규칙, 구역, 접속 종료 처벌을 건너뛰는 권한"
     api: "다른 모듈과 플러그인을 위한 전투 상태 API"
+    placeholder-tagged: "플레이스홀더: 전투 중인지 여부"
+    placeholder-tag-seconds: "플레이스홀더: 남은 전투 시간(초)"
+    placeholder-opponent: "플레이스홀더: 전투 상대"
+    placeholder-pvp: "플레이스홀더: PvP가 켜져 있는지 여부"
+    placeholder-pvp-cooldown: "플레이스홀더: PvP를 다시 바꿀 수 있을 때까지 남은 초"

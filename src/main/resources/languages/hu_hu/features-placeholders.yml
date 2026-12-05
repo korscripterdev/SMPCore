@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "A modulok által hozzáadott helyőrzők közös listája"
+    arguments: "Argumentumot fogadó helyőrzők, például pénznem vagy helyezés"
+    cache: "Az adatbázis értékei rövid ideig megmaradnak, így a helyőrzők azonnal válaszolnak"
+    placeholderapi: "A helyőrzők felkínálása a PlaceholderAPI-nak %smpcore_...% formában"
+    placeholderapi-late-start: "Csatlakozás a PlaceholderAPI-hoz, ha az SMPCore után indul"
+    translated-words: "Igen, nem és korlátlan minden játékos nyelvén"
+    list: "A helyőrzők listája a saját értékeiddel"
+    parse: "Egy szöveg helyőrzőinek kitöltése bármely játékosra"
+    parse-other-plugins: "Más pluginok PlaceholderAPI-helyőrzőinek kitöltése is"
+    status: "Annak megjelenítése, hogy a PlaceholderAPI csatlakozik-e"
+    player-language: "Helyőrző: a játékos nyelve"
+    modules-enabled: "Helyőrző: bekapcsolt modulok száma"
+    features-active: "Helyőrző: aktív funkciók száma"

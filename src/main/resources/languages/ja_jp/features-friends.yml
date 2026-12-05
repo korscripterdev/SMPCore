@@ -24,3 +24,6 @@ feature:
     chat: "オンラインのフレンド全員にメッセージを送る"
     api: "他のモジュールやプラグイン向けのフレンド API"
     menu-entry: "メニューのフレンドボタン"
+    placeholder-count: "プレースホルダー: フレンド数"
+    placeholder-online: "プレースホルダー: オンラインのフレンド数"
+    placeholder-requests: "プレースホルダー: 届いているフレンド申請"

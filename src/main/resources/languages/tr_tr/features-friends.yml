@@ -24,3 +24,6 @@ feature:
     chat: "Çevrimiçi tüm arkadaşlara mesaj gönder"
     api: "Diğer modüller ve eklentiler için arkadaşlar API'si"
     menu-entry: "Menüde arkadaşlar düğmesi"
+    placeholder-count: "Yer tutucu: arkadaş sayısı"
+    placeholder-online: "Yer tutucu: çevrimiçi arkadaşlar"
+    placeholder-requests: "Yer tutucu: bekleyen arkadaşlık istekleri"

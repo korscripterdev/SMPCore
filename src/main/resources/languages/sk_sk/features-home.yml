@@ -17,3 +17,5 @@ feature:
     admin-others: "Používať, vypisovať a mazať domovy iných hráčov"
     options-dialog: "Okno s možnosťami domova"
     menu-entry: "Tlačidlo domovov v menu"
+    placeholder-count: "Placeholder: počet domovov"
+    placeholder-limit: "Placeholder: limit domovov"

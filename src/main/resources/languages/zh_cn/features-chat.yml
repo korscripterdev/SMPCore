@@ -54,3 +54,7 @@ feature:
     lock-bypass: "锁定时仍可聊天"
     broadcast: "向所有人发送公告"
     menu-entry: "菜单中的聊天频道按钮"
+    placeholder-channel: "占位符: 玩家的聊天频道"
+    placeholder-channel-letter: "占位符: 玩家聊天频道的字母"
+    placeholder-muted: "占位符: 是否被禁言"
+    placeholder-locked: "占位符: 聊天是否已锁定"

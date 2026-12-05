@@ -38,3 +38,8 @@ feature:
     stats: "Oyuncu başına savaş işaretlerini ve savaşta çıkışları say"
     bypass: "İşaretlemeyi, komut kurallarını, bölgeleri ve çıkış cezasını atlama izinleri"
     api: "Diğer modüller ve eklentiler için savaş durumu API'si"
+    placeholder-tagged: "Yer tutucu: oyuncu savaşta mı"
+    placeholder-tag-seconds: "Yer tutucu: kalan savaş saniyesi"
+    placeholder-opponent: "Yer tutucu: savaştaki rakip"
+    placeholder-pvp: "Yer tutucu: oyuncunun PvP'si açık mı"
+    placeholder-pvp-cooldown: "Yer tutucu: PvP'nin yeniden değiştirilebilmesine kalan saniye"

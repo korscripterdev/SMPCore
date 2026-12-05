@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Beperk hoeveel brieven een speler kan hebben"
     length-limit: "Beperk de lengte van brieven"
     menu-entry: "Postknop in het menu"
+    placeholder-unread: "Placeholder: ongelezen post"
+    placeholder-total: "Placeholder: alle post"
+    placeholder-items: "Placeholder: post met voorwerpen"

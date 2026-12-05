@@ -54,3 +54,7 @@ feature:
     lock-bypass: "Chatta medan chatten är låst"
     broadcast: "Skicka ett meddelande till alla"
     menu-entry: "Knapp för chattkanaler i menyn"
+    placeholder-channel: "Platshållare: spelarens chattkanal"
+    placeholder-channel-letter: "Platshållare: chattkanalens bokstav"
+    placeholder-muted: "Platshållare: om spelaren är tystad"
+    placeholder-locked: "Platshållare: om chatten är låst"

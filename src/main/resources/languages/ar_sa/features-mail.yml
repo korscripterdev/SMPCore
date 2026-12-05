@@ -14,3 +14,6 @@ feature:
     inbox-limit: "تحديد عدد الرسائل التي يمكن للاعب الاحتفاظ بها"
     length-limit: "تحديد طول البريد"
     menu-entry: "زر البريد في القائمة"
+    placeholder-unread: "عنصر نائب: البريد غير المقروء"
+    placeholder-total: "عنصر نائب: كل البريد"
+    placeholder-items: "عنصر نائب: البريد المرفق بأغراض"

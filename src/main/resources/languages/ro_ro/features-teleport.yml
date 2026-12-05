@@ -67,3 +67,5 @@ feature:
     bypass: "Permisiuni pentru a sări peste timpi de așteptare, numărători, costuri și restricții"
     api: "API de teleportare pentru alte module și pluginuri"
     menu-entry: "Butoane pentru cereri de teleportare în meniu"
+    placeholder-requests-in: "Placeholder: cereri de teleportare primite"
+    placeholder-requests-out: "Placeholder: cereri de teleportare trimise"

@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Limita quante lettere può avere un giocatore"
     length-limit: "Limita la lunghezza delle lettere"
     menu-entry: "Pulsante della posta nel menu"
+    placeholder-unread: "Segnaposto: posta non letta"
+    placeholder-total: "Segnaposto: tutta la posta"
+    placeholder-items: "Segnaposto: posta con oggetti"

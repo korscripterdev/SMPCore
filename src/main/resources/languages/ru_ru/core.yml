@@ -56,6 +56,7 @@ arg:
   duration: "длительность"
   setting: "настройка"
   value: "значение"
+  text: "текст"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -140,3 +141,8 @@ interactive:
   hover-disable: "Выключить для всего сервера"
   hover-open-menu: "Открыть в меню"
   hover-copy: "Скопировать в буфер обмена"
+placeholder:
+  loading: "..."
+  unlimited: "без ограничений"
+  yes-word: "да"
+  no-word: "нет"

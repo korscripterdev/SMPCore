@@ -67,3 +67,5 @@ feature:
     bypass: "クールダウン、待機、料金、制限を無視する権限"
     api: "他のモジュールやプラグイン向けのテレポート API"
     menu-entry: "メニューのテレポートリクエストボタン"
+    placeholder-requests-in: "プレースホルダー: 受信したテレポート申請"
+    placeholder-requests-out: "プレースホルダー: 送信したテレポート申請"

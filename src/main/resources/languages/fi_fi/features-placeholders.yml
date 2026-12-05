@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "Yhteinen luettelo paikkamerkeistä, joita jokainen moduuli lisää"
+    arguments: "Paikkamerkit, joilla on argumentti, kuten valuutta tai sija"
+    cache: "Tietokannan arvot säilytetään hetken, jotta paikkamerkit vastaavat heti"
+    placeholderapi: "Tarjoa paikkamerkit PlaceholderAPI:lle muodossa %smpcore_...%"
+    placeholderapi-late-start: "Yhdistä PlaceholderAPI:hin, kun se käynnistyy SMPCoren jälkeen"
+    translated-words: "Kyllä, ei ja rajaton jokaisen pelaajan kielellä"
+    list: "Luettele paikkamerkit omilla arvoillasi"
+    parse: "Täytä tekstin paikkamerkit kenelle tahansa pelaajalle"
+    parse-other-plugins: "Täytä myös muiden lisäosien PlaceholderAPI-paikkamerkit"
+    status: "Näytä, onko PlaceholderAPI yhdistetty"
+    player-language: "Paikkamerkki: pelaajan kieli"
+    modules-enabled: "Paikkamerkki: käytössä olevien moduulien määrä"
+    features-active: "Paikkamerkki: aktiivisten ominaisuuksien määrä"

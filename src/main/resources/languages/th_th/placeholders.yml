@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>ตัวแทนข้อความ</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>ไม่มีตัวแทนข้อความที่ตรงกัน"
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info>ตัวแทนข้อความ <count> รายการ ค่าจากฐานข้อมูลจะอ่านใหม่ทุก <refresh> วินาที"
+  papi-missing: "<muted>ไม่ได้ติดตั้ง PlaceholderAPI แต่ยังลองตัวแทนข้อความได้ด้วย /placeholders"
+  papi-disabled: "<warn>ติดตั้ง PlaceholderAPI แล้ว แต่ placeholderapi.policy เป็น DISABLED"
+  papi-connected: "<success>PlaceholderAPI แสดงตัวแทนข้อความเหล่านี้เป็น %smpcore_...%"
+  papi-refused: "<error>PlaceholderAPI ปฏิเสธตัวแทนข้อความของ smpcore ดูบันทึกของเซิร์ฟเวอร์"

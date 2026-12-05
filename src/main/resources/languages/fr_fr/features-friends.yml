@@ -24,3 +24,6 @@ feature:
     chat: "Envoyer un message à tous les amis en ligne"
     api: "API d'amis pour les autres modules et plugins"
     menu-entry: "Bouton des amis dans le menu"
+    placeholder-count: "Placeholder: nombre d’amis"
+    placeholder-online: "Placeholder: amis en ligne"
+    placeholder-requests: "Placeholder: demandes d’ami en attente"

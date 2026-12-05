@@ -67,3 +67,5 @@ feature:
     bypass: "跳过冷却、预热、费用和限制的权限"
     api: "供其他模块和插件使用的传送 API"
     menu-entry: "菜单中的传送请求按钮"
+    placeholder-requests-in: "占位符: 收到的传送请求"
+    placeholder-requests-out: "占位符: 发出的传送请求"

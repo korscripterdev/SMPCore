@@ -17,3 +17,5 @@ feature:
     admin-others: "Usa, elenca ed elimina le case di altri giocatori"
     options-dialog: "Finestra con le opzioni di una casa"
     menu-entry: "Pulsante delle case nel menu"
+    placeholder-count: "Segnaposto: numero di case"
+    placeholder-limit: "Segnaposto: limite di case"

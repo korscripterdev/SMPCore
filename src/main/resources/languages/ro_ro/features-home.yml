@@ -17,3 +17,5 @@ feature:
     admin-others: "Folosește, listează și șterge casele altor jucători"
     options-dialog: "Fereastră cu opțiunile unei case"
     menu-entry: "Buton de case în meniu"
+    placeholder-count: "Placeholder: numărul de case"
+    placeholder-limit: "Placeholder: limita de case"

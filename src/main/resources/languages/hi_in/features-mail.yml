@@ -14,3 +14,6 @@ feature:
     inbox-limit: "एक खिलाड़ी कितनी डाक रख सकता है उसकी सीमा"
     length-limit: "डाक की लंबाई सीमित करो"
     menu-entry: "मेनू में डाक बटन"
+    placeholder-unread: "प्लेसहोल्डर: बिना पढ़ी डाक"
+    placeholder-total: "प्लेसहोल्डर: सारी डाक"
+    placeholder-items: "प्लेसहोल्डर: आइटम वाली डाक"

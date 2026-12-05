@@ -54,3 +54,7 @@ feature:
     lock-bypass: "แชทได้ขณะแชทถูกล็อก"
     broadcast: "ส่งประกาศถึงทุกคน"
     menu-entry: "ปุ่มช่องแชทในเมนู"
+    placeholder-channel: "ตัวแทนข้อความ: ช่องแชทของผู้เล่น"
+    placeholder-channel-letter: "ตัวแทนข้อความ: ตัวอักษรของช่องแชท"
+    placeholder-muted: "ตัวแทนข้อความ: ผู้เล่นถูกปิดเสียงหรือไม่"
+    placeholder-locked: "ตัวแทนข้อความ: แชทถูกล็อกหรือไม่"

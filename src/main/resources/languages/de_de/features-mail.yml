@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Begrenzen, wie viel Post ein Spieler haben kann"
     length-limit: "Länge der Post begrenzen"
     menu-entry: "Post-Schaltfläche im Menü"
+    placeholder-unread: "Platzhalter: ungelesene Post"
+    placeholder-total: "Platzhalter: gesamte Post"
+    placeholder-items: "Platzhalter: Post mit Gegenständen"

@@ -67,3 +67,5 @@ feature:
     bypass: "Permissões para ignorar esperas, custos e restrições"
     api: "API de teletransporte para outros módulos e plugins"
     menu-entry: "Botões de pedido de teletransporte no menu"
+    placeholder-requests-in: "Placeholder: pedidos de teletransporte recebidos"
+    placeholder-requests-out: "Placeholder: pedidos de teletransporte enviados"

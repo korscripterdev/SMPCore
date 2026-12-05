@@ -17,3 +17,5 @@ feature:
     admin-others: "Use, list and delete other players' homes"
     options-dialog: "Dialog with the options of a home"
     menu-entry: "Homes button in the menu"
+    placeholder-count: "Placeholder: number of homes"
+    placeholder-limit: "Placeholder: home limit"

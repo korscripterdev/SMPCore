@@ -13,6 +13,7 @@ import team.korscripterdev.smpcore.core.SMPCore;
 import team.korscripterdev.smpcore.module.Declarations;
 import team.korscripterdev.smpcore.module.ModuleContext;
 import team.korscripterdev.smpcore.module.SmpModule;
+import team.korscripterdev.smpcore.placeholder.PlaceholderRegistry;
 import team.korscripterdev.smpcore.storage.Migration;
 
 import java.util.List;
@@ -135,10 +136,16 @@ public final class CombatModule implements SmpModule, Listener {
         d.permission(P + "bypass.teleport", PermissionDefault.OP, "bypass");
         d.permission(P + "bypass.flight", PermissionDefault.OP, "bypass");
         d.permission(P + "bypass.pvp-cooldown", PermissionDefault.OP, "pvp-toggle-cooldown");
+        d.feature("placeholder-tagged").integration("PlaceholderAPI");
+        d.feature("placeholder-tag-seconds").integration("PlaceholderAPI");
+        d.feature("placeholder-opponent").integration("PlaceholderAPI");
+        d.feature("placeholder-pvp").integration("PlaceholderAPI");
+        d.feature("placeholder-pvp-cooldown").integration("PlaceholderAPI");
     }
 
     @Override
     public void enable(ModuleContext context) {
+        registerPlaceholders(context);
         settings = CombatSettings.read(context.settings());
         store = new CombatStore(core.database());
         service.loadZones();
@@ -168,5 +175,17 @@ public final class CombatModule implements SmpModule, Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         commands.forget(event.getPlayer().getUniqueId());
+    }
+
+    private void registerPlaceholders(ModuleContext context) {
+        PlaceholderRegistry r = core.placeholders();
+        context.onClose(r.register(ID, "combat_tagged", "placeholder-tagged", (p, a) -> r.yesNo(p, service.inCombat(p.getUniqueId()))));
+        context.onClose(r.register(ID, "combat_tag_seconds", "placeholder-tag-seconds",
+                (p, a) -> String.valueOf(service.remainingSeconds(p.getUniqueId()))));
+        context.onClose(r.register(ID, "combat_opponent", "placeholder-opponent",
+                (p, a) -> service.tag(p.getUniqueId()).map(t -> core.players().nameOf(t.opponent())).orElse("")));
+        context.onClose(r.register(ID, "combat_pvp", "placeholder-pvp", (p, a) -> r.yesNo(p, service.pvpEnabled(p.getUniqueId()))));
+        context.onClose(r.register(ID, "combat_pvp_cooldown", "placeholder-pvp-cooldown",
+                (p, a) -> String.valueOf(service.pvpCooldownSeconds(p.getUniqueId()))));
     }
 }

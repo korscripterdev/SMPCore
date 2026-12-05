@@ -67,3 +67,5 @@ feature:
     bypass: "Oprávnenia na preskočenie čakacích dôb, odpočtov, cien a obmedzení"
     api: "API teleportácie pre ďalšie moduly a pluginy"
     menu-entry: "Tlačidlá žiadostí o teleportáciu v menu"
+    placeholder-requests-in: "Placeholder: prichádzajúce žiadosti o teleport"
+    placeholder-requests-out: "Placeholder: odchádzajúce žiadosti o teleport"

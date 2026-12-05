@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Ограничить число писем у игрока"
     length-limit: "Ограничить длину письма"
     menu-entry: "Кнопка почты в меню"
+    placeholder-unread: "Плейсхолдер: непрочитанная почта"
+    placeholder-total: "Плейсхолдер: вся почта"
+    placeholder-items: "Плейсхолдер: почта с предметами"

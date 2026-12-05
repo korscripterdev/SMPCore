@@ -38,3 +38,8 @@ feature:
     stats: "Conta i combattimenti e le disconnessioni in combattimento per giocatore"
     bypass: "Permessi per saltare segno, regole dei comandi, zone e punizione per disconnessione"
     api: "API dello stato di combattimento per altri moduli e plugin"
+    placeholder-tagged: "Segnaposto: se il giocatore è in combattimento"
+    placeholder-tag-seconds: "Segnaposto: secondi di combattimento rimasti"
+    placeholder-opponent: "Segnaposto: avversario in combattimento"
+    placeholder-pvp: "Segnaposto: se il PvP del giocatore è attivo"
+    placeholder-pvp-cooldown: "Segnaposto: secondi prima di poter cambiare di nuovo il PvP"

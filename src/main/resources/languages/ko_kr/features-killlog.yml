@@ -15,3 +15,8 @@ feature:
     streaks: "연속 처치 공지"
     best-streak: "플레이어별 최고 연속 처치 기록"
     anti-farm: "정해진 시간 안에 같은 플레이어를 다시 처치하면 집계하지 않음"
+    placeholder-kills: "플레이스홀더: 킬 수"
+    placeholder-deaths: "플레이스홀더: 데스 수"
+    placeholder-best-streak: "플레이스홀더: 최고 연속 킬"
+    placeholder-ratio: "플레이스홀더: 데스당 킬"
+    placeholder-streak: "플레이스홀더: 현재 연속 킬"

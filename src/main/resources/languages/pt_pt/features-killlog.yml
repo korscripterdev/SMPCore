@@ -15,3 +15,8 @@ feature:
     streaks: "Anunciar sequências de abates"
     best-streak: "Lembrar a melhor sequência de cada jogador"
     anti-farm: "Abates repetidos no mesmo jogador em pouco tempo não contam"
+    placeholder-kills: "Placeholder: abates"
+    placeholder-deaths: "Placeholder: mortes"
+    placeholder-best-streak: "Placeholder: melhor sequência"
+    placeholder-ratio: "Placeholder: abates por morte"
+    placeholder-streak: "Placeholder: sequência atual"

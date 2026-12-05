@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>佔位符</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>沒有符合的佔位符。"
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info>共 <count> 個佔位符，資料庫中的值每 <refresh> 秒重新讀取一次。"
+  papi-missing: "<muted>未安裝 PlaceholderAPI；仍可使用 /placeholders 測試佔位符。"
+  papi-disabled: "<warn>已安裝 PlaceholderAPI，但 placeholderapi.policy 為 DISABLED。"
+  papi-connected: "<success>PlaceholderAPI 中可用 %smpcore_...% 使用這些佔位符。"
+  papi-refused: "<error>PlaceholderAPI 拒絕了 smpcore 佔位符；請查看伺服器日誌。"

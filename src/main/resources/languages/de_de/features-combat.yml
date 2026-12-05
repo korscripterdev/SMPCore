@@ -38,3 +38,8 @@ feature:
     stats: "Kampfmarkierungen und Kampf-Logouts pro Spieler zählen"
     bypass: "Berechtigungen zum Überspringen von Markierung, Befehlsregeln, Zonen und Logout-Strafe"
     api: "Kampfstatus-API für andere Module und Plugins"
+    placeholder-tagged: "Platzhalter: ob der Spieler im Kampf ist"
+    placeholder-tag-seconds: "Platzhalter: verbleibende Kampfsekunden"
+    placeholder-opponent: "Platzhalter: Gegner im Kampf"
+    placeholder-pvp: "Platzhalter: ob PvP des Spielers an ist"
+    placeholder-pvp-cooldown: "Platzhalter: Sekunden, bis PvP wieder umgeschaltet werden kann"

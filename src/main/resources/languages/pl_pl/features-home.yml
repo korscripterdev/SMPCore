@@ -17,3 +17,5 @@ feature:
     admin-others: "Używaj, wyświetlaj i usuwaj domy innych graczy"
     options-dialog: "Okno z opcjami domu"
     menu-entry: "Przycisk domów w menu"
+    placeholder-count: "Placeholder: liczba domów"
+    placeholder-limit: "Placeholder: limit domów"

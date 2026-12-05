@@ -14,3 +14,6 @@ feature:
     inbox-limit: "限制每位玩家可保存的郵件數量"
     length-limit: "限制郵件長度"
     menu-entry: "選單中的郵件按鈕"
+    placeholder-unread: "佔位符: 未讀郵件"
+    placeholder-total: "佔位符: 全部郵件"
+    placeholder-items: "佔位符: 附帶物品的郵件"

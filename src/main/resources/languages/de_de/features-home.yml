@@ -17,3 +17,5 @@ feature:
     admin-others: "Zuhause anderer Spieler nutzen, auflisten und löschen"
     options-dialog: "Dialog mit den Optionen eines Zuhauses"
     menu-entry: "Zuhause-Schaltfläche im Menü"
+    placeholder-count: "Platzhalter: Anzahl Homes"
+    placeholder-limit: "Platzhalter: Home-Limit"

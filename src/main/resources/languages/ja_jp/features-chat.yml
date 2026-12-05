@@ -54,3 +54,7 @@ feature:
     lock-bypass: "ロック中でもチャットできる"
     broadcast: "全員にお知らせを送る"
     menu-entry: "メニューのチャットチャンネルボタン"
+    placeholder-channel: "プレースホルダー: プレイヤーのチャットチャンネル"
+    placeholder-channel-letter: "プレースホルダー: チャットチャンネルの文字"
+    placeholder-muted: "プレースホルダー: ミュート中かどうか"
+    placeholder-locked: "プレースホルダー: チャットがロック中かどうか"

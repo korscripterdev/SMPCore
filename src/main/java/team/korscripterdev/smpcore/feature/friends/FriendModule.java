@@ -16,6 +16,7 @@ import team.korscripterdev.smpcore.dialog.MainMenu;
 import team.korscripterdev.smpcore.module.Declarations;
 import team.korscripterdev.smpcore.module.ModuleContext;
 import team.korscripterdev.smpcore.module.SmpModule;
+import team.korscripterdev.smpcore.placeholder.PlaceholderRegistry;
 import team.korscripterdev.smpcore.storage.Migration;
 
 import java.util.List;
@@ -135,10 +136,14 @@ public final class FriendModule implements SmpModule, Listener {
         d.permission(P + "chat", PermissionDefault.TRUE, "chat");
         d.permission(P + "bypass.toggle", PermissionDefault.OP, "bypass-toggle");
         d.permission(P + "limit.unlimited", PermissionDefault.OP, "limit");
+        d.feature("placeholder-count").integration("PlaceholderAPI");
+        d.feature("placeholder-online").integration("PlaceholderAPI");
+        d.feature("placeholder-requests").integration("PlaceholderAPI");
     }
 
     @Override
     public void enable(ModuleContext context) {
+        registerPlaceholders(context);
         settings = FriendSettings.read(context.settings());
         service.store(new FriendStore(core.database()));
         context.listen(this);
@@ -164,5 +169,23 @@ public final class FriendModule implements SmpModule, Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         commands.left(event.getPlayer());
+    }
+
+    /** Friend lists are kept in memory for online players; offline players show nothing. */
+    private void registerPlaceholders(ModuleContext context) {
+        PlaceholderRegistry r = core.placeholders();
+        context.onClose(r.register(ID, "friends_count", "placeholder-count", (p, a) -> {
+            FriendService.Profile profile = service.cached(p.getUniqueId());
+            return profile == null ? "" : String.valueOf(profile.friends.size());
+        }));
+        context.onClose(r.register(ID, "friends_online", "placeholder-online", (p, a) -> {
+            FriendService.Profile profile = service.cached(p.getUniqueId());
+            return profile == null ? "" : String.valueOf(profile.friends.keySet().stream()
+                    .filter(id -> org.bukkit.Bukkit.getPlayer(id) != null).count());
+        }));
+        context.onClose(r.register(ID, "friends_requests", "placeholder-requests", (p, a) -> {
+            FriendService.Profile profile = service.cached(p.getUniqueId());
+            return profile == null ? "" : String.valueOf(profile.incoming.size());
+        }));
     }
 }

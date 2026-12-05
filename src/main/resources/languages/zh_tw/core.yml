@@ -56,6 +56,7 @@ arg:
   duration: "時長"
   setting: "設定"
   value: "值"
+  text: "文字"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -140,3 +141,8 @@ interactive:
   hover-disable: "為整個伺服器停用"
   hover-open-menu: "在選單中開啟"
   hover-copy: "複製到剪貼簿"
+placeholder:
+  loading: "..."
+  unlimited: "無限"
+  yes-word: "是"
+  no-word: "否"

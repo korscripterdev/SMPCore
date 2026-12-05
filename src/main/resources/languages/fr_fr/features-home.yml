@@ -17,3 +17,5 @@ feature:
     admin-others: "Utiliser, lister et supprimer les maisons des autres joueurs"
     options-dialog: "Dialogue avec les options d'une maison"
     menu-entry: "Bouton des maisons dans le menu"
+    placeholder-count: "Placeholder: nombre de résidences"
+    placeholder-limit: "Placeholder: limite de résidences"

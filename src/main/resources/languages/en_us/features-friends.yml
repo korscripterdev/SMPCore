@@ -24,3 +24,6 @@ feature:
     chat: "Send a message to all online friends"
     api: "Friends API for other modules and plugins"
     menu-entry: "Friends button in the menu"
+    placeholder-count: "Placeholder: number of friends"
+    placeholder-online: "Placeholder: friends online"
+    placeholder-requests: "Placeholder: open friend requests"

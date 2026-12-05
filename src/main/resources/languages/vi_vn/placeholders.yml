@@ -1,0 +1,11 @@
+placeholders:
+  header: "<accent>Placeholder</accent> <muted>(<page>/<pages>)"
+  entry: "<info><name></info> <accent><value></accent> <muted><description>"
+  entry-no-value: "<info><name></info> <muted><description>"
+  none: "<muted>Không có placeholder nào khớp."
+  parsed: "<info><player>:</info> <muted><text></muted> <muted>→</muted> <accent><result>"
+  status: "<info><count> placeholder; giá trị trong cơ sở dữ liệu được đọc lại mỗi <refresh> giây."
+  papi-missing: "<muted>Chưa cài PlaceholderAPI; vẫn có thể thử placeholder bằng /placeholders."
+  papi-disabled: "<warn>Đã cài PlaceholderAPI nhưng placeholderapi.policy là DISABLED."
+  papi-connected: "<success>PlaceholderAPI hiển thị các placeholder này dưới dạng %smpcore_...%."
+  papi-refused: "<error>PlaceholderAPI đã từ chối placeholder của smpcore; xem nhật ký máy chủ."

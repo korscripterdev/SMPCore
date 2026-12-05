@@ -14,3 +14,6 @@ feature:
     inbox-limit: "Begræns hvor mange breve en spiller kan have"
     length-limit: "Begræns brevenes længde"
     menu-entry: "Postknap i menuen"
+    placeholder-unread: "Placeholder: ulæst post"
+    placeholder-total: "Placeholder: al post"
+    placeholder-items: "Placeholder: post med genstande"

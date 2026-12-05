@@ -56,6 +56,7 @@ arg:
   duration: "tid"
   setting: "inställning"
   value: "värde"
+  text: "text"
 interactive:
   typed: "<muted><label>: <white><command>"
   button:
@@ -140,3 +141,8 @@ interactive:
   hover-disable: "Stäng av för hela servern"
   hover-open-menu: "Öppna i en meny"
   hover-copy: "Kopiera till urklipp"
+placeholder:
+  loading: "..."
+  unlimited: "obegränsat"
+  yes-word: "ja"
+  no-word: "nej"

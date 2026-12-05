@@ -67,3 +67,5 @@ feature:
     bypass: "Uprawnienia do pomijania czasów odnowienia, odliczania, kosztów i ograniczeń"
     api: "API teleportacji dla innych modułów i pluginów"
     menu-entry: "Przyciski próśb o teleportację w menu"
+    placeholder-requests-in: "Placeholder: przychodzące prośby o teleport"
+    placeholder-requests-out: "Placeholder: wychodzące prośby o teleport"

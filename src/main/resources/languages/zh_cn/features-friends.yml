@@ -24,3 +24,6 @@ feature:
     chat: "向所有在线好友发送消息"
     api: "供其他模块和插件使用的好友 API"
     menu-entry: "菜单中的好友按钮"
+    placeholder-count: "占位符: 好友数量"
+    placeholder-online: "占位符: 在线好友数"
+    placeholder-requests: "占位符: 待处理的好友请求"

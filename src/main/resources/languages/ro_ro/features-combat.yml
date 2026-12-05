@@ -38,3 +38,8 @@ feature:
     stats: "Numără marcările în luptă și deconectările în luptă pentru fiecare jucător"
     bypass: "Permisiuni pentru a sări peste marcare, regulile comenzilor, zone și pedeapsa la deconectare"
     api: "API pentru starea luptei pentru alte module și pluginuri"
+    placeholder-tagged: "Placeholder: dacă jucătorul este în luptă"
+    placeholder-tag-seconds: "Placeholder: secunde de luptă rămase"
+    placeholder-opponent: "Placeholder: adversarul din luptă"
+    placeholder-pvp: "Placeholder: dacă PvP-ul jucătorului este pornit"
+    placeholder-pvp-cooldown: "Placeholder: secunde până PvP poate fi schimbat din nou"

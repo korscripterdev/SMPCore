@@ -1,0 +1,15 @@
+feature:
+  placeholders:
+    registry: "모든 모듈이 추가하는 공용 플레이스홀더 목록"
+    arguments: "재화나 순위 같은 인자를 받는 플레이스홀더"
+    cache: "데이터베이스 값을 잠시 보관해 플레이스홀더가 바로 응답"
+    placeholderapi: "PlaceholderAPI에 %smpcore_...% 형식으로 플레이스홀더 제공"
+    placeholderapi-late-start: "PlaceholderAPI가 SMPCore보다 늦게 켜져도 연결"
+    translated-words: "예, 아니요, 무제한을 각 플레이어의 언어로 표시"
+    list: "내 값과 함께 플레이스홀더 목록 보기"
+    parse: "아무 플레이어 기준으로 텍스트의 플레이스홀더 채우기"
+    parse-other-plugins: "다른 플러그인의 PlaceholderAPI 플레이스홀더도 채우기"
+    status: "PlaceholderAPI 연결 상태 보기"
+    player-language: "플레이스홀더: 플레이어의 언어"
+    modules-enabled: "플레이스홀더: 켜진 모듈 수"
+    features-active: "플레이스홀더: 활성 기능 수"

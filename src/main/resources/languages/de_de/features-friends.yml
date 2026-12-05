@@ -24,3 +24,6 @@ feature:
     chat: "Allen Online-Freunden eine Nachricht senden"
     api: "Freundes-API für andere Module und Plugins"
     menu-entry: "Freunde-Schaltfläche im Menü"
+    placeholder-count: "Platzhalter: Anzahl Freunde"
+    placeholder-online: "Platzhalter: Freunde online"
+    placeholder-requests: "Platzhalter: offene Freundschaftsanfragen"

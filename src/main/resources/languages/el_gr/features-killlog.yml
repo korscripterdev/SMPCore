@@ -15,3 +15,8 @@ feature:
     streaks: "Ανακοίνωση σερί φόνων"
     best-streak: "Απομνημόνευση του καλύτερου σερί κάθε παίκτη"
     anti-farm: "Επαναλαμβανόμενοι φόνοι του ίδιου παίκτη μέσα σε σύντομο χρόνο δεν μετράνε"
+    placeholder-kills: "Placeholder: φόνοι"
+    placeholder-deaths: "Placeholder: θάνατοι"
+    placeholder-best-streak: "Placeholder: καλύτερο σερί"
+    placeholder-ratio: "Placeholder: φόνοι ανά θάνατο"
+    placeholder-streak: "Placeholder: τρέχον σερί"
